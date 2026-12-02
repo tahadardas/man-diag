@@ -11,6 +11,12 @@ import com.example.core.model.FaultSeverity
 import com.example.core.model.KnowledgeBaseBundle
 import com.example.core.model.TechnicalDocumentRecord
 import com.example.core.model.VerificationStatus
+import com.example.core.diagnostic.FaultMatcher
+import com.example.core.diagnostic.ModuleAliasRegistry
+import com.example.core.pack.CsvParser
+import com.example.core.pack.PackMergePolicy
+import com.example.core.pack.PackRejectedException
+import com.example.core.pack.ZipPackInspector
 import com.example.core.validation.KnowledgeBaseValidator
 import com.example.data.local.InstalledPackEntity
 import com.example.data.local.ManDiagnosticDao
@@ -22,7 +28,6 @@ import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.UUID
-import java.util.zip.ZipInputStream
 
 data class PackImportOutcome(
     val success: Boolean,
@@ -60,12 +65,41 @@ class KnowledgePackManager(
         json.decodeFromString<KnowledgeBaseBundle>(raw)
     }
 
+    private fun packsDir(): File = File(context.filesDir, "packs").apply { mkdirs() }
+
+    /** Crash recovery: an interrupted activation leaves .tmp/.bak files; restore the last good overlay. */
     suspend fun loadActiveOverlayBundleIfExists(): KnowledgeBaseBundle? = withContext(Dispatchers.IO) {
-        val overlayFile = File(context.filesDir, "packs/active_overlay.json")
-        if (!overlayFile.exists()) return@withContext null
-        runCatching {
-            json.decodeFromString<KnowledgeBaseBundle>(overlayFile.readText(Charsets.UTF_8))
-        }.getOrNull()
+        val dir = packsDir()
+        val active = File(dir, "active_overlay.json")
+        val backup = File(dir, "active_overlay.bak")
+        File(dir, "active_overlay.tmp").delete()
+        fun read(f: File): KnowledgeBaseBundle? =
+            if (!f.exists()) null else runCatching { json.decodeFromString<KnowledgeBaseBundle>(f.readText(Charsets.UTF_8)) }.getOrNull()
+        read(active) ?: run {
+            val restored = read(backup)
+            if (restored != null) backup.copyTo(active, overwrite = true)
+            else if (active.exists()) active.renameTo(File(dir, "active_overlay.corrupt"))
+            restored
+        }
+    }
+
+    /** Stage -> verify (re-decode + validate) -> backup -> atomic rename. Throws on any problem; active file stays intact. */
+    private fun commitOverlayTransactionally(merged: KnowledgeBaseBundle) {
+        val dir = packsDir()
+        val active = File(dir, "active_overlay.json")
+        val backup = File(dir, "active_overlay.bak")
+        val tmp = File(dir, "active_overlay.tmp")
+        try {
+            tmp.writeText(json.encodeToString(KnowledgeBaseBundle.serializer(), merged), Charsets.UTF_8)
+            val verify = json.decodeFromString<KnowledgeBaseBundle>(tmp.readText(Charsets.UTF_8))
+            check(KnowledgeBaseValidator.validateBundle(verify).isValid) { "فشل التحقق من الملف المرحلي" }
+            if (active.exists()) active.copyTo(backup, overwrite = true)
+            if (!tmp.renameTo(active)) { tmp.copyTo(active, overwrite = true); tmp.delete() }
+        } catch (e: Exception) {
+            tmp.delete()
+            if (backup.exists() && !active.exists()) backup.copyTo(active, overwrite = true)
+            throw e
+        }
     }
 
     suspend fun importFileViaSaf(
@@ -101,26 +135,20 @@ class KnowledgePackManager(
             return PackImportOutcome(false, "فشل تحليل بنية JSON للحزمة: ${ex.localizedMessage}")
         }
 
-        val merged = mergeBundlesPreservingIntegrity(baseBundle, parsed)
+        val mergeOutcome = PackMergePolicy.merge(baseBundle, parsed)
+        val merged = KnowledgeBaseValidator.sanitizeProvenance(mergeOutcome.bundle).bundle
         val validation = KnowledgeBaseValidator.validateBundle(merged)
         if (!validation.isValid) {
             val firstErr = validation.issues.firstOrNull { it.severity == "ERROR" }?.messageAr ?: "خطأ في سلامة العلاقات"
             return PackImportOutcome(false, "تم إلغاء التثبيت (Rollback) لفشل التحقق: $firstErr")
         }
 
-        // Atomic write with backup rollback
-        val packsDir = File(context.filesDir, "packs").apply { mkdirs() }
-        val activeFile = File(packsDir, "active_overlay.json")
-        val backupFile = File(packsDir, "active_overlay.bak")
-        val tempFile = File(packsDir, "active_overlay.tmp")
+        val overlayDir = packsDir()
+        val activeFile = File(overlayDir, "active_overlay.json")
+        val backupFile = File(overlayDir, "active_overlay.bak")
 
         return try {
-            if (activeFile.exists()) activeFile.copyTo(backupFile, overwrite = true)
-            tempFile.writeText(json.encodeToString(KnowledgeBaseBundle.serializer(), merged), Charsets.UTF_8)
-            if (!tempFile.renameTo(activeFile)) {
-                tempFile.copyTo(activeFile, overwrite = true)
-                tempFile.delete()
-            }
+            commitOverlayTransactionally(merged)
             dao.activatePackAtomically(
                 InstalledPackEntity(
                     packId = parsed.manifest.packId.ifBlank { "pack_${UUID.randomUUID()}" },
@@ -134,16 +162,14 @@ class KnowledgePackManager(
                     isActive = true
                 )
             )
-            backupFile.delete()
             PackImportOutcome(
                 success = true,
-                messageAr = "تم تثبيت حزمة المعرفة بنجاح (${parsed.manifest.version}) مع الحفاظ الكامل على بيانات الورشة.",
+                messageAr = "تم تثبيت حزمة المعرفة (${parsed.manifest.version}) مع الحفاظ على بيانات الورشة. مضاف: ${mergeOutcome.addedCount} • تعارضات لم تُستبدل: ${mergeOutcome.conflicts.size} • سجلات خُفض توثيقها: ${mergeOutcome.statusClampedCount} (الحزم غير الموقعة لا ترفع مستوى التوثيق).",
                 importedBundle = merged
             )
         } catch (e: Exception) {
-            // Rollback
+            // Rollback to the previous overlay
             if (backupFile.exists()) backupFile.copyTo(activeFile, overwrite = true)
-            tempFile.delete()
             PackImportOutcome(false, "فشل حفظ الحزمة وتم التراجع التلقائي (Rollback): ${e.localizedMessage}")
         }
     }
@@ -155,80 +181,49 @@ class KnowledgePackManager(
     ): PackImportOutcome {
         val stream = context.contentResolver.openInputStream(uri)
             ?: return PackImportOutcome(false, "تعذر فتح ملف ZIP.")
-
-        var entryCount = 0
-        var totalExtractedBytes = 0L
-        var bundleJsonText: String? = null
-
-        val validationResult = runCatching {
-            ZipInputStream(stream).use { zis ->
-                var entry = zis.nextEntry
-                while (entry != null) {
-                    entryCount++
-                    if (entryCount > MAX_ZIP_ENTRIES) {
-                        throw SecurityException("تجاوز عدد الملفات المسموح به داخل الأرشيف.")
-                    }
-                    if (!KnowledgeBaseValidator.isSafeArchiveEntryPath(entry.name)) {
-                        throw SecurityException("تم حظر مسار غير آمن (حماية Zip Slip / حظر الملفات التنفيذية): ${entry.name}")
-                    }
-                    if (!entry.isDirectory) {
-                        val buffer = ByteArray(8192)
-                        val out = java.io.ByteArrayOutputStream()
-                        var read: Int
-                        while (zis.read(buffer).also { read = it } != -1) {
-                            totalExtractedBytes += read
-                            if (totalExtractedBytes > MAX_PACK_BYTES) {
-                                throw SecurityException("حجم المحتوى المستخرج يتجاوز الحد الآمن (25 MB).")
-                            }
-                            out.write(buffer, 0, read)
-                        }
-                        if (entry.name.endsWith(".json", ignoreCase = true) && bundleJsonText == null) {
-                            bundleJsonText = out.toString("UTF-8")
-                        }
-                    }
-                    zis.closeEntry()
-                    entry = zis.nextEntry
-                }
-            }
+        // Knowledge Pack v2: strict whitelist, size/entry/ratio limits, checksums, schema version.
+        val assembled = try {
+            val inspected = stream.use { ZipPackInspector.inspect(it) }
+            ZipPackInspector.assemble(inspected) to inspected
+        } catch (e: PackRejectedException) {
+            return PackImportOutcome(false, "تم رفض الحزمة قبل التثبيت: ${e.message}")
+        } catch (e: Exception) {
+            return PackImportOutcome(false, "فشل فحص ملف ZIP: ${e.localizedMessage}")
         }
-
-        validationResult.onFailure { ex ->
-            return PackImportOutcome(false, ex.message ?: "فشل فحص أمان ملف ZIP.")
-        }
-
-        val jsonText = bundleJsonText
-            ?: return PackImportOutcome(false, "لم يتم العثور على ملف حزمة JSON صالح داخل الأرشيف ($displayName).")
-
-        val parsed = runCatching { json.decodeFromString<KnowledgeBaseBundle>(jsonText) }.getOrElse { ex ->
-            return PackImportOutcome(false, "فشل قراءة JSON داخل ZIP: ${ex.localizedMessage}")
-        }
-        val merged = mergeBundlesPreservingIntegrity(baseBundle, parsed)
+        val (parsed, inspected) = assembled
+        // No trusted publisher keys are shipped: packs are never trusted, so verification levels are clamped.
+        val mergeOutcome = PackMergePolicy.merge(baseBundle, parsed, trusted = false)
+        val merged = KnowledgeBaseValidator.sanitizeProvenance(mergeOutcome.bundle).bundle
         val report = KnowledgeBaseValidator.validateBundle(merged)
         if (!report.isValid) {
-            return PackImportOutcome(false, "تم رفض حزمة ZIP (Rollback): ${report.issues.firstOrNull()?.messageAr}")
+            return PackImportOutcome(false, "تم رفض حزمة ZIP (Rollback): ${report.issues.firstOrNull { it.severity == "ERROR" }?.messageAr}")
         }
-
-        val packsDir = File(context.filesDir, "packs").apply { mkdirs() }
-        val activeFile = File(packsDir, "active_overlay.json")
-        activeFile.writeText(json.encodeToString(KnowledgeBaseBundle.serializer(), merged), Charsets.UTF_8)
-        dao.activatePackAtomically(
-            InstalledPackEntity(
-                packId = parsed.manifest.packId,
-                version = parsed.manifest.version,
-                schemaVersion = parsed.manifest.schemaVersion,
-                manufacturer = parsed.manifest.manufacturer,
-                titleAr = parsed.manifest.titleAr.ifBlank { displayName },
-                installedAtMillis = System.currentTimeMillis(),
-                localJsonPath = activeFile.absolutePath,
-                sha256 = sha256Hex(jsonText.toByteArray()),
-                isActive = true
+        val activeFile = File(packsDir(), "active_overlay.json")
+        val backupFile = File(packsDir(), "active_overlay.bak")
+        return try {
+            commitOverlayTransactionally(merged)
+            dao.activatePackAtomically(
+                InstalledPackEntity(
+                    packId = parsed.manifest.packId,
+                    version = parsed.manifest.version,
+                    schemaVersion = parsed.manifest.schemaVersion,
+                    manufacturer = parsed.manifest.manufacturer,
+                    titleAr = parsed.manifest.titleAr.ifBlank { displayName },
+                    installedAtMillis = System.currentTimeMillis(),
+                    localJsonPath = activeFile.absolutePath,
+                    sha256 = sha256Hex(inspected.files.getValue("manifest.json")),
+                    isActive = true
+                )
             )
-        )
-        return PackImportOutcome(
-            success = true,
-            messageAr = "تم التحقق من سلامة حزمة ZIP وتثبيتها بأمان (${parsed.manifest.version}).",
-            importedBundle = merged
-        )
+            PackImportOutcome(
+                success = true,
+                messageAr = "تم التحقق من حزمة ZIP v2 وتثبيتها (${parsed.manifest.version}). مضاف: ${mergeOutcome.addedCount} • تعارضات لم تُستبدل: ${mergeOutcome.conflicts.size} • التوقيع: ${inspected.signatureStatus.name}.",
+                importedBundle = merged
+            )
+        } catch (e: Exception) {
+            if (backupFile.exists()) backupFile.copyTo(activeFile, overwrite = true)
+            PackImportOutcome(false, "فشل تفعيل الحزمة وتم التراجع: ${e.localizedMessage}")
+        }
     }
 
     private suspend fun importPdfDocument(uri: Uri, displayName: String): PackImportOutcome {
@@ -283,70 +278,77 @@ class KnowledgePackManager(
     ): PackImportOutcome {
         val bytes = readBoundedBytes(uri)
             ?: return PackImportOutcome(false, "تعذر قراءة ملف CSV.")
-        val lines = bytes.toString(Charsets.UTF_8).lines().filter { it.isNotBlank() }
-        if (lines.size < 2) return PackImportOutcome(false, "ملف CSV فارغ أو لا يحتوي على صفوف بيانات.")
+        val table = try {
+            CsvParser.parse(bytes.toString(Charsets.UTF_8))
+        } catch (e: CsvParser.CsvFormatException) {
+            return PackImportOutcome(false, "ملف CSV غير صالح: ${e.message}")
+        }
+        if (table.size < 2) return PackImportOutcome(false, "ملف CSV فارغ أو لا يحتوي على صفوف بيانات.")
+        val header = table[0].map { it.trim().lowercase() }
+        val required = listOf("module", "code", "fmi", "titlear")
+        val missing = required.filter { it !in header }
+        if (missing.isNotEmpty()) {
+            return PackImportOutcome(false, "أعمدة مطلوبة مفقودة: ${missing.joinToString()} (module,code,fmi,titleAr[,titleEn,descriptionAr,source]).")
+        }
+        fun col(row: List<String>, name: String): String = header.indexOf(name).let { if (it < 0) "" else row.getOrElse(it) { "" } }
 
-        // Expected columns: module,code,fmi,titleAr,titleEn,descriptionAr
-        val importedFaults = mutableListOf<FaultCodeEntry>()
-        lines.drop(1).forEachIndexed { idx, line ->
-            val cols = line.split(",").map { it.trim().removeSurrounding("\"") }
-            if (cols.size >= 4) {
-                val mod = cols[0].uppercase().ifBlank { "EDC" }
-                val code = cols[1]
-                val fmi = cols[2].toIntOrNull()
-                val titleAr = cols[3]
-                val titleEn = cols.getOrNull(4).orEmpty().ifBlank { titleAr }
-                val descAr = cols.getOrNull(5).orEmpty().ifBlank { titleAr }
-                importedFaults.add(
-                    FaultCodeEntry(
-                        id = "csv_${mod}_${code}_${fmi ?: "x"}_$idx",
-                        key = FaultCodeKey(
-                            manufacturer = "MAN",
-                            vehicleGeneration = "IMPORTED",
-                            engineVariant = "ALL",
-                            moduleVariant = mod,
-                            codeSystem = FaultCodeSystem.MAN_MANUFACTURER,
-                            code = code,
-                            fmi = fmi
-                        ),
-                        issuingModuleCode = mod,
-                        titleAr = titleAr,
-                        titleEn = titleEn,
-                        descriptionAr = descAr,
-                        severity = FaultSeverity.MEDIUM,
-                        symptomsAr = emptyList(),
-                        possibleCausesAr = emptyList(),
-                        relatedSensorIds = emptyList(),
-                        relatedComponentNamesAr = emptyList(),
-                        relatedDiagramIds = emptyList(),
-                        diagnosticStepsAr = emptyList(),
-                        expectedValuesAr = emptyList(),
-                        possibleRepairsAr = emptyList(),
-                        postRepairVerificationAr = emptyList(),
-                        relatedFaultCodes = emptyList(),
-                        verificationStatus = VerificationStatus.VERIFIED_WORKSHOP
-                    )
+        val errors = mutableListOf<String>()
+        val imported = mutableListOf<FaultCodeEntry>()
+        val seen = mutableSetOf<String>()
+        table.drop(1).forEachIndexed { idx, row ->
+            val line = idx + 2
+            if (row.size != header.size) { errors.add("سطر $line: عدد الأعمدة ${row.size} بدل ${header.size}"); return@forEachIndexed }
+            val ref = ModuleAliasRegistry.resolveOrPreserve(col(row, "module").ifBlank { "UNKNOWN" })
+            val code = col(row, "code")
+            if (code.isBlank()) { errors.add("سطر $line: الكود فارغ"); return@forEachIndexed }
+            val fmiText = col(row, "fmi")
+            val fmi = fmiText.toIntOrNull()
+            if (fmiText.isNotBlank() && (fmi == null || fmi !in 0..31)) { errors.add("سطر $line: FMI خارج المدى 0..31 ($fmiText)"); return@forEachIndexed }
+            val titleAr = col(row, "titlear")
+            if (titleAr.isBlank()) { errors.add("سطر $line: العنوان فارغ"); return@forEachIndexed }
+            val dedup = "${ref.variantOrFamily}|${FaultMatcher.canonicalCode(code)}|${fmi ?: -1}"
+            if (!seen.add(dedup)) { errors.add("سطر $line: تكرار لنفس (وحدة+كود+FMI)"); return@forEachIndexed }
+            imported.add(
+                FaultCodeEntry(
+                    id = "csv_${dedup.hashCode().toUInt()}_$line",
+                    key = FaultCodeKey(
+                        manufacturer = "MAN", vehicleGeneration = "ALL", engineVariant = "ALL",
+                        moduleVariant = ref.variantOrFamily, codeSystem = FaultCodeSystem.MAN_MANUFACTURER,
+                        code = code, fmi = fmi
+                    ),
+                    issuingModuleCode = ref.family,
+                    titleAr = titleAr,
+                    titleEn = col(row, "titleen").ifBlank { titleAr },
+                    descriptionAr = col(row, "descriptionar").ifBlank { titleAr },
+                    severity = FaultSeverity.MEDIUM,
+                    symptomsAr = emptyList(), possibleCausesAr = emptyList(), relatedSensorIds = emptyList(),
+                    relatedComponentNamesAr = emptyList(), relatedDiagramIds = emptyList(),
+                    diagnosticStepsAr = emptyList(), expectedValuesAr = emptyList(), possibleRepairsAr = emptyList(),
+                    postRepairVerificationAr = emptyList(), relatedFaultCodes = emptyList(),
+                    // Imported data is never auto-trusted.
+                    verificationStatus = VerificationStatus.UNVERIFIED
                 )
-            }
+            )
         }
-        if (importedFaults.isEmpty()) {
-            return PackImportOutcome(false, "لم يتم العثور على أعمدة صالحة (module,code,fmi,titleAr,titleEn,descriptionAr).")
+        if (imported.isEmpty()) {
+            return PackImportOutcome(false, "لم تُقبل أي صفوف. ${errors.take(3).joinToString(" | ")}")
         }
-
-        val merged = baseBundle.copy(
-            faultCodes = (baseBundle.faultCodes + importedFaults).distinctBy { it.id }
-        )
-        val packsDir = File(context.filesDir, "packs").apply { mkdirs() }
-        File(packsDir, "active_overlay.json").writeText(
-            json.encodeToString(KnowledgeBaseBundle.serializer(), merged),
-            Charsets.UTF_8
-        )
-        return PackImportOutcome(
-            success = true,
-            messageAr = "تم استيراد ${importedFaults.size} كود عطل من ($displayName) بتصنيف VERIFIED_WORKSHOP.",
-            importedBundle = merged,
-            importedCsvFaultsCount = importedFaults.size
-        )
+        val mergeOutcome = PackMergePolicy.merge(baseBundle, baseBundle.copy(faultCodes = imported))
+        val merged = KnowledgeBaseValidator.sanitizeProvenance(mergeOutcome.bundle).bundle
+        if (!KnowledgeBaseValidator.validateBundle(merged).isValid) {
+            return PackImportOutcome(false, "فشل التحقق من سلامة البيانات بعد دمج CSV — لم يتغير شيء.")
+        }
+        return try {
+            commitOverlayTransactionally(merged)
+            PackImportOutcome(
+                success = true,
+                messageAr = "تم استيراد ${mergeOutcome.addedCount} كود من ($displayName) بتصنيف UNVERIFIED. صفوف مرفوضة: ${errors.size} • تعارضات مع الكتالوج: ${mergeOutcome.conflicts.size}.",
+                importedBundle = merged,
+                importedCsvFaultsCount = mergeOutcome.addedCount
+            )
+        } catch (e: Exception) {
+            PackImportOutcome(false, "فشل حفظ بيانات CSV وتم التراجع: ${e.localizedMessage}")
+        }
     }
 
     private suspend fun importDbcReferenceDocument(uri: Uri, displayName: String): PackImportOutcome {
@@ -385,29 +387,6 @@ class KnowledgePackManager(
             success = true,
             messageAr = "تم حفظ ملف تعريفات CAN DBC ($boCount رسالة BO_) بنجاح للاستخدام المحلي.",
             importedDocument = record
-        )
-    }
-
-    private fun mergeBundlesPreservingIntegrity(
-        base: KnowledgeBaseBundle,
-        incoming: KnowledgeBaseBundle
-    ): KnowledgeBaseBundle {
-        return KnowledgeBaseBundle(
-            manifest = incoming.manifest,
-            sources = (base.sources + incoming.sources).associateBy { it.sourceId }.values.toList(),
-            trucks = (base.trucks + incoming.trucks).associateBy { it.id }.values.toList(),
-            engines = (base.engines + incoming.engines).associateBy { it.id }.values.toList(),
-            sensors = (base.sensors + incoming.sensors).associateBy { it.id }.values.toList(),
-            controlUnits = (base.controlUnits + incoming.controlUnits).associateBy { it.id }.values.toList(),
-            connectors = (base.connectors + incoming.connectors).associateBy { it.id }.values.toList(),
-            faultCodes = (base.faultCodes + incoming.faultCodes).associateBy { it.id }.values.toList(),
-            fmiDefinitions = (base.fmiDefinitions + incoming.fmiDefinitions).associateBy { it.fmi }.values.toList(),
-            diagnosticRules = (base.diagnosticRules + incoming.diagnosticRules).associateBy { it.ruleId }.values.toList(),
-            diagnosticTrees = (base.diagnosticTrees + incoming.diagnosticTrees).associateBy { it.treeId }.values.toList(),
-            symptoms = (base.symptoms + incoming.symptoms).associateBy { it.id }.values.toList(),
-            diagrams = (base.diagrams + incoming.diagrams).associateBy { it.id }.values.toList(),
-            measurementSpecs = (base.measurementSpecs + incoming.measurementSpecs).associateBy { it.id }.values.toList(),
-            assets = (base.assets + incoming.assets).associateBy { it.assetId }.values.toList()
         )
     }
 

@@ -62,6 +62,7 @@ import com.example.core.model.ConnectorViewType
 import com.example.core.model.ControlUnitVariant
 import com.example.core.model.EcuTestStep
 import com.example.core.model.PinSpec
+import com.example.core.validation.TechnicalSafetyGate
 import com.example.core.model.SignalDirection
 import com.example.core.model.VerificationStatus
 import com.example.ui.ManAppViewModel
@@ -627,11 +628,20 @@ private fun PinDetailInspectorCard(pin: PinSpec?) {
                 KeyValueRow("وظيفة البن", pin.functionAr)
                 KeyValueRow("الوظيفة (EN)", pin.functionEn)
                 KeyValueRow("نوع الإشارة / الاتجاه", "${pin.signalType ?: "غير موثق"} • ${pin.direction?.labelAr() ?: "غير موثق"}")
-                KeyValueRow("القيمة والجهد المتوقع", pin.expectedVoltageAr)
-                KeyValueRow("شرط القياس ونقطة المرجع", "${pin.measurementConditionAr ?: "غير موثق"} | ${pin.referencePointAr ?: "أرضي البطارية"}")
+                val instructionsApproved = TechnicalSafetyGate.pinInstructionsApproved(pin)
+                if (instructionsApproved) {
+                    KeyValueRow("القيمة والجهد المتوقع", pin.expectedVoltageAr)
+                    KeyValueRow("شرط القياس ونقطة المرجع", "${pin.measurementConditionAr ?: "غير موثق"} | ${TechnicalSafetyGate.resolveReferencePoint(pin) ?: "غير موثق"}")
+                } else {
+                    SafetyWarningBanner(
+                        text = "معلومات مرجعية فقط: قيمة الجهد وخطوات القياس لهذا الطرف غير معتمدة (تنقص بيانات موثقة: رقم القطعة/الفيشة/الطرف/نقطة المرجع/المصدر). لا تُستخدم أرضي البطارية كمرجع افتراضي.",
+                        isCritical = false
+                    )
+                    KeyValueRow("نقطة المرجع الموثقة", TechnicalSafetyGate.resolveReferencePoint(pin) ?: "غير موثقة — حدّدها من المخطط الأصلي")
+                }
                 KeyValueRow("رقم/لون السلك", "${pin.wireNumber ?: "غير موثق"} / ${pin.wireColor ?: "راجع رقم السلك"}")
                 KeyValueRow("الفيوز / الريليه", pin.fuseOrRelay)
-                if (pin.multimeterCheckStepsAr.isNotEmpty()) {
+                if (instructionsApproved && pin.multimeterCheckStepsAr.isNotEmpty()) {
                     Text("خطوات الفحص بالأفوميتر:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                     pin.multimeterCheckStepsAr.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodySmall) }
                 }

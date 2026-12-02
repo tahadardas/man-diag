@@ -139,7 +139,8 @@ class ManDiagnosticRepository(private val context: Context) {
         if (_isLoaded.value) return@withContext
         val bundled = packManager.loadBundledKnowledgeBase()
         val overlay = packManager.loadActiveOverlayBundleIfExists()
-        val activeBundle = overlay ?: bundled
+        // Provenance gate: VERIFIED_* claims without a verifiable source are downgraded to REFERENCE_ONLY.
+        val activeBundle = KnowledgeBaseValidator.sanitizeProvenance(overlay ?: bundled).bundle
         _knowledgeBase.value = activeBundle
         _validationReport.value = KnowledgeBaseValidator.validateBundle(activeBundle)
         _cachedWorkshopNotes.value = dao.getAllWorkshopNotesOnce().map { it.toDomain() }
@@ -272,8 +273,20 @@ class ManDiagnosticRepository(private val context: Context) {
 
     suspend fun restoreBackupFromUri(uri: Uri): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
-            val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                ?: error("تعذر فتح ملف النسخة الاحتياطية")
+            // Bounded read: a backup larger than 50 MB is refused instead of exhausting memory.
+            val raw = context.contentResolver.openInputStream(uri)?.use { ins ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0L
+                while (true) {
+                    val n = ins.read(buf)
+                    if (n < 0) break
+                    total += n
+                    if (total > 50L * 1024L * 1024L) error("ملف النسخة الاحتياطية يتجاوز الحد الآمن (50 MB)")
+                    out.write(buf, 0, n)
+                }
+                out.toString("UTF-8")
+            } ?: error("تعذر فتح ملف النسخة الاحتياطية")
             val archive = reportExporter.parseBackupJson(raw).getOrThrow()
             dao.restoreFullBackupAtomically(
                 trucks = archive.trucks.map { it.toEntity() },
