@@ -40,8 +40,10 @@ object KnowledgeBaseValidator {
      * A source can back a VERIFIED_OEM / VERIFIED_SUPPLIER claim only when it identifies a concrete
      * document: a document number and a page. A vendor home page or portal index is not evidence of a value.
      */
+    private val pageRegex = Regex("""\d+(\s*[-–,]\s*\d+)*""")
+
     fun isVerifiableSource(s: SourceReference): Boolean =
-        !s.documentNumber.isNullOrBlank() && !s.pageNumber.isNullOrBlank() && s.pageNumber.any { it.isDigit() }
+        !s.documentNumber.isNullOrBlank() && s.pageNumber != null && pageRegex.matches(s.pageNumber.trim())
 
     fun verifiableSourceIds(bundle: KnowledgeBaseBundle): Set<String> =
         bundle.sources.filter { isVerifiableSource(it) }.map { it.sourceId }.toSet()
@@ -57,7 +59,7 @@ object KnowledgeBaseValidator {
         val ok = verifiableSourceIds(bundle)
         val log = mutableListOf<ValidationIssue>()
         fun note(type: String, id: String, from: VerificationStatus) {
-            log.add(ValidationIssue("WARNING", type, id, "تم خفض التصنيف من ${from.name} إلى REFERENCE_ONLY: لا يوجد مصدر قابل للتحقق (رقم وثيقة + صفحة)."))
+            log.add(ValidationIssue("WARNING", type, id, "تم خفض التصنيف من ${from.name} إلى REFERENCE_ONLY: لا يوجد مصدر قابل للتحقق (رقم وثيقة + رقم صفحة فعلي)."))
         }
         val R = VerificationStatus.REFERENCE_ONLY
         val sanitized = bundle.copy(
