@@ -11,6 +11,11 @@ import com.example.core.model.FaultMatchResult
  * manufacturer, code system, module family, module variant, generation, engine,
  * software, code, FMI. It never picks an arbitrary entry when several disagree.
  */
+/** Precomputed lookup index: canonical code -> entries. Build once per catalog, reuse for every lookup. */
+class FaultCatalogIndex(val entries: List<FaultCodeEntry>) {
+    val byCode: Map<String, List<FaultCodeEntry>> = entries.groupBy { FaultMatcher.canonicalCode(it.key.code) }
+}
+
 object FaultMatcher {
 
     /** Canonical form used ONLY for matching; rawCode is kept for display. */
@@ -31,12 +36,10 @@ object FaultMatcher {
         return ctxValue.trim().uppercase() in tokens(e)
     }
 
-    fun match(
-        catalog: List<FaultCodeEntry>,
-        ctx: FaultLookupContext,
-        rawCode: String,
-        fmi: Int?
-    ): FaultMatchResult {
+    fun match(catalog: List<FaultCodeEntry>, ctx: FaultLookupContext, rawCode: String, fmi: Int?): FaultMatchResult =
+        match(FaultCatalogIndex(catalog), ctx, rawCode, fmi)
+
+    fun match(index: FaultCatalogIndex, ctx: FaultLookupContext, rawCode: String, fmi: Int?): FaultMatchResult {
         val canon = canonicalCode(rawCode)
         val warnings = mutableListOf<String>()
         if (canon.isEmpty()) {
@@ -47,8 +50,9 @@ object FaultMatcher {
         val ctxFamily = ctxRef?.family ?: ctx.moduleFamilyCode?.uppercase()
         val ctxVariant = ctxRef?.variant
 
-        // 1-2. manufacturer + code system
-        var pool = catalog.filter {
+        // 8 (first, via index). then 1-2. manufacturer + code system
+        val sameCode = index.byCode[canon].orEmpty()
+        var pool = sameCode.filter {
             it.key.manufacturer.equals(ctx.manufacturer, true) &&
                 (ctx.codeSystem == null || it.key.codeSystem == ctx.codeSystem)
         }
@@ -58,10 +62,9 @@ object FaultMatcher {
                 (ModuleAliasRegistry.resolveOrPreserve(it.key.moduleVariant.ifBlank { it.issuingModuleCode }).family) == ctxFamily
             }
         }
-        // 8. code
-        val byCode = pool.filter { canonicalCode(it.key.code) == canon }
+        val byCode = pool
         if (byCode.isEmpty()) {
-            val elsewhere = catalog.any { canonicalCode(it.key.code) == canon }
+            val elsewhere = sameCode.isNotEmpty()
             if (elsewhere && ctxFamily != null) {
                 warnings.add("الكود موجود في القاعدة لوحدات أخرى فقط — لم يتم استخدام تعريف وحدة مختلفة.")
                 return FaultMatchResult(FaultMatchQuality.CONTEXT_MISMATCH, null, emptyList(), warnings, false)

@@ -162,7 +162,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "treeId": "tree_can_bus",
@@ -254,7 +254,7 @@
       "SRC_ISO_11898",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "treeId": "tree_oil_pressure",
@@ -385,7 +385,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "treeId": "tree_coolant_temp",
@@ -433,7 +433,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "treeId": "tree_no_start",

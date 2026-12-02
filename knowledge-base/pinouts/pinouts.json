@@ -34,7 +34,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a03",
@@ -70,7 +70,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a07",
@@ -104,7 +104,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a09",
@@ -138,7 +138,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a12",
@@ -170,7 +170,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a13",
@@ -202,7 +202,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a14",
@@ -234,7 +234,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a15",
@@ -266,7 +266,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_a40",
@@ -581,7 +581,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_ISO_11898"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_b36",
@@ -616,7 +616,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_edc7_b_unverified_rail",
@@ -3272,7 +3272,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_ecas_6",
@@ -3603,7 +3603,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "pin_scr_5",

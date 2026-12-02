@@ -121,11 +121,19 @@ class SessionAndRegressionTest {
     }
 
     @Test fun `provenance sanitiser downgrades forged verified claims and keeps structural validity`() {
-        val s = KnowledgeBaseValidator.sanitizeProvenance(bundle)
+        // shipped data is already honest: nothing may claim VERIFIED without a verifiable source
+        assertTrue(bundle.faultCodes.none { it.verificationStatus.isSafeForPinMeasurement() })
+        assertTrue(bundle.connectors.flatMap { it.pins }.none { it.verificationStatus.isSafeForPinMeasurement() })
+        val c0 = bundle.connectors[0]
+        val forgedBundle = bundle.copy(
+            faultCodes = bundle.faultCodes.map { it.copy(verificationStatus = VerificationStatus.VERIFIED_OEM, sourceRefs = listOf("SRC_MAN_PORTAL")) },
+            connectors = listOf(c0.copy(pins = c0.pins.map { it.copy(verificationStatus = VerificationStatus.VERIFIED_SUPPLIER) })) + bundle.connectors.drop(1)
+        )
+        val s = KnowledgeBaseValidator.sanitizeProvenance(forgedBundle)
         assertTrue(s.bundle.faultCodes.none { it.verificationStatus.isSafeForPinMeasurement() })
         assertTrue(s.bundle.connectors.flatMap { it.pins }.none { it.verificationStatus.isSafeForPinMeasurement() })
         assertTrue(KnowledgeBaseValidator.validateBundle(s.bundle).isValid)
-        assertTrue(s.downgrades.isNotEmpty())
+        assertTrue(s.downgrades.size >= bundle.faultCodes.size)
         // a source with document number + page keeps its claim
         val good = SourceReference("SRC_GOOD", "t", null, "81.99596-4772", "2006", "41", "MAN", VerificationStatus.VERIFIED_OEM)
         val b2 = bundle.copy(sources = bundle.sources + good, faultCodes = bundle.faultCodes.map { if (it.id == bundle.faultCodes[0].id) it.copy(sourceRefs = listOf("SRC_GOOD"), verificationStatus = VerificationStatus.VERIFIED_OEM) else it })

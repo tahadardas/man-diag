@@ -129,7 +129,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_boost_tmap",
@@ -255,7 +255,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_coolant_temp",
@@ -386,7 +386,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_oil_pressure",
@@ -500,7 +500,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_crank_rpm",
@@ -699,7 +699,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_low_fuel_press",
@@ -1156,7 +1156,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_fuel_temp",
@@ -1970,7 +1970,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_air_pressure",
@@ -2233,7 +2233,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_airbag_press",
@@ -2432,7 +2432,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_egt",
@@ -3094,7 +3094,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_egr_pos",
@@ -3954,7 +3954,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sens_yaw_rate_esp",

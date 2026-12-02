@@ -124,3 +124,21 @@ def apply(fault_codes, sources):
     out.extend(replacement_records())
     # relatedFaultCodes keep numeric strings only (module-qualified meaning is resolved by the engine)
     return out, sources + extra_sources()
+
+
+import re as _re
+_PAGE_RE = _re.compile(r"^\d+(\s*[-\u2013,]\s*\d+)*$")
+
+
+def is_verifiable_source(src):
+    """Mirror of KnowledgeBaseValidator.isVerifiableSource: document number AND a real page number."""
+    return bool(src.get("documentNumber")) and bool(src.get("pageNumber")) and bool(_PAGE_RE.match(str(src["pageNumber"]).strip()))
+
+
+def downgrade_unverifiable(items, ok_sources, fallback_refs=None):
+    """VERIFIED_OEM / VERIFIED_SUPPLIER without a verifiable source -> REFERENCE_ONLY (in place)."""
+    for it in items:
+        if it.get("verificationStatus") in ("VERIFIED_OEM", "VERIFIED_SUPPLIER"):
+            refs = it.get("sourceRefs") or fallback_refs or []
+            if not any(r in ok_sources for r in refs):
+                it["verificationStatus"] = "REFERENCE_ONLY"

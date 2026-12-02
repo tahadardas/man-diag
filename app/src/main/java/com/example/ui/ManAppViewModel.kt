@@ -6,6 +6,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.core.ai.DiagnosticContext
 import com.example.core.diagnostic.FaultCodeParser
+import com.example.core.diagnostic.FaultMatcher
+import com.example.core.diagnostic.ModuleAliasRegistry
+import com.example.core.model.FaultLookupContext
+import com.example.core.model.FaultMatchQuality
 import com.example.core.model.BatchFaultRow
 import com.example.core.model.DiagnosticAnalysisResult
 import com.example.core.model.DiagnosticSessionRecord
@@ -179,7 +183,15 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
                 val newMod = moduleCode ?: row.moduleCode
                 val newCode = rawCode ?: row.rawCode
                 val newFmi = if (clearFmi) null else (fmi ?: row.fmi)
-                val matched = if (newCode.isBlank()) null else FaultCodeParser.findBestCatalogMatch(catalog, newMod, newCode, newFmi)
+                val ref = ModuleAliasRegistry.resolveOrPreserve(newMod)
+                val match = if (newCode.isBlank()) null else FaultMatcher.match(
+                    catalog,
+                    FaultLookupContext(moduleFamilyCode = ref.family, moduleVariantId = ref.variant),
+                    newCode,
+                    newFmi
+                )
+                val matched = match?.exactMatch
+                val fmiOnly = if (match?.quality == FaultMatchQuality.FMI_MISMATCH) match.candidates.firstOrNull() else null
                 row.copy(
                     moduleCode = newMod,
                     rawCode = newCode,
@@ -187,12 +199,18 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
                     occurrenceCount = occurrenceCount ?: row.occurrenceCount,
                     status = status ?: row.status,
                     notes = notes ?: row.notes,
+                    moduleVariant = ref.variant,
+                    canonicalCode = FaultMatcher.canonicalCode(newCode),
+                    matchQuality = match?.quality,
                     matchedFaultId = matched?.id,
                     severity = matched?.severity,
-                    isUnknown = newCode.isNotBlank() && matched == null,
+                    isUnknown = newCode.isNotBlank() && match != null &&
+                        match.quality in setOf(FaultMatchQuality.NOT_FOUND, FaultMatchQuality.CONTEXT_MISMATCH, FaultMatchQuality.AMBIGUOUS),
                     autoDescriptionAr = when {
                         newCode.isBlank() -> ""
                         matched != null -> matched.titleAr
+                        fmiOnly != null -> "${fmiOnly.titleAr} (تعريف المكون فقط — FMI مختلف)"
+                        match?.quality == FaultMatchQuality.AMBIGUOUS -> "عدة تعريفات محتملة — حدّد الوحدة/الإصدار"
                         else -> "غير موجود في قاعدة المعرفة الحالية"
                     }
                 )
@@ -292,7 +310,8 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         return rows.map { row ->
             if (row.rawCode.isBlank()) row.copy(isDuplicate = false)
             else {
-                val key = "${row.moduleCode.uppercase()}|${row.rawCode.trim().uppercase()}|${row.fmi ?: -1}"
+                val ref = ModuleAliasRegistry.resolveOrPreserve(row.moduleCode)
+                val key = "${ref.variantOrFamily}|${row.codeSystem}|${FaultMatcher.canonicalCode(row.rawCode)}|${row.fmi ?: -1}"
                 row.copy(isDuplicate = !seen.add(key))
             }
         }

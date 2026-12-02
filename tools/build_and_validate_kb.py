@@ -56,6 +56,15 @@ def main():
     diagnostic_trees = build_diagnostic_trees()
     symptoms = build_symptoms()
     fault_codes, sources = kb_corrections.apply(fault_codes, sources)
+    ok_sources = {x["sourceId"] for x in sources if kb_corrections.is_verifiable_source(x)}
+    for coll in (fault_codes, sensors, control_units, measurement_specs, diagnostic_rules, diagnostic_trees):
+        kb_corrections.downgrade_unverifiable(coll, ok_sources)
+    for c in connectors:
+        kb_corrections.downgrade_unverifiable([c], ok_sources)
+        kb_corrections.downgrade_unverifiable(c["pins"], ok_sources)
+    for d in diagrams:
+        kb_corrections.downgrade_unverifiable([d], ok_sources)
+        kb_corrections.downgrade_unverifiable(d["edges"], ok_sources, fallback_refs=d.get("sourceRefs", []))
 
     # Referential validation
     ecu_ids = {u["id"] for u in control_units}

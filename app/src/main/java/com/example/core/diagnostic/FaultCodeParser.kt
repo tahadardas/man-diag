@@ -49,6 +49,7 @@ object FaultCodeParser {
         context: FaultLookupContext = FaultLookupContext()
     ): ParseResult {
         val normalized = TextNormalizer.normalizeDigits(rawText)
+        val index = FaultCatalogIndex(faultCatalog)
         val rows = mutableListOf<BatchFaultRow>()
         val review = mutableListOf<NeedsReviewItem>()
         val unparsed = mutableListOf<UnparsedInput>()
@@ -127,7 +128,7 @@ object FaultCodeParser {
                     },
                     codeSystem = system
                 )
-                val match = FaultMatcher.match(faultCatalog, rowCtx, code, fmi)
+                val match = FaultMatcher.match(index, rowCtx, code, fmi)
                 val dedupKey = "${ref.family}|${rowCtx.moduleVariantId}|${system}|$canon|${fmi ?: -1}"
                 val dup = !seen.add(dedupKey)
                 val entry = match.exactMatch

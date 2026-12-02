@@ -68,6 +68,7 @@ class RuleBasedDiagnosticProvider(
         val diagrams = diagramsCatalog()
         val workshopCases = workshopCasesCatalog()
         val specs = measurementSpecsCatalog().associateBy { it.id }
+        val index = FaultCatalogIndex(catalog)
 
         val vehicleSummary = buildString {
             append(context.truckFamily ?: "غير محدد")
@@ -100,7 +101,7 @@ class RuleBasedDiagnosticProvider(
                 codeSystem = row.codeSystem,
                 vehicleVin = context.vehicleVin
             )
-            val match = FaultMatcher.match(catalog, lookup, row.rawCode, row.fmi)
+            val match = FaultMatcher.match(index, lookup, row.rawCode, row.fmi)
             val identity = FaultIdentity(
                 moduleVariantId = variant ?: rowRef.family,
                 codeSystem = match.exactMatch?.key?.codeSystem ?: row.codeSystem ?: FaultCodeSystem.MAN_MANUFACTURER,
