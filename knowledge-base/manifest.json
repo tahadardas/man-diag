@@ -12,21 +12,21 @@
     "connectorsCount": 13,
     "pinsCount": 120,
     "sensorsCount": 46,
-    "faultCodesCount": 23,
+    "faultCodesCount": 34,
     "diagnosticRulesCount": 7,
     "diagnosticTreesCount": 6,
     "symptomsCount": 25,
     "diagramsCount": 9
   },
   "sha256Checksums": {
-    "sources/sources.json": "7469b7f0ed05ceefdcc522109bd9aa496acf94a6966d4e2639ab397301e547d1",
+    "sources/sources.json": "9b6bf7eae918749829cfc7bd785581572f954852882dda9185e3db3b0099488a",
     "trucks/trucks.json": "7847c04bdbc793e126c40dac535de4defcc9f9410e2b2ea2a12f5f697b210ebb",
     "engines/engines.json": "5f3133927ab133686ee7b838f33f36faabd032e7e668b5dd182ad504427dc20c",
     "sensors/sensors.json": "e5d5cd72e5ab319f2e8e97d856cee0e97fd913a5938a5149d297327aefd124ba",
     "control_units/control_units.json": "076ee9437789cd660c203fcd5af0f3a936a94efca025de4f8187161dd9bd4f32",
     "connectors/connectors.json": "52c8d020fb56ec33c37a29cd3eaf5cf67e67457ce2ed020e6fe17b263c5a36c7",
     "pinouts/pinouts.json": "4a4ed4d3cb4818bf64f3005ac2bede0b56929b82db2ad7e3c5bef93f47b1e4f7",
-    "fault_codes/fault_codes.json": "bfdfe58e21b57ca203a80d8a05314730075bb55218f6134280dc593c3d0fccb4",
+    "fault_codes/fault_codes.json": "bb4f08d587564b4d0ad993cab69c7d7d9a8609d25e9fa89b8f6528b00009f839",
     "fault_codes/fmi_j1939.json": "7d3da0cc25d582442436aca2bd79d266ba914399eb61b2b7d1918e742f871527",
     "diagnostic_rules/rules.json": "ac306395c1410b5455fe2883f380dafdc84248ef51abd93abf6330a3640d7ca1",
     "diagnostic_trees/trees.json": "369f253d7a6f8ca836bbb6898421b5ad8bc5e8d7163bdd16618899bae85399f4",
@@ -43,6 +43,11 @@
     "SRC_WABCO_EBS_ECAS",
     "SRC_SAE_J1939_73",
     "SRC_ISO_11898",
-    "SRC_MAN_WORKSHOP_REF"
+    "SRC_MAN_WORKSHOP_REF",
+    "SRC_MAN_SD812A_DOC",
+    "SRC_MAN_SD812A_P41",
+    "SRC_MAN_SD812A_P63",
+    "SRC_MAN_T18_EDC7_P305",
+    "SRC_MAN_T18_EDC7_P358"
   ]
 }

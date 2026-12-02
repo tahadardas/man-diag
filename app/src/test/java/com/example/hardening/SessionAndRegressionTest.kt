@@ -145,4 +145,25 @@ class SessionAndRegressionTest {
         assertFalse(KnowledgeBaseValidator.validateBundle(bundle.copy(connectors = listOf(c.copy(pins = c.pins + dupPin)) + bundle.connectors.drop(1))).isValid)
         assertFalse(KnowledgeBaseValidator.validateBundle(bundle.copy(manifest = bundle.manifest.copy(schemaVersion = "7.0"))).isValid)
     }
+
+    @Test fun `same MAN number resolves to a different definition per module (SD812a corrections)`() {
+        fun title(mod: String, code: String) = FaultCodeParser.parseDetailed("$mod $code", bundle.faultCodes, "EDC").rows.single().autoDescriptionAr
+        assertTrue(title("EDC", "03063").contains("التشغيل اللاحق"))
+        assertTrue(title("FFR", "03063").contains("EDC2"))
+        assertTrue(title("ECAS", "03063").contains("EEC1"))
+        assertTrue(title("ECAS", "03200").contains("صمامات"))
+        assertTrue(title("FFR", "03200").contains("ETC1"))
+        assertTrue(title("EBS", "03200").contains("المحور الخلفي"))
+        assertTrue(title("ZBR2", "03201").contains("الفلتر"))
+        assertTrue(title("EBS", "03201").contains("حساس عجلة"))
+        assertTrue(title("ECAS", "03201").contains("التعليق"))
+        assertTrue(title("FFR", "03201").contains("ETC1"))
+        assertTrue(title("EHLA", "03201").contains("صمام"))
+        assertTrue(title("OBDU", "03201").contains("الشحن"))
+        assertTrue(title("EDC", "03929").contains("Lambda"))
+        // ZBR (family) 03201 must not silently borrow another module's text: ZBR2-specific record is a variant of ZBR.
+        assertTrue(bundle.faultCodes.filter { it.key.code == "03063" }.map { it.key.moduleVariant }.toSet().size == 3)
+        // none of the corrected records claims verification
+        assertTrue(bundle.faultCodes.filter { it.key.code in setOf("03063", "03200", "03201", "03929", "03779") }.none { it.verificationStatus.isSafeForPinMeasurement() })
+    }
 }

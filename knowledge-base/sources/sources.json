@@ -200,5 +200,75 @@
       "ecu_ptm"
     ],
     "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_MAN_SD812A_DOC",
+    "sourceTitle": "MAN SD 812a en — Fault Messages (2006)",
+    "sourceUrl": "https://www.truckspares365.co.uk/hub/wp-content/uploads/2022/08/MAN-Fault-Messages-PDF-Manual.pdf",
+    "documentNumber": "81.99596-4772",
+    "documentRevision": "2006",
+    "pageNumber": null,
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "REFERENCE_ONLY",
+    "applicableVehicleIds": [],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [],
+    "verificationDate": null
+  },
+  {
+    "sourceId": "SRC_MAN_SD812A_P41",
+    "sourceTitle": "MAN SD 812a en — Fault Messages (2006), p.41",
+    "sourceUrl": "https://www.truckspares365.co.uk/hub/wp-content/uploads/2022/08/MAN-Fault-Messages-PDF-Manual.pdf",
+    "documentNumber": "81.99596-4772",
+    "documentRevision": "2006",
+    "pageNumber": "41",
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "REFERENCE_ONLY",
+    "applicableVehicleIds": [],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [],
+    "verificationDate": null
+  },
+  {
+    "sourceId": "SRC_MAN_SD812A_P63",
+    "sourceTitle": "MAN SD 812a en — Fault Messages (2006), p.63",
+    "sourceUrl": "https://www.truckspares365.co.uk/hub/wp-content/uploads/2022/08/MAN-Fault-Messages-PDF-Manual.pdf",
+    "documentNumber": "81.99596-4772",
+    "documentRevision": "2006",
+    "pageNumber": "63",
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "REFERENCE_ONLY",
+    "applicableVehicleIds": [],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [],
+    "verificationDate": null
+  },
+  {
+    "sourceId": "SRC_MAN_T18_EDC7_P305",
+    "sourceTitle": "MAN T18 EDC7 Common Rail (6th ed.), p.305",
+    "sourceUrl": null,
+    "documentNumber": "81.99298-6842",
+    "documentRevision": "6",
+    "pageNumber": "305",
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "REFERENCE_ONLY",
+    "applicableVehicleIds": [],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [],
+    "verificationDate": null
+  },
+  {
+    "sourceId": "SRC_MAN_T18_EDC7_P358",
+    "sourceTitle": "MAN T18 EDC7 Common Rail (6th ed.), p.358",
+    "sourceUrl": null,
+    "documentNumber": "81.99298-6842",
+    "documentRevision": "6",
+    "pageNumber": "358",
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "REFERENCE_ONLY",
+    "applicableVehicleIds": [],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [],
+    "verificationDate": null
   }
 ]

@@ -22,6 +22,7 @@ from kb_data_part1 import (
     build_wiring_diagrams,
 )
 from kb_data_part2 import build_fmi_definitions, build_measurement_specs, build_sensors
+import kb_corrections
 from kb_data_part3 import (
     build_diagnostic_rules,
     build_diagnostic_trees,
@@ -54,6 +55,7 @@ def main():
     diagnostic_rules = build_diagnostic_rules()
     diagnostic_trees = build_diagnostic_trees()
     symptoms = build_symptoms()
+    fault_codes, sources = kb_corrections.apply(fault_codes, sources)
 
     # Referential validation
     ecu_ids = {u["id"] for u in control_units}
