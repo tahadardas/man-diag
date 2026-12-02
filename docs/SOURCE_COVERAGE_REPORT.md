@@ -1,0 +1,2 @@
+# Source coverage
+No MAN source document was fetched or parsed in this run (network allowlist / no access). `knowledge-base/sources/source_registry.json` lists candidate sources with `access=not_accessed`. Per-page coverage is therefore 0 pages extracted. Shipped KB has 4 verifiable sources (document number + numeric page) backing 12 fault records; all remain UNVERIFIED/REFERENCE_ONLY. See DTC_COVERAGE_BY_MODULE.md (generated).

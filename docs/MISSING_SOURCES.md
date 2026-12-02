@@ -15,3 +15,6 @@
 
 ## كيف يستكمل الفني هذه البيانات؟
 يدعم التطبيق **إدارة حزم المعرفة المحلية (Knowledge Pack Manager)** عبر SAF لاستيراد ملفات `.json` / `.zip` / `.pdf` / `.csv` / `.dbc` الرسمية الخاصة بالورشة، مع عرض ملفات PDF محلياً داخل التطبيق عبر `PdfRenderer` ودون مساس ببيانات الشاحنات أو سجل الورشة.
+
+## Update (hardening run)
+Not retrievable in this run: MAN SD 812a/c, T18 EDC7, EDC17 docs, FFR/ZBR/TCU/ECAS/RMI manuals, supplier datasheets. No data was extracted from them; correction records are UNVERIFIED and carry only brief-stated facts.

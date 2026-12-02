@@ -19,3 +19,6 @@
 - `VERIFIED_WORKSHOP`: خبرات فحص وإصلاح ميدانية معزولة بوضوح.
 - `REFERENCE_ONLY`: مخططات وظيفية معادة الرسم أو قيم إرشادية عامة تتطلب مطابقة رقم الشاصي.
 - `UNVERIFIED` / `MISSING`: أطراف أو قيم غير متوفرة حالياً — يُمنع قياسها كهربائياً قبل التحقق من المخطط الرسمي.
+
+## Update (hardening run)
+Added source entries: SD812a p41/p63 and T18 p305/p358 (page references taken from the project brief, not independently opened). Candidate sources are in `knowledge-base/sources/source_registry.json` with `access=not_accessed`.
