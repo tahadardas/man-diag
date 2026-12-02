@@ -18,7 +18,14 @@ data class DiagnosticContext(
     val ecuVariantCode: String? = null,
     val faults: List<BatchFaultRow> = emptyList(),
     val symptoms: List<String> = emptyList(),
-    val recordedMeasurements: Map<String, String> = emptyMap()
+    /** Free-text notes only. Never used to derive evidence strength. */
+    val recordedMeasurements: Map<String, String> = emptyMap(),
+    val manufacturer: String = "MAN",
+    val engineVariantId: String? = null,
+    val hardwarePartNumber: String? = null,
+    val softwareVersion: String? = null,
+    val vehicleVin: String? = null,
+    val structuredMeasurements: List<com.example.core.model.DiagnosticMeasurement> = emptyList()
 )
 
 interface DiagnosticContextProvider {

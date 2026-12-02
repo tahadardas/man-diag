@@ -91,7 +91,11 @@ data class BatchFaultRow(
     val rawCode: String = "",
     val fmi: Int? = null,
     val occurrenceCount: Int = 1,
-    val status: FaultStatus = FaultStatus.ACTIVE,
+    val status: FaultStatus = FaultStatus.UNKNOWN,
+    val moduleVariant: String? = null,
+    val codeSystem: FaultCodeSystem? = null,
+    val canonicalCode: String = "",
+    val matchQuality: FaultMatchQuality? = null,
     val autoDescriptionAr: String = "",
     val severity: FaultSeverity? = null,
     val matchedFaultId: String? = null,
@@ -107,7 +111,12 @@ data class DiagnosticRuleCondition(
     val minMatchingCodes: Int = 1,
     val requiredFmis: List<Int> = emptyList(),
     val requiresVerifiedSharedCircuit: Boolean = false,
-    val sharedCircuitId: String? = null
+    val sharedCircuitId: String? = null,
+    /** Linked conditions (preferred). When empty, legacy fields above are converted by the engine. */
+    val requiredConditions: List<RequiredFaultCondition> = emptyList(),
+    val matchMode: RuleMatchMode = RuleMatchMode.ANY,
+    /** Measurement specs whose documented FAIL outcome upgrades this rule to STRONG_EVIDENCE. */
+    val confirmingMeasurementSpecIds: List<String> = emptyList()
 )
 
 /**
