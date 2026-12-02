@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MAN Diagnostic Pro</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_diagnostics">التشخيص</string>
+    <string name="nav_encyclopedia">الموسوعة</string>
+    <string name="nav_my_trucks">شاحناتي</string>
+    <string name="nav_more">المزيد</string>
+    <string name="search_hint">ابحث عن كود، FMI، حساس، وحدة، طرف، محرك…</string>
+    <string name="offline_badge">يعمل دون إنترنت 100%</string>
+    <string name="missing_value_label">قيمة غير متوفرة — غير موثق</string>
+    <string name="unverified_warning">بيانات غير موثقة — لا تستخدمها في قياس أطراف دون مرجع رسمي</string>
+</resources>

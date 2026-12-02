@@ -1,0 +1,3671 @@
+[
+  {
+    "id": "pin_edc7_a01",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A01",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية البطارية الدائمة (+30 / Ubat)",
+    "functionEn": "Battery Positive Supply (+30 / Ubat)",
+    "signalType": "24V DC Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30009 (مرجعي)",
+    "expectedVoltageAr": "24.0 – 28.4 V (الكونتاك ON/OFF حسب ريليه التغذية الرئيسي)",
+    "measurementConditionAr": "الكونتاك ON، القياس بالنسبة للأرضي المرجعي A03/Terminal 31",
+    "referencePointAr": "نقطة الأرضي Terminal 31 (A03 / A09)",
+    "connectedComponentId": "node_main_relay",
+    "connectedPinId": null,
+    "fuseOrRelay": "ريليه EDC الرئيسي K171 / فيوز التغذية",
+    "relatedFaultCodes": [
+      "03063",
+      "03004"
+    ],
+    "multimeterCheckStepsAr": [
+      "اضبط الأفوميتر على وضع الفولت المستمر DC V (نطاق 40V).",
+      "ضع المجس الأسود على نقطة الأرضي الموثقة Terminal 31.",
+      "قس الجهد على الطرف A01 (باستخدام Back-probing آمن أو وصلة فحص) وتحقق من ثبات 24V تحت الحمل."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a03",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A03",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة الرئيسي (Terminal 31 / GND)",
+    "functionEn": "ECU Power Ground (Terminal 31 / GND)",
+    "signalType": "Power Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V تحت الحمل (أو < 0.5 Ω والبطارية مفصولة)",
+    "measurementConditionAr": "فحص هبوط الجهد والمحرك يعمل أو الكونتاك ON (لا تقس المقاومة والدائرة موصولة بالطاقة!)",
+    "referencePointAr": "القطب السالب للبطارية B-",
+    "connectedComponentId": "node_gnd_31",
+    "connectedPinId": null,
+    "fuseOrRelay": "خط الأرضي 31000",
+    "relatedFaultCodes": [
+      "03063",
+      "03004"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحذير: يُمنع قياس المقاومة (Ω) والبطارية متصلة.",
+      "لقياس هبوط الجهد: ضع المجس الأسود على سالب البطارية والأحمر على A03 والكونتاك ON؛ يجب أن تكون القراءة أقل من 0.2V."
+    ],
+    "measurementSpecIds": [
+      "ms_gnd_drop"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a07",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A07",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية البطارية الموجبة (+30 / Ubat)",
+    "functionEn": "Battery Positive Supply (+30 / Ubat)",
+    "signalType": "24V DC Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك ON، القياس بالنسبة للأرضي Terminal 31",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_main_relay",
+    "connectedPinId": null,
+    "fuseOrRelay": "ريليه EDC الرئيسي",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس الجهد المستمر DC V وتأكد من تطابقه مع جهد البطارية بفارق أقل من 0.5V."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a09",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A09",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة (Terminal 31 / GND)",
+    "functionEn": "ECU Power Ground (Terminal 31)",
+    "signalType": "Power Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON — قياس Voltage Drop",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": "node_gnd_31",
+    "connectedPinId": null,
+    "fuseOrRelay": "أرضي الشاصي 31000",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "اختبر هبوط الجهد بين A09 وسالب البطارية أثناء تشغيل الكونتاك."
+    ],
+    "measurementSpecIds": [
+      "ms_gnd_drop"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a12",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A12",
+    "row": 2,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية البطارية الموجبة (+30 / Ubat)",
+    "functionEn": "Battery Positive Supply (+30 / Ubat)",
+    "signalType": "24V DC Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_main_relay",
+    "connectedPinId": null,
+    "fuseOrRelay": "ريليه EDC الرئيسي",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "تحقق من وصول 24V تحت الحمل وعدم وجود تآكل في المسمار."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a13",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A13",
+    "row": 2,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية البطارية الموجبة (+30 / Ubat)",
+    "functionEn": "Battery Positive Supply (+30 / Ubat)",
+    "signalType": "24V DC Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_main_relay",
+    "connectedPinId": null,
+    "fuseOrRelay": "ريليه EDC الرئيسي",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "تحقق من وصول 24V تحت الحمل بالتوازي مع A01/A07/A12."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a14",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A14",
+    "row": 2,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة (Terminal 31 / GND)",
+    "functionEn": "ECU Power Ground (Terminal 31)",
+    "signalType": "Power Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": "node_gnd_31",
+    "connectedPinId": null,
+    "fuseOrRelay": "أرضي 31000",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "اختبر هبوط الجهد على خط الأرضي A14."
+    ],
+    "measurementSpecIds": [
+      "ms_gnd_drop"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a15",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A15",
+    "row": 2,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة (Terminal 31 / GND)",
+    "functionEn": "ECU Power Ground (Terminal 31)",
+    "signalType": "Power Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": "node_gnd_31",
+    "connectedPinId": null,
+    "fuseOrRelay": "أرضي 31000",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "اختبر هبوط الجهد على خط الأرضي A15."
+    ],
+    "measurementSpecIds": [
+      "ms_gnd_drop"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_a40",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A40",
+    "row": 3,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": null,
+    "functionEn": null,
+    "signalType": null,
+    "direction": "UNKNOWN",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": null,
+    "measurementConditionAr": null,
+    "referencePointAr": null,
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [],
+    "verificationStatus": "MISSING"
+  },
+  {
+    "id": "pin_edc7_a76",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A76",
+    "row": 3,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": null,
+    "functionEn": null,
+    "signalType": null,
+    "direction": "UNKNOWN",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": null,
+    "measurementConditionAr": null,
+    "referencePointAr": null,
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [],
+    "verificationStatus": "MISSING"
+  },
+  {
+    "id": "pin_edc7_a16",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A16",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تحكم وحدة معايرة الوقود MProp / ZME (مرجعي)",
+    "functionEn": "MProp / ZME Fuel Metering Control (Ref)",
+    "signalType": "24V PWM",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "MProp",
+    "expectedVoltageAr": "PWM 180–200 Hz (~3Ω ملف مفصول)",
+    "measurementConditionAr": "المحرك يعمل (سلو)",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "multimeterCheckStepsAr": [
+      "افصل الفيشة وقس مقاومة ملف MProp (2.6–3.5 Ω)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_a19",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A19",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تحكم ريليه التغذية الرئيسي K171 (أرضي تحكم — مرجعي)",
+    "functionEn": "Main Relay K171 Low-Side Ctrl (Ref)",
+    "signalType": "Low-Side Switch",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "K171-85",
+    "expectedVoltageAr": "~0.2V عند التفعيل / 24V عند السكون",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "ريليه K171",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من سحب الريليه K171 عند فتح الكونتاك وتأخر فصله بعد الإطفاء."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_a25",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A25",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية الحساسات المرجعية 5V #1 (المسطرة/التيربو/الزيت — مرجعي)",
+    "functionEn": "5V Sensor Reference Supply #1 (Ref)",
+    "signalType": "5V DC Ref",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "5V-REF1",
+    "expectedVoltageAr": "5.0 V ± 0.1 V DC",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "أرضي الحساسات A26",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776",
+      "00102",
+      "00100"
+    ],
+    "multimeterCheckStepsAr": [
+      "أي هبوط عن 4.8V يشير لقصر في أحد الحساسات المشتركة على الخط."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_a26",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A26",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الحساسات المعزول Sensor GND #1 (مرجعي)",
+    "functionEn": "Isolated Sensor Ground #1 (Ref)",
+    "signalType": "Sensor Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "SGND1",
+    "expectedVoltageAr": "< 0.05 V مقابل سالب البطارية",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776",
+      "00102"
+    ],
+    "multimeterCheckStepsAr": [
+      "افحص هبوط الجهد على أرضي الحساسات؛ لا تربطه مباشرة بالشاصي."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_a37",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A37",
+    "row": 3,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN High (اتصال FFR / PTM — مرجعي)",
+    "functionEn": "Powertrain T-CAN High (to FFR/PTM - Ref)",
+    "signalType": "CAN High (ISO 11898)",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-H",
+    "expectedVoltageAr": "2.5 – 3.5 V DC | 60Ω بدون بطارية",
+    "measurementConditionAr": "فحص مقاومة والبطارية مفصولة",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063",
+      "03088"
+    ],
+    "multimeterCheckStepsAr": [
+      "افصل البطارية وقس المقاومة بين A37 و A38 (60 Ω سليم)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_a38",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_a",
+    "pinNumber": "A38",
+    "row": 3,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN Low (اتصال FFR / PTM — مرجعي)",
+    "functionEn": "Powertrain T-CAN Low (to FFR/PTM - Ref)",
+    "signalType": "CAN Low (ISO 11898)",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-L",
+    "expectedVoltageAr": "1.5 – 2.5 V DC | 60Ω بدون بطارية",
+    "measurementConditionAr": "فحص مقاومة والبطارية مفصولة",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063",
+      "03088"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من عدم وجود قصر بين CAN-L والأرضي أو +24V."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b01",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B01",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "غير مستخدم في التجهيز القياسي (يتطلب التحقق من VIN قبل التصنيف كـ NC)",
+    "functionEn": "Unassigned in standard MAN variant (verify via VIN)",
+    "signalType": null,
+    "direction": "UNKNOWN",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": null,
+    "measurementConditionAr": null,
+    "referencePointAr": null,
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b25",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B25",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة CAN العادم — خط CAN High (معالجة العادم / DCU)",
+    "functionEn": "Exhaust Aftertreatment CAN High",
+    "signalType": "CAN High (ISO 11898)",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": "2.5 – 3.5 V DC (متوسط الإشارة مع الكونتاك ON)",
+    "measurementConditionAr": "الكونتاك ON لفحص الجهد؛ والبطارية مفصولة بالكامل لقياس المقاومة الطرفية (60 Ω للشبكة الكاملة / 120 Ω للمقاومة الواحدة)",
+    "referencePointAr": "أرضي Terminal 31 (لفحص الجهد) أو بين CAN-H وCAN-L (لفحص المقاومة بدون طاقة)",
+    "connectedComponentId": "node_scr_dcu",
+    "connectedPinId": null,
+    "fuseOrRelay": "لا يوجد فيوز مباشر على خطوط CAN",
+    "relatedFaultCodes": [
+      "03063",
+      "04094"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحذير: افصل مفتاح البطارية الرئيسي قبل قياس المقاومة (Ω).",
+      "قس المقاومة بين CAN-H وCAN-L؛ القيمة القياسية ISO 11898 هي 60 Ω للشبكة المكتملة."
+    ],
+    "measurementSpecIds": [
+      "ms_can_term"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_b36",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B36",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "دخل إشارة الكونتاك / التشغيل (Terminal 15 / KL15 Wake-up)",
+    "functionEn": "Ignition Switched Power Input (Terminal 15 / KL15)",
+    "signalType": "24V Switched Ignition",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15000 (مرجعي)",
+    "expectedVoltageAr": "0 V (الكونتاك OFF) / 24.0 – 28.4 V (الكونتاك ON)",
+    "measurementConditionAr": "التبديل بين OFF وON على مفتاح التشغيل",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_ign_15",
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز إشعال EDC KL15",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "اضبط الأفوميتر على DC V.",
+      "تحقق من وجود 0V عند إطفاء الكونتاك و24V فور فتح الكونتاك على الطرف B36."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_edc7_b_unverified_rail",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B-RAIL",
+    "row": 2,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس ضغط المسطرة (رقم الطرف الدقيق يتطلب مخطط VIN الرسمي من MAN Portal)",
+    "functionEn": "Rail Pressure Signal (Exact pin number requires OEM VIN diagram)",
+    "signalType": "0.5–4.5V Analog",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": null,
+    "measurementConditionAr": null,
+    "referencePointAr": null,
+    "connectedComponentId": "sens_rail_pressure",
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [],
+    "verificationStatus": "MISSING"
+  },
+  {
+    "id": "pin_edc7_b24",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B24",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة CAN العادم — خط CAN Low (مكمل لـ B25 — مرجعي)",
+    "functionEn": "Exhaust Aftertreatment CAN Low (Ref)",
+    "signalType": "CAN Low",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "EXH-CAN-L",
+    "expectedVoltageAr": "1.5 – 2.5 V DC | 60Ω مع B25 بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094",
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس المقاومة بين B25 و B24 بعد فصل البطارية (60 Ω)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b05",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B05",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس الكرنك (الحدافة) الموجبة Crank + (مرجعي)",
+    "functionEn": "Crankshaft Speed Sensor + (Ref)",
+    "signalType": "AC Sine Wave",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "CRK+",
+    "expectedVoltageAr": "1.5 – 15 V AC أثناء الدوران (~860Ω مفصول)",
+    "measurementConditionAr": "أثناء التدوير / التشغيل",
+    "referencePointAr": "B06 تفاضلي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00190"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس مقاومة ملف الكرنك بين B05 و B06 بعد فصل الفيشة."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b06",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B06",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مرجع حساس الكرنك السالب Crank - (مرجعي)",
+    "functionEn": "Crankshaft Speed Sensor - (Ref)",
+    "signalType": "AC Return",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "CRK-",
+    "expectedVoltageAr": "مرجع تفاضلي معزول",
+    "measurementConditionAr": "أثناء التدوير",
+    "referencePointAr": "B05",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00190"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من عدم وجود قصر بين طرفي الكرنك وجسم المحرك."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b11",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B11",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس الكامات (التزامن/الطور — مرجعي)",
+    "functionEn": "Camshaft Phase Signal (Ref)",
+    "signalType": "Inductive / Hall",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "CAM+",
+    "expectedVoltageAr": "نبضة تزامن 1:2 مع الكرنك",
+    "measurementConditionAr": "المحرك يعمل",
+    "referencePointAr": "أرضي الحساس",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00190",
+      "03004"
+    ],
+    "multimeterCheckStepsAr": [
+      "افحص التزامن بالأوسيلوسكوب ثنائي القناة مع B05."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b14",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B14",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس ضغط التيربو Boost / TMAP (مرجعي)",
+    "functionEn": "Boost Pressure Signal (Ref)",
+    "signalType": "0.5–4.5V Analog",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "BOOST",
+    "expectedVoltageAr": "1.1–1.4V توقف | حتى 4.0V تحت الحمل",
+    "measurementConditionAr": "الكونتاك ON / تشغيل",
+    "referencePointAr": "A26",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00102",
+      "00105"
+    ],
+    "multimeterCheckStepsAr": [
+      "قارن قراءة الضغط عند التوقف بالضغط الجوي (~1 بار)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b18",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B18",
+    "row": 2,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس حرارة مياه التبريد ECT (مرجعي)",
+    "functionEn": "Coolant Temp ECT Signal (Ref)",
+    "signalType": "NTC 5V Pull-up",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "ECT",
+    "expectedVoltageAr": "3.2V (20°C) → 1.1V (80°C) | 5V قطع",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "A26",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00110"
+    ],
+    "multimeterCheckStepsAr": [
+      "افحص 5V Pull-up عند فصل فيشة حساس الحرارة."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b20",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B20",
+    "row": 2,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس ضغط زيت المحرك (مرجعي)",
+    "functionEn": "Engine Oil Pressure Signal (Ref)",
+    "signalType": "0.5–4.5V Analog",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "OIL-P",
+    "expectedVoltageAr": "0.5V (0 بار) | ~2.0V (سلو) | ~3.8V (عالي)",
+    "measurementConditionAr": "الكونتاك ON / تشغيل",
+    "referencePointAr": "A26",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00100",
+      "03082"
+    ],
+    "multimeterCheckStepsAr": [
+      "قراءة > 0.7V والمحرك متوقف تسبب كود معقولية SPN 03082."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_b28",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_b",
+    "pinNumber": "B28",
+    "row": 2,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس ضغط المسطرة Rail Pressure (مرجعي)",
+    "functionEn": "Rail Pressure Signal (Ref)",
+    "signalType": "0.5–4.5V Analog",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "RAIL-P",
+    "expectedVoltageAr": "0.50V (0 بار) | ~1.3V (سلو) | ~4.0V (حمل)",
+    "measurementConditionAr": "الكونتاك ON / سلو",
+    "referencePointAr": "A26",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "multimeterCheckStepsAr": [
+      "تأكد من 0.5V بدقة قبل التدوير وتحقق من عدم تسرب الزيت للفيشة."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_t30",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 (عبر فيوز F371 في TGA — تحقق من رقم الطرف بمخطط VIN)",
+    "functionEn": "Terminal 30 Constant Supply (via Fuse F371 on TGA)",
+    "signalType": "24V DC Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30000",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك OFF أو ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_fuse_f371",
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز F371 (لوحة الفيوزات المركزية TGA)",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من سلامة فيوز F371 ووصول 24V إلى مدخل تغذية FFR."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_t15",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية الكونتاك Terminal 15 (إيقاظ FFR)",
+    "functionEn": "Terminal 15 Ignition Wake-up",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15000",
+    "expectedVoltageAr": "24.0 – 28.4 V عند فتح الكونتاك",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_ign_15",
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز Terminal 15",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس الجهد مع فتح وإغلاق الكونتاك."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_t31",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة Terminal 31 (خط 31000)",
+    "functionEn": "Ground Terminal 31 (Line 31000)",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": "node_gnd_31",
+    "connectedPinId": null,
+    "fuseOrRelay": "موزع الأرضي 31000",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس هبوط الجهد على خط 31000."
+    ],
+    "measurementSpecIds": [
+      "ms_gnd_drop"
+    ],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_tcan_h",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/4",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN High (اتصال EDC / TCU)",
+    "functionEn": "Powertrain T-CAN High",
+    "signalType": "CAN High",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": "2.5 – 3.2 V DC / مقاومة 60 Ω بدون بطارية",
+    "measurementConditionAr": "فحص مقاومة والبطارية مفصولة",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_tcan",
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063",
+      "03088"
+    ],
+    "multimeterCheckStepsAr": [
+      "افصل البطارية وقس المقاومة بين T-CAN-H وT-CAN-L (60 Ω طبيعي)."
+    ],
+    "measurementSpecIds": [
+      "ms_can_term"
+    ],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_tcan_l",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/5",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN Low (إلى EDC / TCU / EBS — مرجعي)",
+    "functionEn": "Powertrain T-CAN Low (Ref)",
+    "signalType": "CAN Low",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-L",
+    "expectedVoltageAr": "1.5 – 2.5 V DC | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063",
+      "03088"
+    ],
+    "multimeterCheckStepsAr": [
+      "افصل البطارية وقس المقاومة بين X1/4 و X1/5 (60 Ω)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_mcan_h",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/6",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة الكابينة M-CAN High (إلى ZBR2 / INST — مرجعي)",
+    "functionEn": "Vehicle M-CAN High (to ZBR2 - Ref)",
+    "signalType": "CAN High",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "M-CAN-H",
+    "expectedVoltageAr": "2.5 – 3.5 V DC",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من استمرارية خط M-CAN بين FFR و ZBR2."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_mcan_l",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/7",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة الكابينة M-CAN Low (إلى ZBR2 / INST — مرجعي)",
+    "functionEn": "Vehicle M-CAN Low (to ZBR2 - Ref)",
+    "signalType": "CAN Low",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "M-CAN-L",
+    "expectedVoltageAr": "1.5 – 2.5 V DC",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_kline",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/8",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "خط التشخيص K-Line إلى مقبس OBD X200 (مرجعي)",
+    "functionEn": "Diagnostic K-Line to X200 (Ref)",
+    "signalType": "KWP2000",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "K-LINE",
+    "expectedVoltageAr": "~22–24V عند السكون / نبضي أثناء الفحص",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "تأكد من وصول خط K-Line عند فشل اتصال جهاز الفحص في TGA."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_t50",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/9",
+    "row": 2,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أمر تشغيل المارش Terminal 50 (بشرط الحياد N — مرجعي)",
+    "functionEn": "Starter Enable Terminal 50 (Ref)",
+    "signalType": "24V Output",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "50000",
+    "expectedVoltageAr": "24V أثناء التدوير (0V إذا لم يتحقق شرط الحياد)",
+    "measurementConditionAr": "وضع Start",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "ريليه المارش",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "إذا لم يعمل المارش تحقق من إشارة الحياد N في X2/7 أولاً."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_evb",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/10",
+    "row": 2,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مفتاح طلب فرامل المحرك / الريتاردر EVB (مرجعي)",
+    "functionEn": "Engine Brake / EVB Request (Ref)",
+    "signalType": "Switch Input",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "EVB-REQ",
+    "expectedVoltageAr": "24V عند التفعيل / 0V عند الإطفاء",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_cruise",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/11",
+    "row": 2,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مفاتيح مثبت السرعة وذراع عمود القيادة (مرجعي)",
+    "functionEn": "Cruise Control Stalk Input (Ref)",
+    "signalType": "Switched/Coded",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "CRUISE",
+    "expectedVoltageAr": "يتغير حسب زر Set+ / Set- / Off",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "افحص استجابة الأزرار مباشرة في Live Data لوحدة FFR."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_pto",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x1",
+    "pinNumber": "X1/12",
+    "row": 2,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "طلب تشغيل مأخذ القدرة PTO / حدود RPM (مرجعي)",
+    "functionEn": "PTO Activation Request (Ref)",
+    "signalType": "Switch Input",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "PTO",
+    "expectedVoltageAr": "24V عند التفعيل",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_t30",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 للكمبيوتر المركزي ZBR2 (A302)",
+    "functionEn": "ZBR2 (A302) Terminal 30 Supply",
+    "signalType": "24V DC Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30000",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك OFF/ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": "node_gnd_31",
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوزات ZBR2 المركزية",
+    "relatedFaultCodes": [
+      "00171",
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من جميع فيوزات ZBR2 باللوحة المركزية."
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_missing",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "X1-?",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": null,
+    "functionEn": null,
+    "signalType": null,
+    "direction": "UNKNOWN",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": null,
+    "measurementConditionAr": null,
+    "referencePointAr": null,
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [],
+    "verificationStatus": "MISSING"
+  },
+  {
+    "id": "pin_zbr2_t15",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "دخل الكونتاك Terminal 15 (بث الحالة على T-CAN)",
+    "functionEn": "ZBR2 Terminal 15 Input",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15000",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز ZBR2",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_t31",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الكمبيوتر المركزي Terminal 31 (خط 31000)",
+    "functionEn": "ZBR2 Ground 31",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_tcanh",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/4",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة T-CAN High (بث حالات الطاقة مع FFR/EDC)",
+    "functionEn": "ZBR2 T-CAN High",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_tcanl",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/5",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة T-CAN Low",
+    "functionEn": "ZBR2 T-CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_ican",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/6",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة العدادات I-CAN (عرض الإنذارات والضغوط)",
+    "functionEn": "I-CAN to Instrument Cluster",
+    "signalType": "CAN",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "I-CAN",
+    "expectedVoltageAr": "حزم عرض العدادات",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_zbr2_sens",
+    "moduleVariantId": "ecu_zbr2",
+    "connectorId": "conn_zbr2_main",
+    "pinNumber": "A302/7",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مداخل حساسات ضغط الهواء ومستوى المياه والحرارة الخارجية",
+    "functionEn": "Air Press / Coolant Level / Ambient Temp",
+    "signalType": "Analog/Switch",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "SENS-ZBR",
+    "expectedVoltageAr": "0.5–4.5V / 5V Pull-up",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "A302/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00171",
+      "00046",
+      "00111"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c01",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C01",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 1 — موجب Bank 1 (HS1)",
+    "functionEn": "Injector Cyl 1 High-Side",
+    "signalType": "48–80V Peak",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ1+",
+    "expectedVoltageAr": "نبضة حقن عالية الجهد (مقاومة الملف ~0.5Ω مفصول)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "C02",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "لا تقس بأفوميتر عادي على وضع الأوم أثناء التشغيل!"
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c02",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C02",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 1 — تحكم سالب (LS1)",
+    "functionEn": "Injector Cyl 1 Low-Side",
+    "signalType": "PWM Peak-Hold",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ1-",
+    "expectedVoltageAr": "تحكم حقن من EDC",
+    "measurementConditionAr": "أوسيلوسكوب فقط",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "افحص العزل بين السلك وجسم الرأس (> 1 MΩ)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c03",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C03",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 2 — موجب Bank 1 (HS2)",
+    "functionEn": "Injector Cyl 2 High-Side",
+    "signalType": "48–80V Peak",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ2+",
+    "expectedVoltageAr": "نبضة حقن عالية الجهد (~0.5Ω مفصول)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "C04",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "تأكد من إحكام صواميل سلك البخاخ تحت غطاء التاكيهات."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c04",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C04",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 2 — تحكم سالب (LS2)",
+    "functionEn": "Injector Cyl 2 Low-Side",
+    "signalType": "PWM Peak-Hold",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ2-",
+    "expectedVoltageAr": "تحكم حقن من EDC",
+    "measurementConditionAr": "أوسيلوسكوب فقط",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c05",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C05",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 3 — موجب Bank 1 (HS3)",
+    "functionEn": "Injector Cyl 3 High-Side",
+    "signalType": "48–80V Peak",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ3+",
+    "expectedVoltageAr": "نبضة حقن عالية الجهد (~0.5Ω مفصول)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "C06",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c06",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C06",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 3 — تحكم سالب (LS3)",
+    "functionEn": "Injector Cyl 3 Low-Side",
+    "signalType": "PWM Peak-Hold",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ3-",
+    "expectedVoltageAr": "تحكم حقن من EDC",
+    "measurementConditionAr": "أوسيلوسكوب فقط",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c07",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C07",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 4 — موجب Bank 2 (HS4)",
+    "functionEn": "Injector Cyl 4 High-Side",
+    "signalType": "48–80V Peak",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ4+",
+    "expectedVoltageAr": "نبضة حقن عالية الجهد (~0.5Ω مفصول)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "C08",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c08",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C08",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 4 — تحكم سالب (LS4)",
+    "functionEn": "Injector Cyl 4 Low-Side",
+    "signalType": "PWM Peak-Hold",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ4-",
+    "expectedVoltageAr": "تحكم حقن من EDC",
+    "measurementConditionAr": "أوسيلوسكوب فقط",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c09",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C09",
+    "row": 0,
+    "col": 4,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 5 — موجب Bank 2 (HS5)",
+    "functionEn": "Injector Cyl 5 High-Side",
+    "signalType": "48–80V Peak",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ5+",
+    "expectedVoltageAr": "نبضة حقن عالية الجهد (~0.5Ω مفصول)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "C10",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c10",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C10",
+    "row": 1,
+    "col": 4,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 5 — تحكم سالب (LS5)",
+    "functionEn": "Injector Cyl 5 Low-Side",
+    "signalType": "PWM Peak-Hold",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ5-",
+    "expectedVoltageAr": "تحكم حقن من EDC",
+    "measurementConditionAr": "أوسيلوسكوب فقط",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c11",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C11",
+    "row": 0,
+    "col": 5,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 6 — موجب Bank 2 (HS6)",
+    "functionEn": "Injector Cyl 6 High-Side",
+    "signalType": "48–80V Peak",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ6+",
+    "expectedVoltageAr": "نبضة حقن عالية الجهد (~0.5Ω مفصول)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "C12",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_edc7_c12",
+    "moduleVariantId": "ecu_edc7c32",
+    "connectorId": "conn_edc7_c",
+    "pinNumber": "C12",
+    "row": 1,
+    "col": 5,
+    "connectorView": "MATING_FACE",
+    "functionAr": "بخاخ الأسطوانة 6 — تحكم سالب (LS6)",
+    "functionEn": "Injector Cyl 6 Low-Side",
+    "signalType": "PWM Peak-Hold",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ6-",
+    "expectedVoltageAr": "تحكم حقن من EDC",
+    "measurementConditionAr": "أوسيلوسكوب فقط",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_1",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية حساس دعسة الوقود (5V/8V — مرجعي)",
+    "functionEn": "Accelerator Pedal Supply (Ref)",
+    "signalType": "Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "PED+",
+    "expectedVoltageAr": "5.0V أو 8.0V حسب الجيل",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "X2/2",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00091"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس الجهد المستقر بين X2/1 و X2/2."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_2",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي حساس دعسة الوقود المعزول (مرجعي)",
+    "functionEn": "Accelerator Pedal Ground (Ref)",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "PED-",
+    "expectedVoltageAr": "0 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00091"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_3",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة دعسة الوقود القناة 1 (PWM1 — مرجعي)",
+    "functionEn": "Pedal Signal Channel 1 (Ref)",
+    "signalType": "PWM",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "PWM1",
+    "expectedVoltageAr": "PWM 15% (سلو) → 85% (دعسة كاملة)",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "X2/2",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00091"
+    ],
+    "multimeterCheckStepsAr": [
+      "تأكد من تغير النسبة بسلاسة دون انقطاع."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_4",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/4",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة دعسة الوقود القناة 2 (PWM2 عكسية — مرجعي)",
+    "functionEn": "Pedal Signal Channel 2 (Ref)",
+    "signalType": "PWM",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "PWM2",
+    "expectedVoltageAr": "PWM 85% (سلو) → 15% (دعسة كاملة)",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "X2/2",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00091"
+    ],
+    "multimeterCheckStepsAr": [
+      "مجموع PWM1 + PWM2 يجب أن يبقى ثابتاً تقريباً (~100%)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_5",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/5",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مفتاح السلو / Kickdown للدعسة (مرجعي)",
+    "functionEn": "Pedal Idle / Kickdown Switch (Ref)",
+    "signalType": "Digital",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "IDLE-SW",
+    "expectedVoltageAr": "يتغير عند تحرير الدواسة تماماً",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00091"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_6",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/6",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس شوط الدبرياج (مرجعي)",
+    "functionEn": "Clutch Travel Signal (Ref)",
+    "signalType": "Analog/PWM",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "CLUTCH",
+    "expectedVoltageAr": "يتغير بسلاسة من 0% إلى 100%",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00598",
+      "03192"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_7",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/7",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مفتاح وضع الحياد في القير Neutral (مرجعي)",
+    "functionEn": "Gearbox Neutral Switch (Ref)",
+    "signalType": "Switch",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "NEUT",
+    "expectedVoltageAr": "مغلق في الحياد N (شرط تشغيل المارش)",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "تلف هذا المفتاح يمنع تشغيل المارش تماماً."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ffr_x2_8",
+    "moduleVariantId": "ecu_ffr",
+    "connectorId": "conn_ffr_x2",
+    "pinNumber": "X2/8",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مفتاح غيار الرجوع للخلف Reverse (مرجعي)",
+    "functionEn": "Reverse Gear Switch (Ref)",
+    "signalType": "Switch",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "REV",
+    "expectedVoltageAr": "مغلق عند تعشيق R",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k01",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K01",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية البطارية +30 (Terminal 30 #1 — مرجعي)",
+    "functionEn": "Battery +30 #1 (Ref)",
+    "signalType": "24V Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30009",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز EDC17",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس تحت الحمل بالنسبة للأرضي K02."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k03",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K03",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية البطارية +30 (Terminal 30 #2 — مرجعي)",
+    "functionEn": "Battery +30 #2 (Ref)",
+    "signalType": "24V Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30009",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز EDC17",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k02",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K02",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة Terminal 31 #1 (مرجعي)",
+    "functionEn": "Power Ground 31 #1 (Ref)",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k04",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K04",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة Terminal 31 #2 (مرجعي)",
+    "functionEn": "Power Ground 31 #2 (Ref)",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k15",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K15",
+    "row": 0,
+    "col": 4,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة إيقاظ الكونتاك Terminal 15 (مرجعي)",
+    "functionEn": "Ignition Wake-up KL15 (Ref)",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15000",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز KL15",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k54",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K54",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة المحرك Powertrain CAN High (إلى PTM)",
+    "functionEn": "Powertrain CAN High (to PTM)",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "PT-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [
+      "قس 60 Ω بين K54 و K55 والبطارية مفصولة."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k55",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K55",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة المحرك Powertrain CAN Low (إلى PTM)",
+    "functionEn": "Powertrain CAN Low (to PTM)",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "PT-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k72",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K72",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة معالجة العادم Aftertreatment CAN-H (SCR/NOx)",
+    "functionEn": "Aftertreatment CAN High",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "EXH-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k73",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K73",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة معالجة العادم Aftertreatment CAN-L (SCR/NOx)",
+    "functionEn": "Aftertreatment CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "EXH-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_k90",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_veh",
+    "pinNumber": "K90",
+    "row": 1,
+    "col": 4,
+    "connectorView": "MATING_FACE",
+    "functionAr": null,
+    "functionEn": null,
+    "signalType": null,
+    "direction": "UNKNOWN",
+    "wireColor": null,
+    "wireNumber": null,
+    "expectedVoltageAr": null,
+    "measurementConditionAr": null,
+    "referencePointAr": null,
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "MISSING"
+  },
+  {
+    "id": "pin_e17_m01",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M01",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مجموعة البخاخات Bank 1 (تحذير جهد عالٍ — مرجعي)",
+    "functionEn": "Injector Bank 1 High-Voltage",
+    "signalType": "High-V Pulse",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ-B1",
+    "expectedVoltageAr": "نبضة حقن (أوسيلوسكوب فقط)",
+    "measurementConditionAr": "المحرك يعمل",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m02",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M02",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مجموعة البخاخات Bank 2 (تحذير جهد عالٍ — مرجعي)",
+    "functionEn": "Injector Bank 2 High-Voltage",
+    "signalType": "High-V Pulse",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "INJ-B2",
+    "expectedVoltageAr": "نبضة حقن (أوسيلوسكوب فقط)",
+    "measurementConditionAr": "المحرك يعمل",
+    "referencePointAr": "أرضي",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m10",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M10",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية الحساسات 5V المرجعية (مرجعي)",
+    "functionEn": "5V Sensor Ref Supply",
+    "signalType": "5V DC",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "5V-REF",
+    "expectedVoltageAr": "5.0 V ± 0.1 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "SGND",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m11",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M11",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس ضغط المسطرة Rail Pressure (مرجعي)",
+    "functionEn": "Rail Pressure Signal",
+    "signalType": "0.5–4.5V",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "RAIL-P",
+    "expectedVoltageAr": "0.5V توقف | ~1.3V سلو",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "SGND",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m22",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M22",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس الكرنك Crank + (مرجعي)",
+    "functionEn": "Crankshaft Signal +",
+    "signalType": "AC / Hall",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "CRK+",
+    "expectedVoltageAr": "نبضة دوران الكرنك",
+    "measurementConditionAr": "تدوير/تشغيل",
+    "referencePointAr": "M23",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00190"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m23",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M23",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مرجع حساس الكرنك Crank - (مرجعي)",
+    "functionEn": "Crankshaft Return -",
+    "signalType": "Return",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "CRK-",
+    "expectedVoltageAr": "مرجع تفاضلي",
+    "measurementConditionAr": "تدوير/تشغيل",
+    "referencePointAr": "M22",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00190"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m34",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M34",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تحكم/اتصال مشغل التيربو المتغير VGT (مرجعي)",
+    "functionEn": "VGT Actuator CAN/PWM",
+    "signalType": "CAN / PWM",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "VGT",
+    "expectedVoltageAr": "حزم تحكم VGT",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00102",
+      "03088"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_e17_m45",
+    "moduleVariantId": "ecu_edc17cv42",
+    "connectorId": "conn_edc17_eng",
+    "pinNumber": "M45",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة حساس الضغط التفاضلي DPF ΔP (مرجعي)",
+    "functionEn": "DPF Differential Pressure Signal",
+    "signalType": "0.5–4.5V",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "DPF-DP",
+    "expectedVoltageAr": "0.5V متوقف | 0.6–1.0V سلو",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "SGND",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_1",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 (+24V — مرجعي)",
+    "functionEn": "Terminal 30 +24V",
+    "signalType": "24V Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30000",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "OFF/ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز PTM",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_2",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة الكونتاك Terminal 15 (+24V — مرجعي)",
+    "functionEn": "Terminal 15 Wake-up",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15000",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز KL15",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_3",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة Terminal 31 (خط 31000 — مرجعي)",
+    "functionEn": "Ground 31",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31000",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_4",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/4",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "خط اتصال LIN لمفاتيح عمود القيادة والمقود",
+    "functionEn": "Steering Column LIN Bus",
+    "signalType": "LIN Bus",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "LIN1",
+    "expectedVoltageAr": "9 – 22 V نبضي",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [
+      "توقف أزرار المقود يشير لقطع خط LIN أو قصره."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_5",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/5",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN High (EDC17/TCU/EBS)",
+    "functionEn": "Powertrain T-CAN High",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_6",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/6",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN Low (EDC17/TCU/EBS)",
+    "functionEn": "Powertrain T-CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_7",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/7",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة العدادات I-CAN High (ZBR2 / INST)",
+    "functionEn": "Instrumentation I-CAN High",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "I-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ptm_8",
+    "moduleVariantId": "ecu_ptm",
+    "connectorId": "conn_ptm_x1",
+    "pinNumber": "P1/8",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة العدادات I-CAN Low (ZBR2 / INST)",
+    "functionEn": "Instrumentation I-CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "I-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_1",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 لصمامات الفرامل (+24V)",
+    "functionEn": "EBS Valve Power +30",
+    "signalType": "24V High-Current",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30-EBS",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "OFF/ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز EBS Power",
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_2",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية المعالج Terminal 15 (الكونتاك)",
+    "functionEn": "EBS Logic Ignition +15",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15-EBS",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز EBS KL15",
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_3",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي السلامة Terminal 31",
+    "functionEn": "EBS Safety Ground 31",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31-EBS",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_4",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/4",
+    "row": 0,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة T-CAN High (مع FFR/EDC/ECAS)",
+    "functionEn": "T-CAN High",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03200",
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_5",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/5",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة T-CAN Low",
+    "functionEn": "T-CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_6",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/6",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة Brake CAN لمعدّلات المحاور وحساسات ESP",
+    "functionEn": "Axle Modulator Brake CAN",
+    "signalType": "Private CAN",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "BRK-CAN",
+    "expectedVoltageAr": "حزم Brake CAN (60Ω بدون بطارية)",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "00789",
+      "00790"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_7",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/7",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة فرامل المقطورة ISO 11992 (مقبس ABS 7-Pin)",
+    "functionEn": "Trailer CAN ISO 11992",
+    "signalType": "ISO 11992",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "TRL-CAN",
+    "expectedVoltageAr": "إشارة تفاضلية 24V ISO 11992",
+    "measurementConditionAr": "عند وصل المقطورة",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ebs_8",
+    "moduleVariantId": "ecu_ebs5",
+    "connectorId": "conn_ebs5_x1",
+    "pinNumber": "E1/8",
+    "row": 1,
+    "col": 3,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مداخل دواسة الفرامل الإلكترونية (PWM1/PWM2)",
+    "functionEn": "Foot Brake Module Inputs",
+    "signalType": "Dual PWM",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "FBM-SIG",
+    "expectedVoltageAr": "قناتان متعاكستان من دواسة EBS",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "E1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ecas_1",
+    "moduleVariantId": "ecu_ecas",
+    "connectorId": "conn_ecas_x1",
+    "pinNumber": "C1/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 (+24V)",
+    "functionEn": "ECAS +30 Supply",
+    "signalType": "24V Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30-ECAS",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "OFF/ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز ECAS",
+    "relatedFaultCodes": [
+      "03100"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ecas_2",
+    "moduleVariantId": "ecu_ecas",
+    "connectorId": "conn_ecas_x1",
+    "pinNumber": "C1/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية الكونتاك Terminal 15 (+24V)",
+    "functionEn": "ECAS +15 Ignition",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15-ECAS",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ecas_3",
+    "moduleVariantId": "ecu_ecas",
+    "connectorId": "conn_ecas_x1",
+    "pinNumber": "C1/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة Terminal 31",
+    "functionEn": "ECAS Ground 31",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31-ECAS",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ecas_4",
+    "moduleVariantId": "ecu_ecas",
+    "connectorId": "conn_ecas_x1",
+    "pinNumber": "C1/4",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة T-CAN (اتصال مع EBS5 و ZBR2)",
+    "functionEn": "ECAS T-CAN H/L",
+    "signalType": "CAN",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN",
+    "expectedVoltageAr": "60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_ecas_5",
+    "moduleVariantId": "ecu_ecas",
+    "connectorId": "conn_ecas_x1",
+    "pinNumber": "C1/5",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "دخل حساس ارتفاع المحور الخلفي B129 (~120Ω)",
+    "functionEn": "Rear Axle Height Sensor B129",
+    "signalType": "Inductive",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "HGT-R",
+    "expectedVoltageAr": "مقاومة الملف ~100–140Ω (مفصول)",
+    "measurementConditionAr": "فصل الفيشة للأوم",
+    "referencePointAr": "C1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03100"
+    ],
+    "multimeterCheckStepsAr": [
+      "افحص الذراع الميكانيكي ومقاومة الملف (100–140Ω)."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_ecas_6",
+    "moduleVariantId": "ecu_ecas",
+    "connectorId": "conn_ecas_x1",
+    "pinNumber": "C1/6",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "مخارج تحكم كتلة صمامات الوسائد (رفع/خفض)",
+    "functionEn": "Solenoid Valve Block Outputs",
+    "signalType": "24V Switched",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "VALVES",
+    "expectedVoltageAr": "24V عند تفعيل النفخ أو التفريغ",
+    "measurementConditionAr": "أمر رفع/خفض",
+    "referencePointAr": "C1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03100"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_tcu_1",
+    "moduleVariantId": "ecu_tcu",
+    "connectorId": "conn_tcu_x1",
+    "pinNumber": "T1/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 (تيار عالٍ للصمامات +24V)",
+    "functionEn": "TCU +30 High-Current",
+    "signalType": "24V Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30-TCU",
+    "expectedVoltageAr": "24.0 – 28.4 V تحت الحمل",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "T1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز TCU",
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "multimeterCheckStepsAr": [
+      "افحص الجهد تحت الحمل (لمبة 21W) لاكتشاف سلك متآكل فوق القير."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_tcu_2",
+    "moduleVariantId": "ecu_tcu",
+    "connectorId": "conn_tcu_x1",
+    "pinNumber": "T1/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية الكونتاك Terminal 15 (+24V Wake-up)",
+    "functionEn": "TCU +15 Ignition",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15-TCU",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "T1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز TCU KL15",
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_tcu_3",
+    "moduleVariantId": "ecu_tcu",
+    "connectorId": "conn_tcu_x1",
+    "pinNumber": "T1/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي القير الثقيل Terminal 31",
+    "functionEn": "TCU Heavy Ground 31",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31-TCU",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_tcu_4",
+    "moduleVariantId": "ecu_tcu",
+    "connectorId": "conn_tcu_x1",
+    "pinNumber": "T1/4",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN High (مع FFR/EDC)",
+    "functionEn": "TCU T-CAN High",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_tcu_5",
+    "moduleVariantId": "ecu_tcu",
+    "connectorId": "conn_tcu_x1",
+    "pinNumber": "T1/5",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة نقل الحركة T-CAN Low",
+    "functionEn": "TCU T-CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "T-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_tcu_6",
+    "moduleVariantId": "ecu_tcu",
+    "connectorId": "conn_tcu_x1",
+    "pinNumber": "T1/6",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تحكم وحساس مشغل الدبرياج ConAct (4 صمامات + حساس شوط)",
+    "functionEn": "Clutch Actuator Control & Travel",
+    "signalType": "24V / 5V",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "CLUTCH",
+    "expectedVoltageAr": "مراقبة الشوط في Live Data",
+    "measurementConditionAr": "تعليم الدبرياج",
+    "referencePointAr": "T1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "03192"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_scr_1",
+    "moduleVariantId": "ecu_scr",
+    "connectorId": "conn_scr_x1",
+    "pinNumber": "S1/1",
+    "row": 0,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تغذية دائمة Terminal 30 (ضرورية لدورة التفريغ بعد الإطفاء)",
+    "functionEn": "SCR +30 After-Run Supply",
+    "signalType": "24V Power",
+    "direction": "POWER",
+    "wireColor": null,
+    "wireNumber": "30-SCR",
+    "expectedVoltageAr": "24.0 – 28.4 V",
+    "measurementConditionAr": "OFF/ON",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": "فيوز SCR",
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_scr_2",
+    "moduleVariantId": "ecu_scr",
+    "connectorId": "conn_scr_x1",
+    "pinNumber": "S1/2",
+    "row": 0,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "إشارة الكونتاك Terminal 15 (+24V)",
+    "functionEn": "SCR +15 Wake-up",
+    "signalType": "24V Switched",
+    "direction": "INPUT",
+    "wireColor": null,
+    "wireNumber": "15-SCR",
+    "expectedVoltageAr": "0V OFF | 24V ON",
+    "measurementConditionAr": "تبديل الكونتاك",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_scr_3",
+    "moduleVariantId": "ecu_scr",
+    "connectorId": "conn_scr_x1",
+    "pinNumber": "S1/3",
+    "row": 0,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "أرضي الوحدة Terminal 31",
+    "functionEn": "SCR Ground 31",
+    "signalType": "Ground",
+    "direction": "GROUND",
+    "wireColor": null,
+    "wireNumber": "31-SCR",
+    "expectedVoltageAr": "هبوط جهد < 0.2 V",
+    "measurementConditionAr": "الكونتاك ON",
+    "referencePointAr": "سالب البطارية",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_scr_4",
+    "moduleVariantId": "ecu_scr",
+    "connectorId": "conn_scr_x1",
+    "pinNumber": "S1/4",
+    "row": 1,
+    "col": 0,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة Exhaust CAN High (تتصل بـ EDC7 B25 وحساسات NOx)",
+    "functionEn": "Exhaust CAN High (to EDC B25)",
+    "signalType": "CAN-H",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "EXH-CAN-H",
+    "expectedVoltageAr": "2.5–3.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "multimeterCheckStepsAr": [
+      "تحقق من الاستمرارية مع الطرف B25 في EDC7C32."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "pin_scr_5",
+    "moduleVariantId": "ecu_scr",
+    "connectorId": "conn_scr_x1",
+    "pinNumber": "S1/5",
+    "row": 1,
+    "col": 1,
+    "connectorView": "MATING_FACE",
+    "functionAr": "شبكة Exhaust CAN Low (مع حساسات NOx)",
+    "functionEn": "Exhaust CAN Low",
+    "signalType": "CAN-L",
+    "direction": "BIDIRECTIONAL",
+    "wireColor": null,
+    "wireNumber": "EXH-CAN-L",
+    "expectedVoltageAr": "1.5–2.5V | 60Ω بدون بطارية",
+    "measurementConditionAr": "فصل البطارية للأوم",
+    "referencePointAr": "Terminal 31",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "multimeterCheckStepsAr": [],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "pin_scr_6",
+    "moduleVariantId": "ecu_scr",
+    "connectorId": "conn_scr_x1",
+    "pinNumber": "S1/6",
+    "row": 1,
+    "col": 2,
+    "connectorView": "MATING_FACE",
+    "functionAr": "تحكم بخاخ حقن اليوريا Dosing Module (PWM)",
+    "functionEn": "AdBlue Dosing Valve PWM",
+    "signalType": "24V PWM",
+    "direction": "OUTPUT",
+    "wireColor": null,
+    "wireNumber": "DOSING",
+    "expectedVoltageAr": "مقاومة ملف البخاخ ~11–14Ω (مفصول)",
+    "measurementConditionAr": "فصل الفيشة للأوم",
+    "referencePointAr": "S1/3",
+    "connectedComponentId": null,
+    "connectedPinId": null,
+    "fuseOrRelay": null,
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "multimeterCheckStepsAr": [
+      "افحص تبلور اليوريا حول فوهة البخاخ ومقاومة ملفه."
+    ],
+    "measurementSpecIds": [],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  }
+]

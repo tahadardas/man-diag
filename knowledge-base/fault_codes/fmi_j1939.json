@@ -1,0 +1,140 @@
+[
+  {
+    "fmi": 0,
+    "titleAr": "بيانات صالحة ولكن أعلى من نطاق التشغيل الطبيعي (الأشد خطورة)",
+    "titleEn": "Data Valid But Above Normal Operational Range - Most Severe",
+    "electricalMeaningAr": "القيمة تجاوزت الحد الأقصى المسموح به بشكل حرج."
+  },
+  {
+    "fmi": 1,
+    "titleAr": "بيانات صالحة ولكن أقل من نطاق التشغيل الطبيعي (الأشد خطورة)",
+    "titleEn": "Data Valid But Below Normal Operational Range - Most Severe",
+    "electricalMeaningAr": "القيمة انخفضت عن الحد الأدنى المسموح به بشكل حرج (مثل هبوط ضغط الوقود أو الزيت)."
+  },
+  {
+    "fmi": 2,
+    "titleAr": "بيانات متقطعة أو غير منتظمة أو غير منطقية",
+    "titleEn": "Data Erratic, Intermittent Or Incorrect",
+    "electricalMeaningAr": "إشارة متذبذبة أو غير معقولة مقارنة بحساسات أخرى (Plausibility)."
+  },
+  {
+    "fmi": 3,
+    "titleAr": "جهد أعلى من الطبيعي أو قصر مع المصدر الموجب (+)",
+    "titleEn": "Voltage Above Normal, Or Shorted To High Source",
+    "electricalMeaningAr": "الجهد مرتفع (مثلاً >4.8V في حساس 5V) — غالباً قصر مع الموجب أو قطع خط الأرضي."
+  },
+  {
+    "fmi": 4,
+    "titleAr": "جهد أقل من الطبيعي أو قصر مع الأرضي (-)",
+    "titleEn": "Voltage Below Normal, Or Shorted To Low Source",
+    "electricalMeaningAr": "الجهد منخفض جداً (~0V) — غالباً قصر مع الأرضي أو فقدان التغذية."
+  },
+  {
+    "fmi": 5,
+    "titleAr": "تيار أقل من الطبيعي أو دائرة مفتوحة (قطع سلك)",
+    "titleEn": "Current Below Normal Or Open Circuit",
+    "electricalMeaningAr": "قطع في السلك أو فصل الفيشة أو تلف ملف المشغل."
+  },
+  {
+    "fmi": 6,
+    "titleAr": "تيار أعلى من الطبيعي أو دائرة مؤرضة (قصر)",
+    "titleEn": "Current Above Normal Or Grounded Circuit",
+    "electricalMeaningAr": "سحب تيار مفرط أو قصر في المشغل أو الضفيرة."
+  },
+  {
+    "fmi": 7,
+    "titleAr": "النظام الميكانيكي لا يستجيب أو خارج الضبط",
+    "titleEn": "Mechanical System Not Responding Or Out Of Adjustment",
+    "electricalMeaningAr": "مشكلة ميكانيكية (صمام عالق، تيبس VGT، تسريب هواء أو راجع بخاخات)."
+  },
+  {
+    "fmi": 8,
+    "titleAr": "تردد أو عرض نبضة أو فترة غير طبيعية",
+    "titleEn": "Abnormal Frequency Or Pulse Width Or Period",
+    "electricalMeaningAr": "تشوه في إشارة PWM أو تردد حساس السرعة/الكرنك."
+  },
+  {
+    "fmi": 9,
+    "titleAr": "معدل تحديث غير طبيعي (تأخر/فقدان رسالة CAN)",
+    "titleEn": "Abnormal Update Rate",
+    "electricalMeaningAr": "توقف وصول حزم CAN من وحدة أخرى (مثل T-CAN بين EDC وFFR)."
+  },
+  {
+    "fmi": 10,
+    "titleAr": "معدل تغير غير طبيعي",
+    "titleEn": "Abnormal Rate Of Change",
+    "electricalMeaningAr": "تغير مفاجئ غير منطقي أو تسريب سريع في الضغط (مثل SPN 03779-10)."
+  },
+  {
+    "fmi": 11,
+    "titleAr": "السبب الجذري غير معروف",
+    "titleEn": "Root Cause Not Known",
+    "electricalMeaningAr": "عطل مركب يتطلب فحص الأكواد المصاحبة."
+  },
+  {
+    "fmi": 12,
+    "titleAr": "مكوّن أو جهاز ذكي تالف",
+    "titleEn": "Bad Intelligent Device Or Component",
+    "electricalMeaningAr": "خلل داخلي في وحدة ذكية أو حساس CAN (بعد التأكد من التغذية والأرضي)."
+  },
+  {
+    "fmi": 13,
+    "titleAr": "خارج المعايرة (يحتاج برمجة/تعليم)",
+    "titleEn": "Out Of Calibration",
+    "electricalMeaningAr": "يتطلب إعادة معايرة (مثل الدبرياج أو ECAS أو VGT)."
+  },
+  {
+    "fmi": 14,
+    "titleAr": "تعليمات خاصة",
+    "titleEn": "Special Instructions",
+    "electricalMeaningAr": "تحقق من وصف الكود الخاص بـ MAN-cats."
+  },
+  {
+    "fmi": 15,
+    "titleAr": "بيانات أعلى من الطبيعي — أقل خطورة (تحذير مبكر)",
+    "titleEn": "Data Valid But Above Normal - Least Severe",
+    "electricalMeaningAr": "ارتفاع طفيف عن الطبيعي."
+  },
+  {
+    "fmi": 16,
+    "titleAr": "بيانات أعلى من الطبيعي — خطورة متوسطة",
+    "titleEn": "Data Valid But Above Normal - Moderately Severe",
+    "electricalMeaningAr": "ارتفاع متوسط يتطلب الفحص."
+  },
+  {
+    "fmi": 17,
+    "titleAr": "بيانات أقل من الطبيعي — أقل خطورة",
+    "titleEn": "Data Valid But Below Normal - Least Severe",
+    "electricalMeaningAr": "انخفاض طفيف عن الطبيعي."
+  },
+  {
+    "fmi": 18,
+    "titleAr": "بيانات أقل من الطبيعي — خطورة متوسطة",
+    "titleEn": "Data Valid But Below Normal - Moderately Severe",
+    "electricalMeaningAr": "انخفاض متوسط يتطلب الفحص."
+  },
+  {
+    "fmi": 19,
+    "titleAr": "بيانات شبكة CAN المستقبلة بها خطأ",
+    "titleEn": "Received Network Data In Error",
+    "electricalMeaningAr": "الوحدة المرسلة تبث إشارة خطأ عبر CAN — افحص الوحدة المرسلة أولاً!"
+  },
+  {
+    "fmi": 20,
+    "titleAr": "بيانات منحرفة للأعلى (Data Drifted High)",
+    "titleEn": "Data Drifted High",
+    "electricalMeaningAr": "انحراف القراءة نحو الأعلى."
+  },
+  {
+    "fmi": 21,
+    "titleAr": "بيانات منحرفة للأسفل (Data Drifted Low)",
+    "titleEn": "Data Drifted Low",
+    "electricalMeaningAr": "انحراف القراءة نحو الأسفل."
+  },
+  {
+    "fmi": 31,
+    "titleAr": "الحالة موجودة (Condition Exists)",
+    "titleEn": "Condition Exists",
+    "electricalMeaningAr": "حدث شرط العطل المحدد في الكود."
+  }
+]

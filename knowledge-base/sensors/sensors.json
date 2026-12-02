@@ -1,0 +1,4627 @@
+[
+  {
+    "id": "sens_rail_pressure",
+    "nameAr": "حساس ضغط مسطرة الوقود (Rail Pressure)",
+    "nameEn": "Common Rail Fuel Pressure Sensor",
+    "nameDe": "Raildrucksensor",
+    "categoryAr": "نظام الوقود والحقن",
+    "manOemPartNumbers": [
+      "51.27421-0163",
+      "51.27421-0263"
+    ],
+    "manufacturerName": "Bosch",
+    "manufacturerPartNumbers": [
+      "0 281 002 842"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس الضغط الفعلي للوقود داخل مسطرة Common Rail وإرسال إشارة جهد دقيقة إلى EDC لضبط وحدة MProp.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مثبت على طرف مسطرة الوقود عالية الضغط (Common Rail) بجانب المحرك",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف Bosch قياسية (تحقق من وجه الفيشة والرقم المحفور قبل القياس)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "أرضي الحساس (Sensor GND)",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي إلكتروني من EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "يتطلب مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة ضغط المسطرة (Signal Output)",
+        "functionEn": "Pressure Signal Output",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog Linear",
+        "ecuCorrespondingPin": "يتطلب مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "تغذية مرجعية 5V من EDC",
+        "functionEn": "5V Reference Supply",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC Ref",
+        "ecuCorrespondingPin": "يتطلب مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي إلكتروني مرجعي معزول من EDC",
+    "signalTypeAr": "تماثلي خطي (0.5V إلى 4.5V)",
+    "expectedWaveformAr": "جهد مستمر يرتفع خطياً مع ارتفاع ضغط الوقود داخل المسطرة",
+    "normalRangeAr": "0.5V (ضغط صفري) حتى ~4.5V (أقصى ضغط 1800 بار)",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح بقياس المقاومة — حساس إلكتروني نشط",
+    "engineOffValuesAr": "حوالي 0.50 V ± 0.05 V (الكونتاك ON والمحرك متوقف دون ضغط متبقٍ)",
+    "engineIdleValuesAr": "حوالي 1.0 – 1.4 V (ضغط سلو ~350–450 بار حسب المحرك)",
+    "underLoadValuesAr": "حتى 3.5 – 4.2 V تحت الحمل الكامل (1400–1800 بار)",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "أطراف ADC المخصصة في Connector B (راجع مخطط VIN للرقم الدقيق)",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "صعوبة أو عدم تشغيل المحرك",
+      "إطفاء المحرك فجأة وإضاءة لمبة التحذير الحمراء",
+      "ضعف شديد بالعزم ودخول وضع الطوارئ (Limp Mode)"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "multimeterTestProcedureAr": [
+      "قس جهد التغذية 5V بين الطرف 3 والطرف 1 مع فتح الكونتاك.",
+      "قس جهد الإشارة على الطرف 2 عند توقف المحرك (يجب أن يكون قريباً من 0.5V).",
+      "قارن قراءة الجهد مع قراءة الضغط الفعلي على جهاز الفحص أثناء التدوير (Cranking)."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "راقب استقرار خط 5V وعدم وجود تموجات أو انقطاعات لحظية أثناء اهتزاز الضفيرة."
+    ],
+    "benchTestProcedureAr": [
+      "يمكن التحقق من خرج الصفر بتوصيل تغذية 5V منظمة بدقة على طاولة الفحص (يجب أن يقرأ ~0.5V عند ضغط جوي)."
+    ],
+    "harnessVerificationAr": [
+      "افصل فيشة EDC وفيشة الحساس وتأكد من الاستمرارية (<1 Ω) وعدم وجود قصر مع الموجب أو الأرضي."
+    ],
+    "testProhibitionsAr": [
+      "يُمنع فك الحساس والمحرك يعمل أو قبل هبوط ضغط المسطرة بالكامل!",
+      "يُمنع قياس المقاومة أو حقن 24V على أي طرف من أطرافه."
+    ],
+    "calibrationCurve": [
+      {
+        "inputValue": 0.0,
+        "inputUnit": "bar",
+        "outputValue": 0.5,
+        "outputUnit": "V"
+      },
+      {
+        "inputValue": 450.0,
+        "inputUnit": "bar",
+        "outputValue": 1.5,
+        "outputUnit": "V"
+      },
+      {
+        "inputValue": 1800.0,
+        "inputUnit": "bar",
+        "outputValue": 4.5,
+        "outputUnit": "V"
+      }
+    ],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_boost_tmap",
+    "nameAr": "حساس ضغط وحرارة هواء التيربو (Boost / TMAP)",
+    "nameEn": "Charge Air Pressure & Temp Sensor",
+    "nameDe": "Ladedruck- und Ladelufttemperatursensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [
+      "51.27421-0180",
+      "51.27421-0216",
+      "51.27421-0261"
+    ],
+    "manufacturerName": "Bosch",
+    "manufacturerPartNumbers": [
+      "0 281 002 233",
+      "0 281 006 212"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس ضغط التيربو (Boost) وحرارة هواء السحب بعد المبرد (Intercooler) لحساب كتلة الهواء وكمية الحقن.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مثبت على مشعب السحب (Intake Manifold) بعد مبرد الهواء Intercooler",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف Bosch مدمجة (ضغط + حرارة NTC) — تحقق من ترقيم 1-4 على جسم الفيشة",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "أرضي الحساس المشترك",
+        "functionEn": "Common Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة حرارة هواء السحب (NTC)",
+        "functionEn": "Intake Air Temp (NTC)",
+        "supplyVoltage": "5V Pull-up",
+        "groundType": null,
+        "signalType": "NTC Analog",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "تغذية 5V المرجعية",
+        "functionEn": "5V Reference Supply",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC Ref",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "إشارة ضغط التيربو (Pressure Signal)",
+        "functionEn": "Boost Pressure Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog Linear",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي مرجعي من EDC",
+    "signalTypeAr": "تماثلي خطي للضغط + NTC للحرارة",
+    "expectedWaveformAr": "جهد مستمر يتصاعد مع ضغط التيربو؛ وانخفاض الجهد بارتفاع الحرارة لقسم NTC",
+    "normalRangeAr": "الضغط الجوي عند التوقف ≈ 1.0 بار مطلق (~1.1–1.4V)؛ تحت الحمل حتى ~3.5–4.0 بار مطلق",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح قياس المقاومة لقسم الحرارة (بين 1 و2 فقط بعد فصل الفيشة)، وغير مسموح لقسم الضغط",
+    "engineOffValuesAr": "يجب أن تطابق قراءة الضغط على جهاز الفحص الضغط الجوي المحيط (±50 mbar)",
+    "engineIdleValuesAr": "حوالي 1.05 – 1.15 بار مطلق عند السلو",
+    "underLoadValuesAr": "2.2 – 3.5 بار مطلق تحت الحمل الكامل",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "راجع مخطط VIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "ضعف عزم المحرك وتأخر استجابة التيربو",
+      "دخان أسود أو زيادة استهلاك الوقود",
+      "انسداد الحساس بزيت التبخير والسخام (شائع جداً في MAN)"
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "00105",
+      "03088"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص نظافة رأس الحساس من الزيت والسخام أولاً.",
+      "قس تغذية 5V بين الطرف 3 والطرف 1 مع الكونتاك ON.",
+      "قارن قراءة الضغط عند إطفاء المحرك مع حساس الضغط الجوي."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "راقب استجابة جهد الطرف 4 عند التسارع المفاجئ."
+    ],
+    "benchTestProcedureAr": [
+      "يمكن اختبار قسم الضغط بمضخة يدوية مزودة بمانومتر وتغذية 5V، واختبار NTC بأومميتر."
+    ],
+    "harnessVerificationAr": [
+      "تحقق من سلامة الضفيرة من تسرب الزيت أو تقطع الأسلاك عند اهتزاز مشعب السحب."
+    ],
+    "testProhibitionsAr": [
+      "لا تنظف فتحة قياس الضغط بإبرة حادة أو هواء مضغوط عالٍ حتى لا يتلف الغشاء الداخلي."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_coolant_temp",
+    "nameAr": "حساس حرارة مياه التبريد (ECT)",
+    "nameEn": "Engine Coolant Temperature Sensor",
+    "nameDe": "Kühlmitteltemperatursensor",
+    "categoryAr": "التبريد والحرارة",
+    "manOemPartNumbers": [
+      "51.27421-0190"
+    ],
+    "manufacturerName": "Bosch / MAN",
+    "manufacturerPartNumbers": [
+      "51.27421-0190"
+    ],
+    "sensorType": "NTC",
+    "functionAr": "قياس درجة حرارة سائل تبريد المحرك لضبط كمية الحقن عند التشغيل البارد، تفعيل المروحة، وحماية المحرك من الحرارة.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836",
+      "eng_d0834",
+      "eng_d2866",
+      "eng_d2876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm"
+    ],
+    "locationAr": "على مسار خروج سائل التبريد في رأس المحرك / جسم الثرموستات",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف (لا تتطلب قطبية في NTC القياسي، لكن التزم بالترقيم المرجعي)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة المياه (5V Pull-up من EDC)",
+        "functionEn": "Coolant Temp Signal",
+        "supplyVoltage": "5.0 V (مفصول)",
+        "groundType": null,
+        "signalType": "NTC Analog",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس (Sensor GND)",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V Pull-up عبر مقاومة داخلية في EDC",
+    "groundTypeAr": "أرضي إلكتروني من EDC",
+    "signalTypeAr": "مقاومة حرارية سالبة NTC (تقل المقاومة بارتفاع الحرارة)",
+    "expectedWaveformAr": "جهد مستمر ينخفض تدريجياً مع سخونة المحرك (5.0V يعني قطع دائرة، 0V يعني قصر مع الأرضي)",
+    "normalRangeAr": "20°C ≈ 2200–2800 Ω (3.0–3.5V) | 60°C ≈ 800 Ω (~2.2V) | 80°C ≈ 270–380 Ω (1.0–1.3V) [منحنى NTC مرجعي عام — راجع معايرة القطعة]",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة تماماً (لا تقس المقاومة والفيشة متصلة!)",
+    "engineOffValuesAr": "محرك بارد (20°C): ~3.0–3.5 V",
+    "engineIdleValuesAr": "حرارة تشغيل (80–85°C): ~1.0–1.3 V",
+    "underLoadValuesAr": "ارتفاع غير طبيعي (>98°C): تفعيل المروحة والتحذير",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "راجع مخطط VIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "صعوبة التشغيل في الجو البارد",
+      "عمل مروحة التبريد بأقصى سرعة باستمرار",
+      "توقف الريتاردر أو خفض عزم المحرك لحماية الحرارة"
+    ],
+    "relatedFaultCodes": [
+      "00110"
+    ],
+    "multimeterTestProcedureAr": [
+      "افصل الفيشة وقس جهد التغذية Pull-up (يجب أن يكون 5.0V ± 0.1V مع الكونتاك ON).",
+      "قس مقاومة الحساس نفسه بالأومميتر وقارنها بجدول المعايرة حسب درجة الحرارة.",
+      "تأكد من عدم وجود 5.0V ثابتة (دائرة مفتوحة) أو 0.0V (قصر بالأرضي)."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "غير مطلوب عادةً إلا عند الشك بتقطع متقطع أثناء الاهتزاز."
+    ],
+    "benchTestProcedureAr": [
+      "اغمر طرف الحساس في ماء ساخن بدرجة معروفة (مثلاً 60°C) وقس المقاومة وتحقق من تغيرها السلس."
+    ],
+    "harnessVerificationAr": [
+      "تحقق من خلو الفيشة من الأكسدة أو زيت المحرك."
+    ],
+    "testProhibitionsAr": [
+      "لا تفك الحساس والمحرك ساخن وتحت ضغط لتفادي الحروق الشديدة!",
+      "يُمنع قياس المقاومة والفيشة موصلة بالعقل."
+    ],
+    "calibrationCurve": [
+      {
+        "inputValue": 20.0,
+        "inputUnit": "°C",
+        "outputValue": 2500.0,
+        "outputUnit": "Ω"
+      },
+      {
+        "inputValue": 40.0,
+        "inputUnit": "°C",
+        "outputValue": 1100.0,
+        "outputUnit": "Ω"
+      },
+      {
+        "inputValue": 60.0,
+        "inputUnit": "°C",
+        "outputValue": 800.0,
+        "outputUnit": "Ω"
+      },
+      {
+        "inputValue": 80.0,
+        "inputUnit": "°C",
+        "outputValue": 325.0,
+        "outputUnit": "Ω"
+      }
+    ],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_oil_pressure",
+    "nameAr": "حساس ضغط زيت المحرك",
+    "nameEn": "Engine Oil Pressure Sensor",
+    "nameDe": "Öldrucksensor",
+    "categoryAr": "نظام التزييت",
+    "manOemPartNumbers": [
+      "51.27421-0246",
+      "51.27421-0262"
+    ],
+    "manufacturerName": "MAN / Bosch",
+    "manufacturerPartNumbers": [
+      "51.27421-0246",
+      "51.27421-0262"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس ضغط زيت المحرك الفعلي وإرسال الإشارة إلى EDC ومراقبة المعقولية عند توقف المحرك وتشغيله.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على جانب كتلة المحرك قرب فلتر ومبرد الزيت",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف (5V / GND / Signal) — راجع رقم القطعة للتأكد من النسخة",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة ضغط الزيت",
+        "functionEn": "Oil Pressure Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "تغذية 5V المرجعية",
+        "functionEn": "5V Reference",
+        "supplyVoltage": "5.0 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي إلكتروني من EDC",
+    "signalTypeAr": "تماثلي خطي (0.5–4.5V)",
+    "expectedWaveformAr": "جهد يزداد مع ضغط الزيت؛ قراءة > 500 mbar والمحرك متوقف تسجل كود معقولية SPN 03082",
+    "normalRangeAr": "المحرك متوقف: 0.0 بار (~0.5V) | سلو ساخن: ~1.5–2.5 بار | دوران عالٍ: ~4.0–5.5 بار",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — حساس إلكتروني نشط",
+    "engineOffValuesAr": "0.0 بار (~0.5V)؛ أي قراءة أعلى من 0.5 بار تسبب كود SPN 03082",
+    "engineIdleValuesAr": "1.5 – 2.8 بار حسب لزوجة وحرارة الزيت",
+    "underLoadValuesAr": "3.8 – 5.5 بار",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "راجع مخطط VIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار أحمر بانخفاض ضغط الزيت",
+      "تسجيل كود معقولية SPN 03082 رغم سلامة المحرك",
+      "تسرب الزيت من داخل جسم الحساس نحو الضفيرة وفيش EDC"
+    ],
+    "relatedFaultCodes": [
+      "00100",
+      "03082"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق أولاً من عدم تسرب زيت داخل فيشة الحساس وفيشة EDC.",
+      "قس تغذية 5V والأرضي.",
+      "قارن القراءة الإلكترونية مع ساعة ضغط ميكانيكية مستقلة قبل تشغيل المحرك لفترات طويلة."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "راقب ثبات الإشارة وعدم تذبذبها الحاد."
+    ],
+    "benchTestProcedureAr": [
+      "فحص الضغط الخارجي بمضخة هواء معايرة ومصدر 5V."
+    ],
+    "harnessVerificationAr": [
+      "افحص ضفيرة المحرك بحثاً عن تسرب الزيت داخل العازل (Capillary oil migration)."
+    ],
+    "testProhibitionsAr": [
+      "تحذير: لا تواصل تشغيل المحرك عند إنذار ضغط الزيت الحقيقي قبل التحقق بساعة ضغط ميكانيكية!"
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_crank_rpm",
+    "nameAr": "حساس دوران الكرنك (الحدافة / RPM)",
+    "nameEn": "Crankshaft Speed Sensor",
+    "nameDe": "Kurbelwellendrehzahlsensor",
+    "categoryAr": "التوقيت والدوران",
+    "manOemPartNumbers": [
+      "51.27120-7xxx"
+    ],
+    "manufacturerName": "Bosch / MAN",
+    "manufacturerPartNumbers": [
+      "Bosch Inductive 2-Pin"
+    ],
+    "sensorType": "INDUCTIVE",
+    "functionAr": "قياس سرعة دوران المحرك وموضع النقطة الميتة العليا (TDC) من ترس الحدافة لتحديد توقيت الحقن.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836",
+      "eng_d2866",
+      "eng_d2876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على جرس الحدافة (Flywheel Housing) في مؤخرة المحرك",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "حساس حثي 2 طرف (يوجد سلك شيلد Shield في بعض النسخ — لا تكتفِ بعدد الأطراف لتحديد النوع!)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة الحساس الموجبة (Signal +)",
+        "functionEn": "Inductive Signal +",
+        "supplyVoltage": "AC ذاتي التوليد",
+        "groundType": null,
+        "signalType": "AC Sine Wave",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة الحساس السالبة (Signal -)",
+        "functionEn": "Inductive Signal -",
+        "supplyVoltage": "AC Return",
+        "groundType": "مرجع تفاضلي",
+        "signalType": "AC Sine Wave",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "لا يتطلب تغذية خارجية (يولد جهداً متردداً AC ذاتياً)",
+    "groundTypeAr": "مرجع تفاضلي مع شيلد عزل",
+    "signalTypeAr": "إشارة جيبية مترددة AC مع فجوة أسنان التزامن",
+    "expectedWaveformAr": "موجة جيبية متكررة مع فجوة مرجعية (Missing Teeth) يرتفع جهدها وترددها مع زيادة RPM",
+    "normalRangeAr": "المقاومة الداخلية النموذجية للنوع الحثي ≈ 750–1100 Ω (تحقق من رقم القطعة)",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح قياس مقاومة الملف بين الطرفين بعد فصل الفيشة",
+    "engineOffValuesAr": "0 V AC والمحرك متوقف",
+    "engineIdleValuesAr": "جهد AC متصاعد (عادة > 1.5V AC أثناء التدوير وأعلى عند التشغيل)",
+    "underLoadValuesAr": "يرتفع التردد والسعة مع RPM",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "راجع مخطط VIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "عدم تشغيل المحرك أو تأخر طويل في التشغيل (الاعتماد الاحتياطي على حساس الكامات)",
+      "توقف المحرك المفاجئ وتذبذب عداد RPM",
+      "تسجيل SPN 00190"
+    ],
+    "relatedFaultCodes": [
+      "00190"
+    ],
+    "multimeterTestProcedureAr": [
+      "افصل الفيشة وقس مقاومة الملف بين الطرفين (لا توجد دائرة مفتوحة ∞ أو قصر 0Ω).",
+      "حول الأفوميتر إلى AC V وقس الجهد أثناء تدوير المارش (Cranking).",
+      "افحص الخلوص الهوائي ونظافة رأس الحساس من رايش الحديد."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "الأوسيلوسكوب هو الأداة الحاسمة لرؤية انتظام أسنان الحدافة واكتشاف سن مكسور أو انعكاس قطبية."
+    ],
+    "benchTestProcedureAr": [
+      "مرر قطعة حديد قرب رأس الحساس أثناء القياس على mV AC للتأكد من توليد نبضة."
+    ],
+    "harnessVerificationAr": [
+      "تحقق من سلامة العزل (Shield) وعدم تلامس السلك مع مواسير العادم."
+    ],
+    "testProhibitionsAr": [
+      "لا تحقن أي جهد في طرفي الحساس الحثي."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_speed",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_cam_phase",
+    "nameAr": "حساس دوران الكامات (الطور / التزامن)",
+    "nameEn": "Camshaft Position Sensor",
+    "nameDe": "Nockenwellensensor",
+    "categoryAr": "التوقيت والدوران",
+    "manOemPartNumbers": [
+      "51.27120.7037",
+      "51.27120.0016"
+    ],
+    "manufacturerName": "MAN / Bosch",
+    "manufacturerPartNumbers": [
+      "51.27120.7037"
+    ],
+    "sensorType": "INDUCTIVE",
+    "functionAr": "تحديد شوط الضغط والأسطوانة رقم 1 لمزامنة ترتيب الحقن (1-5-3-6-2-4) مع حساس الكرنك.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "بجوار ترس عمود الكامات في مقدمة أو مؤخرة رأس المحرك حسب الجيل",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "قد يكون حثياً (2 طرف) أو تأثير هول (3 أطراف) حسب الجيل — لا تفترض النوع من عدد الأطراف فقط",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة الكامات 1",
+        "functionEn": "Camshaft Signal 1",
+        "supplyVoltage": null,
+        "groundType": null,
+        "signalType": "Inductive / Hall",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة الكامات 2",
+        "functionEn": "Camshaft Signal 2",
+        "supplyVoltage": null,
+        "groundType": null,
+        "signalType": "Return",
+        "ecuCorrespondingPin": "راجع مخطط VIN",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "حسب النوع (ذاتي للحثي / 5V لهول)",
+    "groundTypeAr": "مرجعي من EDC",
+    "signalTypeAr": "نبضات تزامن الكامات",
+    "expectedWaveformAr": "موجة متزامنة بنسبة 1:2 مع حساس الكرنك",
+    "normalRangeAr": "يجب فحص التزامن بالأوسيلوسكوب ثنائي القناة مع حساس الكرنك",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح للنوع الحثي فقط بعد التحقق من رقم القطعة وفصل الفيشة",
+    "engineOffValuesAr": "0 V عند التوقف",
+    "engineIdleValuesAr": "نبضات متزامنة مع دوران المحرك",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "راجع مخطط VIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "تأخر التشغيل أو عدم التشغيل",
+      "عدم تزامن التوقيت بعد فك ترس التوقيت أو الطرمبة"
+    ],
+    "relatedFaultCodes": [
+      "00190",
+      "03004"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من رقم القطعة لتحديد ما إذا كان الحساس حثياً أم Hall Effect قبل أي قياس مقاومة."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "قارن قناة الكامات وقناة الكرنك معاً للتحقق من عدم وجود إزاحة ميكانيكية في التوقيت."
+    ],
+    "benchTestProcedureAr": [
+      "فحص استجابة النبضة خارجياً حسب نوع الحساس."
+    ],
+    "harnessVerificationAr": [
+      "تأكد من عدم عكس قطبية السلكين في الحساس الحثي لأن ذلك يفسد التزامن."
+    ],
+    "testProhibitionsAr": [
+      "يُمنع فحص المقاومة إذا كان الحساس من نوع Hall Effect (إلكتروني)."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_speed",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_low_fuel_press",
+    "nameAr": "حساس ضغط الوقود المنخفض (التغذية)",
+    "nameEn": "Low-Pressure Fuel Supply Sensor",
+    "nameDe": "Kraftstoffniederdrucksensor",
+    "categoryAr": "نظام الوقود والحقن",
+    "manOemPartNumbers": [
+      "51.27421-xxxx"
+    ],
+    "manufacturerName": "Bosch / MAN",
+    "manufacturerPartNumbers": [
+      "Bosch Low-Pressure Fuel Sensor"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "مراقبة ضغط الوقود القادم من مضخة التغذية بعد الفلتر إلى مضخة الضغط العالي CP3.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على جسم فلتر الوقود الرئيسي (Fuel Service Center)",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف (5V / GND / Signal)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "أرضي الحساس (Sensor GND)",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC A26 (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة ضغط الوقود المنخفض",
+        "functionEn": "Low Fuel Pressure Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog Linear",
+        "ecuCorrespondingPin": "EDC Conn B",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "تغذية 5V المرجعية",
+        "functionEn": "5V Reference",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "EDC A25 (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "تماثلي (0.5–4.5V)",
+    "expectedWaveformAr": "جهد متناسب مع ضغط خط التغذية المنخفض",
+    "normalRangeAr": "ضغط التغذية الطبيعي عادة 4.5 – 7.5 بار عند التشغيل (تحقق من مواصفات المحرك)",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "~0.5 V عند زوال الضغط",
+    "engineIdleValuesAr": "ضغط تغذية مستقر ~5–6 بار",
+    "underLoadValuesAr": "هبوط الضغط تحت الحمل يشير لانسداد الفلتر أو ضعف المضخة",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "راجع مخطط VIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "كود SPN 00094 متبوعاً بانخفاض ضغط المسطرة SPN 03776",
+      "تقطيع المحرك وضعف العزم عند الصعود"
+    ],
+    "relatedFaultCodes": [
+      "00094",
+      "03776"
+    ],
+    "multimeterTestProcedureAr": [
+      "قس تغذية 5V والأرضي، وقارن قراءة جهاز الفحص بساعة ضغط ميكانيكية على مدخل الفلتر."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "راقب عدم هبوط الجهد لحظياً عند التسارع."
+    ],
+    "benchTestProcedureAr": [
+      "فحص خطي بمضخة هواء معايرة ومصدر 5V."
+    ],
+    "harnessVerificationAr": [
+      "تحقق من نظافة الفيشة من الديزل."
+    ],
+    "testProhibitionsAr": [
+      "لا تقس المقاومة على أطراف الحساس."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_oil_level",
+    "nameAr": "حساس مستوى زيت المحرك",
+    "nameEn": "Engine Oil Level Sensor",
+    "nameDe": "Ölstandssensor",
+    "categoryAr": "نظام التزييت",
+    "manOemPartNumbers": [
+      "51.27421-xxxx"
+    ],
+    "manufacturerName": "MAN / Hella",
+    "manufacturerPartNumbers": [],
+    "sensorType": "PWM",
+    "functionAr": "قياس مستوى وجودة/حرارة زيت المحرك في الكارتير وإرساله للكمبيوتر المركزي/EDC.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "أسفل أو جانب كارتير الزيت",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "تحقق من مخطط VIN لترقيم الأطراف",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية الحساس (5V/24V حسب الجيل)",
+        "functionEn": "Power Supply",
+        "supplyVoltage": "5V أو 24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس (GND)",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة مستوى وحرارة الزيت (PWM)",
+        "functionEn": "Oil Level PWM Signal",
+        "supplyVoltage": "PWM",
+        "groundType": null,
+        "signalType": "PWM",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": null,
+    "groundTypeAr": null,
+    "signalTypeAr": "رقمية / PWM / حرارية حسب الجيل",
+    "expectedWaveformAr": null,
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": null,
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "قراءة مستوى زيت غير منطقية على الشاشة رغم سلامة المقاس اليدوي"
+    ],
+    "relatedFaultCodes": [
+      "00098"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص مستوى الزيت بالمقاس اليدوي أولاً على أرض مستوية.",
+      "تحقق من سلامة الضفيرة أسفل الكارتير من الصدمات والزيت."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "فحص نبضة PWM عند توفر مواصفات الجيل."
+    ],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [
+      "تحقق من الاستمرارية للوحدة."
+    ],
+    "testProhibitionsAr": [
+      "لا تستبدل الحساس قبل التحقق من ضفيرة الكارتير."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_oil_temp",
+    "nameAr": "حساس حرارة زيت المحرك",
+    "nameEn": "Engine Oil Temperature Sensor",
+    "nameDe": "Öltemperatursensor",
+    "categoryAr": "نظام التزييت",
+    "manOemPartNumbers": [],
+    "manufacturerName": "MAN / Bosch",
+    "manufacturerPartNumbers": [],
+    "sensorType": "NTC",
+    "functionAr": "مراقبة حرارة زيت المحرك لحماية التزييت والتحكم بسرعة المروحة.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "قرب مبرد الزيت أو مدمج مع حساس الضغط في بعض الإصدارات",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف NTC (أو مدمج 4 أطراف)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة الزيت (5V Pull-up)",
+        "functionEn": "Oil Temp Signal (NTC)",
+        "supplyVoltage": "5V مفصول / 0.8–3.5V",
+        "groundType": null,
+        "signalType": "NTC Analog",
+        "ecuCorrespondingPin": "EDC Conn B",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC A26 (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V Pull-up",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "NTC",
+    "expectedWaveformAr": "جهد يتناقص بارتفاع حرارة الزيت",
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة للنسخة المستقلة",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": "حرارة تشغيل طبيعية ~85–110°C",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "قراءة حرارة زيت شاذة أو إنذار مبكر"
+    ],
+    "relatedFaultCodes": [
+      "00175"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من جهد Pull-up 5V ومقاومة NTC بعد فصل الفيشة."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [
+      "فحص الفيشة من تسرب الزيت."
+    ],
+    "testProhibitionsAr": [
+      "لا تفك الحساس والزيت ساخن."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_coolant_level",
+    "nameAr": "حساس مستوى مياه التبريد",
+    "nameEn": "Coolant Level Sensor",
+    "nameDe": "Kühlmittelstandssensor",
+    "categoryAr": "التبريد والحرارة",
+    "manOemPartNumbers": [
+      "81.27421-xxxx"
+    ],
+    "manufacturerName": "MAN / Hella",
+    "manufacturerPartNumbers": [],
+    "sensorType": "HALL_EFFECT",
+    "functionAr": "رصد انخفاض مستوى سائل التبريد في قربة التمدد وإرسال تحذير فوري إلى ZBR2 ولوحة العدادات.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مدمج في أسفل قربة مياه التبريد (Expansion Tank)",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "تحقق من النوع (عوامة مغناطيسية Reed / Hall)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة مستوى المياه إلى ZBR2",
+        "functionEn": "Coolant Level Signal",
+        "supplyVoltage": "Pull-up من ZBR2",
+        "groundType": null,
+        "signalType": "Switch/Reed",
+        "ecuCorrespondingPin": "ZBR2 A302/7",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 A302/3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": null,
+    "groundTypeAr": null,
+    "signalTypeAr": "رقمي ON/OFF أو مقاومتي",
+    "expectedWaveformAr": null,
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "فحص الاستمرارية لعوامة Reed بعد فصل الفيشة",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إضاءة تحذير نقص المياه رغم امتلاء القربة (تعليق العوامة المغناطيسية داخل القربة)"
+    ],
+    "relatedFaultCodes": [
+      "00111"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق أولاً من امتلاء القربة وعدم غرق العوامة المغناطيسية.",
+      "افحص الفيشة من الأملاح والتآكل."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تفتح غطاء القربة والمحرك ساخن!"
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_baro_press",
+    "nameAr": "حساس الضغط الجوي المحيط (Barometric)",
+    "nameEn": "Ambient / Barometric Pressure Sensor",
+    "nameDe": "Atmosphärendrucksensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [],
+    "manufacturerName": "Bosch (مدمج غالباً داخل EDC)",
+    "manufacturerPartNumbers": [],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس الضغط الجوي المحيط لتعويض الارتفاع عن سطح البحر ومعايرة حساس ضغط التيربو.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مدمج داخلياً داخل وحدة EDC7C32 / EDC17CV42",
+    "connectorPinCount": null,
+    "connectorViewNoteAr": "مدمج داخل العقل — يُقرأ عبر جهاز الفحص فقط",
+    "pins": [
+      {
+        "pinNumber": "INT",
+        "functionAr": "مسبار الضغط الجوي المدمج داخل EDC (لا توجد فيشة خارجية)",
+        "functionEn": "Internal PCB MEMS Baro",
+        "supplyVoltage": "داخلي 5V",
+        "groundType": "أرضي داخلي",
+        "signalType": "Internal ADC",
+        "ecuCorrespondingPin": "داخلي EDC",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "داخلي 5V",
+    "groundTypeAr": "داخلي",
+    "signalTypeAr": "قراءة رقمية عبر جهاز التشخيص",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "~950 – 1020 mbar عند مستوى سطح البحر",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير متاح خارجياً",
+    "engineOffValuesAr": "يُقارن مع حساس ضغط التيربو عند إطفاء المحرك",
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "داخلي",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "اختلال مقارنة ضغط التيربو والضغط الجوي",
+      "دخان في المرتفعات"
+    ],
+    "relatedFaultCodes": [
+      "00108"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن قيمة Barometric Pressure على جهاز الفحص مع الارتفاع الجغرافي الفعلي لموقع الورشة."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تفتح غطاء وحدة EDC!"
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_fuel_temp",
+    "nameAr": "حساس حرارة الوقود",
+    "nameEn": "Fuel Temperature Sensor",
+    "nameDe": "Kraftstofftemperatursensor",
+    "categoryAr": "نظام الوقود والحقن",
+    "manOemPartNumbers": [
+      "51.27421-xxxx"
+    ],
+    "manufacturerName": "Bosch",
+    "manufacturerPartNumbers": [],
+    "sensorType": "NTC",
+    "functionAr": "قياس حرارة الديزل لتعويض تغير كثافة الوقود في حساب كمية الحقن وحماية مضخة الضغط العالي.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على خط تغذية الوقود أو جسم الفلتر",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف NTC",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة الوقود (5V Pull-up)",
+        "functionEn": "Fuel Temp Signal",
+        "supplyVoltage": "5V مفصول / 1.5–3.5V",
+        "groundType": null,
+        "signalType": "NTC Analog",
+        "ecuCorrespondingPin": "EDC Conn B",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC A26",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V Pull-up",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "NTC",
+    "expectedWaveformAr": "جهد ينخفض مع ارتفاع حرارة الوقود",
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "يطابق حرارة الجو عند المحرك البارد",
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "تأثير طفيف على استهلاك الوقود أو إنذار ارتفاع حرارة الديزل"
+    ],
+    "relatedFaultCodes": [
+      "00174"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن قراءة حرارة الوقود على جهاز الفحص مع حرارة المياه والجو صباحاً قبل التشغيل."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تقس المقاومة والفيشة متصلة."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_vgt_pos",
+    "nameAr": "حساس وضعية مشغل التيربو الإلكتروني (VGT)",
+    "nameEn": "VGT Turbo Actuator Position Sensor",
+    "nameDe": "Turbolader-Stellglied Positionssensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [],
+    "manufacturerName": "BorgWarner / Garrett / Holset",
+    "manufacturerPartNumbers": [],
+    "sensorType": "CAN",
+    "functionAr": "إبلاغ وحدة EDC17 بالوضعية الفعلية لريش التيربو المتغير ومقارنتها بالوضعية المطلوبة.",
+    "compatibleEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "مدمج داخل مشغل التيربو الإلكتروني VGT على جسم التيربو",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (24V / GND / CAN-H / CAN-L) — تحقق من مخطط VIN",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية المشغل +24V",
+        "functionEn": "Actuator +24V",
+        "supplyVoltage": "24.0–28.4 V",
+        "groundType": null,
+        "signalType": "24V Power",
+        "ecuCorrespondingPin": "فيوز VGT",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي المشغل (Terminal 31)",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي 31000",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "خط 31000",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "خط شبكة CAN High",
+        "functionEn": "CAN High",
+        "supplyVoltage": "2.5–3.5 V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EDC17 M34",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "خط شبكة CAN Low",
+        "functionEn": "CAN Low",
+        "supplyVoltage": "1.5–2.5 V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EDC17 M35",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "24 V DC للتشغيل",
+    "groundTypeAr": "أرضي شاصي",
+    "signalTypeAr": "اتصال CAN رقمي (أو PWM في بعض النسخ)",
+    "expectedWaveformAr": "حزم CAN ثنائية الاتجاه",
+    "normalRangeAr": "تتبع فوري بين المطلوب والفعلي دون تيبس ميكانيكي",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — وحدة ذكية",
+    "engineOffValuesAr": "يقوم المشغل بدورة معايرة سريعة عند فتح الكونتاك",
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc17cv42",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "عدم تطابق ضغط التيربو المطلوب مع الفعلي",
+      "ضعف عزم حاد وإضاءة لمبة المحرك"
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "03088"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص التغذية 24V والأرضي وخطوط CAN على فيشة المشغل.",
+      "افصل ذراع التيربو ميكانيكياً وتحقق من سلاسة حركة ريش التيربو باليد قبل استبدال المشغل."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "فحص حزم CAN على فيشة المشغل."
+    ],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تفصل المشغل دون إعادة المعايرة الموصى بها بعد التركيب."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_accel_pedal",
+    "nameAr": "حساس دعسة الوقود (دواسة التسارع)",
+    "nameEn": "Accelerator Pedal Position Sensor",
+    "nameDe": "Fahrpedalgeber",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [
+      "81.25937-xxxx"
+    ],
+    "manufacturerName": "MAN / Hella / VDO",
+    "manufacturerPartNumbers": [],
+    "sensorType": "PWM",
+    "functionAr": "تحويل زاوية ضغط السائق على دواسة الوقود إلى إشارة مزدوجة للأمان تُرسل إلى FFR / PTM.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مدمج في مجموعة دواسة الوقود داخل الكابينة",
+    "connectorPinCount": 6,
+    "connectorViewNoteAr": "فيشة متعددة الأطراف تحتوي على قناتين مستقلتين ومفتاح Idle/Kickdown",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية القناة 1 من FFR/PTM",
+        "functionEn": "Channel 1 Supply",
+        "supplyVoltage": "5.0V / 8V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "FFR X2/1",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي القناة 1",
+        "functionEn": "Channel 1 Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي FFR",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "FFR X2/2",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة الدعسة القناة 1 (PWM1)",
+        "functionEn": "Pedal Signal Ch1",
+        "supplyVoltage": "PWM 10%–90%",
+        "groundType": null,
+        "signalType": "PWM",
+        "ecuCorrespondingPin": "FFR X2/3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "إشارة الدعسة القناة 2 (PWM2 عكسية)",
+        "functionEn": "Pedal Signal Ch2",
+        "supplyVoltage": "PWM 90%–10%",
+        "groundType": null,
+        "signalType": "PWM",
+        "ecuCorrespondingPin": "FFR X2/4",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "5",
+        "functionAr": "مفتاح السلو / Kickdown",
+        "functionEn": "Idle / Kickdown Switch",
+        "supplyVoltage": "ON/OFF",
+        "groundType": null,
+        "signalType": "Digital",
+        "ecuCorrespondingPin": "FFR X2/5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "6",
+        "functionAr": "أرضي القناة 2",
+        "functionEn": "Channel 2 Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي FFR",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "FFR X2/2",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "تغذية منظمة من FFR / PTM",
+    "groundTypeAr": "أرضي مزدوج",
+    "signalTypeAr": "PWM مزدوج أو تماثلي مزدوج متعاكس",
+    "expectedWaveformAr": "قناتان متكاملتان للتأكد من المعقولية",
+    "normalRangeAr": "استجابة سلسة من 0% (سلو) إلى 100% (دعسة كاملة)",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح لنسخ Hall/PWM",
+    "engineOffValuesAr": "0% عند تحرير الدواسة",
+    "engineIdleValuesAr": "تدرج منتظم دون قفزات",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_ffr",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "استقرار دوران المحرك على سلو مرتفع (~1000-1200 RPM) وعدم استجابة الدعسة"
+    ],
+    "relatedFaultCodes": [
+      "00091"
+    ],
+    "multimeterTestProcedureAr": [
+      "راقب القناتين 1 و2 معاً في Live Data أثناء الضغط البطيء على الدواسة للتأكد من عدم انقطاع أي قناة."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "فحص موجة PWM على كلا المسارين."
+    ],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [
+      "تحقق من خلو الفيشة من الرطوبة والغبار أسفل أرضية الكابينة."
+    ],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_gearbox_input",
+    "nameAr": "حساس سرعة دخل القير (Input Shaft)",
+    "nameEn": "Gearbox Input Shaft Speed Sensor",
+    "nameDe": "Getriebeeingangsdrehzahlsensor",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [],
+    "manufacturerName": "ZF",
+    "manufacturerPartNumbers": [],
+    "sensorType": "HALL_EFFECT",
+    "functionAr": "قياس سرعة عمود دخل القير لمزامنة التعشيق واكتشاف انزلاق الدبرياج عبر TCU.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مدمج داخل وحدة الميكاترونيك أعلى قير ZF AS-Tronic / TraXon",
+    "connectorPinCount": null,
+    "connectorViewNoteAr": "داخلي ضمن وحدة التحكم بالقير",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية Hall داخلية من TCU",
+        "functionEn": "TCU Supply",
+        "supplyVoltage": "5V / 8V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "داخلي TCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي داخلي",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي TCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "داخلي TCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "نبضة سرعة عمود الدخل",
+        "functionEn": "Input Speed Pulse",
+        "supplyVoltage": "موجة مربعة",
+        "groundType": null,
+        "signalType": "Hall Wave",
+        "ecuCorrespondingPin": "داخلي TCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "داخلي من TCU",
+    "groundTypeAr": "داخلي",
+    "signalTypeAr": "Hall Effect رقمي",
+    "expectedWaveformAr": "موجة مربعة متناسبة مع سرعة الدخل",
+    "normalRangeAr": "تطابق سرعة المحرك RPM عند تعشيق الدبرياج بالكامل",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "0 RPM",
+    "engineIdleValuesAr": "تطابق RPM المحرك في وضع الحياد N مع تحرير الدبرياج",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_tcu",
+    "correspondingEcuPinsAr": "داخلي",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "رفض القير التعشيق أو ظهور خطأ دبرياج وانزلاق"
+    ],
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن Input Speed مع Engine RPM في Live Data أثناء التشغيل."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_speed",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_gearbox_output",
+    "nameAr": "حساس سرعة خرج القير (التاكوجراف / Output)",
+    "nameEn": "Gearbox Output Speed Sensor (KITAS)",
+    "nameDe": "Getriebeausgangsdrehzahlsensor",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [],
+    "manufacturerName": "VDO / Continental / ZF",
+    "manufacturerPartNumbers": [],
+    "sensorType": "ACTIVE_SPEED",
+    "functionAr": "قياس سرعة خرج القير وتغذية التاكوجراف الرقمي وTCU وFFR بالسرعة الفعلية للمركبة.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على مخرج القير الخلفي بجوار فلنجة عمود الكردان",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة KITAS رباعية محكمة ومختومة (مشفرة للتاكوجراف)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية KITAS من التاكوجراف (~8V)",
+        "functionEn": "Tachograph +8V",
+        "supplyVoltage": "~8.0 V DC",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "Tacho B1",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي التاكوجراف",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي التاكوجراف",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "Tacho B2",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "نبضة السرعة الفعلية",
+        "functionEn": "Real-Time Speed",
+        "supplyVoltage": "موجة مربعة 0–8V",
+        "groundType": null,
+        "signalType": "Pulse",
+        "ecuCorrespondingPin": "Tacho B3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "خط البيانات المشفرة",
+        "functionEn": "Encrypted Data",
+        "supplyVoltage": "رقمي مشفر",
+        "groundType": null,
+        "signalType": "Encrypted",
+        "ecuCorrespondingPin": "Tacho B4",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "تغذية من التاكوجراف (~8V في KITAS)",
+    "groundTypeAr": "أرضي تاكوجراف",
+    "signalTypeAr": "إشارة رقمية مشفرة + نبضة سرعة",
+    "expectedWaveformAr": "موجة مربعة + بيانات مشفرة",
+    "normalRangeAr": "تتناسب خطياً مع سرعة الشاحنة",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "0 كم/س عند التوقف",
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_tcu",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "توقف عداد السرعة",
+      "تقييد سرعة الشاحنة ورفض التبديل للغيارات العليا"
+    ],
+    "relatedFaultCodes": [
+      "00084"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص سلامة السلك المصفح والفيشة قرب عمود الكردان.",
+      "تذكر أن استبدال حساس KITAS يتطلب إقران/معايرة التاكوجراف."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "حساس KITAS خاضع لأختام ولوائح التاكوجراف القانونية."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_speed",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_gear_pos",
+    "nameAr": "حساسات وضعيات التعشيق (Gear/Range/Splitter)",
+    "nameEn": "Gear & Range Position Sensors",
+    "nameDe": "Gangerkennungssensoren",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [],
+    "manufacturerName": "ZF",
+    "manufacturerPartNumbers": [],
+    "sensorType": "INDUCTIVE",
+    "functionAr": "تحديد وضعية الغيار المختار والمدى (Range) والمقسم (Splitter) لوحدة TCU أو FFR.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مدمجة داخل مشغل القير ZF أو على جسم القير اليدوي",
+    "connectorPinCount": null,
+    "connectorViewNoteAr": "راجع طراز القير (AS-Tronic مقابل 16S يدوي)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية الحساس (5V/24V)",
+        "functionEn": "Supply",
+        "supplyVoltage": "5V / 24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "TCU / FFR",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي TCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "TCU / FFR",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة وضعية الغيار/الحياد",
+        "functionEn": "Position Signal",
+        "supplyVoltage": "تناظري/رقمي",
+        "groundType": null,
+        "signalType": "Inductive/Hall",
+        "ecuCorrespondingPin": "FFR X2/7 / TCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": null,
+    "groundTypeAr": null,
+    "signalTypeAr": "حثية / هول",
+    "expectedWaveformAr": null,
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": null,
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_tcu",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "القير لا يعشق غياراً محدداً أو يعيد الغيار السابق"
+    ],
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من ضغط الهواء المغذي لدائرة القير (> 8 بار) قبل اتهام الحساسات."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_clutch_pos",
+    "nameAr": "حساس وضعية شوط الدبرياج",
+    "nameEn": "Clutch Travel / Position Sensor",
+    "nameDe": "Kupplungswegsensor",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [],
+    "manufacturerName": "ZF / WABCO",
+    "manufacturerPartNumbers": [],
+    "sensorType": "HALL_EFFECT",
+    "functionAr": "قياس شوط ذراع الدبرياج بدقة لحساب نقطة التلامس (Kiss Point) ونسبة تآكل الدبرياج.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مدمج في مشغل الدبرياج (Clutch Actuator / ConAct) على جرس القير",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "تحقق من مخطط VIN لطراز القير",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية 5V من TCU/FFR",
+        "functionEn": "5V Supply",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "TCU / FFR",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي TCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "TCU / FFR",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة شوط الدبرياج (مم)",
+        "functionEn": "Clutch Travel Signal",
+        "supplyVoltage": "0.5–4.5V / PWM",
+        "groundType": null,
+        "signalType": "Hall/PWM",
+        "ecuCorrespondingPin": "FFR X2/6 / TCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "إشارة احتياطية / حرارة",
+        "functionEn": "Secondary",
+        "supplyVoltage": "حسب النسخة",
+        "groundType": null,
+        "signalType": "Signal",
+        "ecuCorrespondingPin": "TCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V من TCU / FFR",
+    "groundTypeAr": "أرضي إلكتروني",
+    "signalTypeAr": "إشارة خطية / PWM",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "تغير سلس في القراءة المليمترية عند تشغيل وفصل الدبرياج",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_tcu",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "فشل إجراء تعليم الدبرياج (Clutch Teach-in)",
+      "نتعة قوية عند الانطلاق أو عدم تعشيق الغيار"
+    ],
+    "relatedFaultCodes": [
+      "03192"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من خلو مشغل الدبرياج من تسريب الهواء أو تآكل الميكانيكا (البليه/الشوكة) ثم راقب قراءة الشوط في Live Data."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_abs_wheel",
+    "nameAr": "حساس سرعة العجلات ABS (لكل محور)",
+    "nameEn": "ABS Wheel Speed Sensor",
+    "nameDe": "ABS-Raddrehzahlsensor",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [
+      "81.27120-xxxx"
+    ],
+    "manufacturerName": "WABCO / Knorr-Bremse",
+    "manufacturerPartNumbers": [],
+    "sensorType": "INDUCTIVE",
+    "functionAr": "قياس سرعة دوران كل عجلة لمنع الانغلاق ABS والانزلاق ASR وإرسال الإشارة إلى EBS5.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مثبت داخل صرة العجلة مقابل الترس المسنن (Pole Wheel) على كل محور",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف قياسية WABCO",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "طرف الملف الحثي 1 (ABS +)",
+        "functionEn": "Wheel Speed Coil +",
+        "supplyVoltage": "AC ذاتي >0.2V",
+        "groundType": null,
+        "signalType": "AC Sine",
+        "ecuCorrespondingPin": "EBS5 / Axle Mod",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "طرف الملف الحثي 2 (ABS -)",
+        "functionEn": "Wheel Speed Coil -",
+        "supplyVoltage": "AC Return",
+        "groundType": "تفاضلي",
+        "signalType": "AC Sine",
+        "ecuCorrespondingPin": "EBS5 / Axle Mod",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "ذاتي التوليد AC",
+    "groundTypeAr": "تفاضلي",
+    "signalTypeAr": "إشارة جيبية AC",
+    "expectedWaveformAr": "موجة جيبية منتظمة عند تدوير العجلة",
+    "normalRangeAr": "مقاومة الملف النموذجية ≈ 1100–1800 Ω (بعد فصل الفيشة)",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح قياس مقاومة الملف بعد فصل الفيشة",
+    "engineOffValuesAr": "0 V AC والعجلة ثابتة",
+    "engineIdleValuesAr": "> 0.2 V AC عند تدوير العجلة باليد بسرعة 1 دورة/ثانية",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_ebs5",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إضاءة لمبة ABS/EBS وتعطل مانع الانغلاق",
+      "تدخل خاطئ لـ ABS عند السرعات المنخفضة بسبب اتساع الخلوص"
+    ],
+    "relatedFaultCodes": [
+      "00789",
+      "00790"
+    ],
+    "multimeterTestProcedureAr": [
+      "ادفع الحساس حتى يلامس الترس المسنن ثم دع العجلة تضبط الخلوص ذاتياً (لا تطرق بعنف).",
+      "قس مقاومة الملف بين الطرفين وتأكد من عدم وجود قصر مع جسم المحور."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "فحص تساوي قمم الموجة الجيبية لاكتشاف ترس مسنن معوّج أو متآكل."
+    ],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [
+      "افحص سلك الحساس من القطع عند حركة الدركسيون في المحور الأمامي."
+    ],
+    "testProhibitionsAr": [
+      "نظام سلامة حرج: اختبر الفرامل بأمان بعد أي عمل في المحاور."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_speed",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_air_pressure",
+    "nameAr": "حساس ضغط الهواء (الدوائر 1 و2)",
+    "nameEn": "Air Brake Circuit Pressure Sensor",
+    "nameDe": "Vorratsdrucksensor Bremskreis",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [
+      "81.27421-xxxx"
+    ],
+    "manufacturerName": "WABCO / Knorr / MAN",
+    "manufacturerPartNumbers": [],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس ضغط الهواء في خزانات الفرامل (دائرة 1 و2) وعرضه على لوحة العدادات عبر ZBR2/ECAM.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على وحدة توزيع الهواء ECAM / صمام الحماية الرباعي",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية الحساس (5V/24V)",
+        "functionEn": "Supply",
+        "supplyVoltage": "5V / 24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "ZBR2 / ECAM",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 A302/3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة ضغط دائرة الهواء",
+        "functionEn": "Air Pressure Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog",
+        "ecuCorrespondingPin": "ZBR2 A302/7",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V أو 24V حسب النسخة — تحقق من رقم القطعة",
+    "groundTypeAr": "أرضي",
+    "signalTypeAr": "تماثلي",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "ضغط تشغيل 8.5 – 10.5 بار (أو حتى 12.5 بار في الأنظمة الحديثة)",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار انخفاض ضغط الهواء رغم امتلاء الخزانات فعلياً"
+    ],
+    "relatedFaultCodes": [
+      "00046"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن قراءة لوحة العدادات بمانومتر هواء ميكانيكي متصل بفتحة الاختبار Test Port."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تفك الحساس قبل تفريغ ضغط الخزان بالكامل!"
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_brake_wear",
+    "nameAr": "حساس تآكل أقمشة الفرامل",
+    "nameEn": "Brake Pad Wear Sensor",
+    "nameDe": "Bremsbelagverschleißsensor",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [],
+    "manufacturerName": "Knorr / WABCO",
+    "manufacturerPartNumbers": [],
+    "sensorType": "RESISTIVE",
+    "functionAr": "قياس نسبة تآكل تيل الفرامل على كل عجلة وإبلاغ EBS5/ZBR2.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مثبت داخل الكاليبر (Brake Caliper) عند كل عجلة قرصية",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "تحقق من النوع (مقاومي مستمر أم سلك قطع)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية 5V من معدّل المحور",
+        "functionEn": "5V Supply",
+        "supplyVoltage": "5.0 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "EBS Axle Mod",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة نسبة تآكل الفحمات",
+        "functionEn": "Wear Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Resistive",
+        "ecuCorrespondingPin": "EBS Axle Mod",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EBS",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EBS Axle Mod",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V من معدّل المحور",
+    "groundTypeAr": "أرضي",
+    "signalTypeAr": "مقاومي خطي (Potentiometer)",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "0% إلى 100% نسبة تآكل في جهاز الفحص",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_ebs5",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "ظهور تحذير تآكل الفرامل مبكراً أو انقطاع إشارة أحد العجلات"
+    ],
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص سمك التيل بصرياً أولاً، ثم افحص الضفيرة الحرارية قرب الكاليبر."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_ecas_height",
+    "nameAr": "حساس ارتفاع التعليق الهوائي (ECAS)",
+    "nameEn": "ECAS Axle Height / Level Sensor",
+    "nameDe": "ECAS-Wegsensor",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [
+      "81.25937-xxxx"
+    ],
+    "manufacturerName": "WABCO",
+    "manufacturerPartNumbers": [],
+    "sensorType": "INDUCTIVE",
+    "functionAr": "قياس ارتفاع الشاصي بالنسبة للمحاور لإرسال أوامر النفخ أو التفريغ إلى صمامات ECAS.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "مثبت على الشاصي ومتصل بذراع ميكانيكي بالمحور الخلفي/الأمامي",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف WABCO حثي (أو 3 أطراف Hall في النسخ الأحدث)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة الملف الحثي / الاستثارة",
+        "functionEn": "Inductive Excitation",
+        "supplyVoltage": "نبضة ECAS (~120Ω)",
+        "groundType": null,
+        "signalType": "Inductive",
+        "ecuCorrespondingPin": "ECAS C1/5",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "مرجع / أرضي الحساس",
+        "functionEn": "Return / GND",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ECAS",
+        "signalType": "Return",
+        "ecuCorrespondingPin": "ECAS C1/3",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "إشارة استثارة من ECAS",
+    "groundTypeAr": "مرجعي",
+    "signalTypeAr": "حثي متغير المحاثة",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "مقاومة الملف الحثي النموذجية ≈ 100–140 Ω (تحقق من نوع الحساس)",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح للنوع الحثي ذي الطرفين بعد فصل الفيشة",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_ecas",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "ميلان الشاحنة أو عدم استجابة الرفع والخفض",
+      "كود ECAS SPN 03100"
+    ],
+    "relatedFaultCodes": [
+      "03100"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص سلامة الذراع البلاستيكي/المعدني الميكانيكي أولاً.",
+      "افحص مقاومة الملف واستمرارية الضفيرة إلى وحدة ECAS."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "تحذير: ثبت الشاصي بدعامات قبل العمل قرب الوسائد الهوائية."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_airbag_press",
+    "nameAr": "حساس ضغط الوسائد الهوائية (حمل المحور)",
+    "nameEn": "Air Suspension Bellows Pressure Sensor",
+    "nameDe": "Luftbalgdrucksensor",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [],
+    "manufacturerName": "WABCO",
+    "manufacturerPartNumbers": [],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس ضغط الهواء داخل الوسائد الهوائية لحساب وزن حمل المحور وتوزيع الفرامل.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "على خط هواء الوسائد الهوائية الخلفية",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية 5V من ECAS/EBS",
+        "functionEn": "5V Supply",
+        "supplyVoltage": "5.0 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "ECAS / EBS",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ECAS",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ECAS / EBS",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة ضغط الوسادة الهوائية",
+        "functionEn": "Bellows Pressure",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog",
+        "ecuCorrespondingPin": "ECAS / EBS",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V من ECAS/EBS",
+    "groundTypeAr": "أرضي",
+    "signalTypeAr": "تماثلي",
+    "expectedWaveformAr": null,
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_ecas",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "قراءة حمل محور غير صحيحة"
+    ],
+    "relatedFaultCodes": [
+      "03100"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من عدم وجود تسريب هواء وتطابق القراءة مع مانومتر خارجي."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_nox",
+    "nameAr": "حساس أكاسيد النيتروجين NOx (أمامي/خلفي)",
+    "nameEn": "NOx Sensor (Upstream / Downstream)",
+    "nameDe": "NOx-Sensor",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [
+      "51.15408-xxxx"
+    ],
+    "manufacturerName": "Continental / Bosch",
+    "manufacturerPartNumbers": [],
+    "sensorType": "CAN",
+    "functionAr": "قياس تركيز أكاسيد النيتروجين في غازات العادم قبل وبعد دبة SCR لضبط حقن AdBlue.",
+    "compatibleEngineIds": [
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "مثبت على ماسورة العادم قبل وبعد دبة المحفز مع وحدة تحكم صغيرة مدمجة بالسلك",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (24V / GND / CAN-H / CAN-L)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية السخان والمعالج +24V",
+        "functionEn": "Heater & MCU +24V",
+        "supplyVoltage": "24.0–28.4 V",
+        "groundType": null,
+        "signalType": "24V Power",
+        "ecuCorrespondingPin": "فيوز SCR",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الوحدة (Terminal 31)",
+        "functionEn": "Ground 31",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي 31000",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "خط 31000",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "شبكة Exhaust CAN High",
+        "functionEn": "Exhaust CAN-H",
+        "supplyVoltage": "2.5–3.5 V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EDC B25 / SCR S1/4",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "شبكة Exhaust CAN Low",
+        "functionEn": "Exhaust CAN-L",
+        "supplyVoltage": "1.5–2.5 V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EDC B24 / SCR S1/5",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "24.0 – 28.4 V DC (للسخان والمعالج)",
+    "groundTypeAr": "أرضي Terminal 31",
+    "signalTypeAr": "رقمية عبر Exhaust CAN",
+    "expectedWaveformAr": "رسائل J1939 بعد بلوغ حرارة الندى",
+    "normalRangeAr": "لا يبدأ القراءة إلا بعد تسخين العادم (> ~180°C) لتجنب صدمة الرطوبة",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — وحدة ذكية",
+    "engineOffValuesAr": "في وضع الاستعداد",
+    "engineIdleValuesAr": "قراءة PPM متغيرة حسب الحمل وحقن AdBlue",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_scr",
+    "correspondingEcuPinsAr": "Exhaust CAN (B25 في EDC7)",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار فشل نظام الانبعاثات وتقييد عزم المحرك أو السرعة (20 كم/س)",
+      "كود SPN 04094 / 05246"
+    ],
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من وصول 24V والأرضي وسلامة Exhaust CAN (60 Ω والبطارية مفصولة) قبل استبدال الحساس باهظ الثمن."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تسقط الحساس السيراميكي على الأرض ولا تفكه ساخناً."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_egt",
+    "nameAr": "حساسات حرارة غازات العادم (EGT قبل/بعد DOC/DPF/SCR)",
+    "nameEn": "Exhaust Gas Temperature Sensor",
+    "nameDe": "Abgastemperatursensor",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [
+      "51.27421-xxxx"
+    ],
+    "manufacturerName": "Bosch / Sensata",
+    "manufacturerPartNumbers": [],
+    "sensorType": "PTC",
+    "functionAr": "مراقبة حرارة العادم لحماية التيربو وإدارة تجديد فلتر البيئة DPF وبدء حقن AdBlue.",
+    "compatibleEngineIds": [
+      "eng_d2066_e5",
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "على طول دبة العادم (قبل DOC، قبل DPF، بعد DPF، قبل SCR)",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف (غالباً PTC بلاتيني PT200 — تحقق من نوع القطعة)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة العادم (PTC PT200)",
+        "functionEn": "EGT Signal (PT200)",
+        "supplyVoltage": "5V Pull-up / ~220Ω",
+        "groundType": null,
+        "signalType": "PTC Analog",
+        "ecuCorrespondingPin": "EDC17 / DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC17",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC17 / DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V Pull-up",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "PTC (تزداد المقاومة بارتفاع الحرارة)",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "حوالي ~200 Ω عند 0°C لنوع PT200 (تحقق من رقم القطعة)",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "يجب أن تتقارب قراءات جميع حساسات العادم مع حرارة الجو صباحاً قبل التشغيل!",
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc17cv42",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "فشل تجديد DPF أو توقف حقن AdBlue"
+    ],
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "multimeterTestProcedureAr": [
+      "الاختبار الأسرع: قارن قراءات جميع حساسات حرارة العادم والمحرك بارد تماماً — الحساس الشاذ يظهر فوراً."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "تحذير حرارة فائقة: اترك دبة العادم تبرد تماماً قبل اللمس."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_dpf_diff",
+    "nameAr": "حساس الضغط التفاضلي لفلتر البيئة DPF",
+    "nameEn": "DPF Differential Pressure Sensor",
+    "nameDe": "Differenzdrucksensor DPF",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [
+      "51.27421-xxxx"
+    ],
+    "manufacturerName": "Bosch / Sensata",
+    "manufacturerPartNumbers": [],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس فرق الضغط بين مدخل ومخرج فلتر الجسيمات DPF لتحديد نسبة امتلائه بالسخام وطلب التجديد.",
+    "compatibleEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "قرب دبة العادم متصل بأنبوبين معدنيين/مطاطيين قبل وبعد DPF",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف (5V / GND / Signal)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "أرضي الحساس (GND)",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC17",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC17",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة فرق الضغط ΔP",
+        "functionEn": "Delta-P Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog",
+        "ecuCorrespondingPin": "EDC17 M45",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "تغذية 5V المرجعية",
+        "functionEn": "5V Reference",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "EDC17",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "تماثلي (0.5–4.5V)",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "0 mbar (~0.5V) والمحرك متوقف",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "0 mbar (أي قراءة شاذة تعني عطل الحساس أو انسداد الأنابيب)",
+    "engineIdleValuesAr": "قراءة منخفضة (< 15–25 mbar لفلتر نظيف)",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_edc17cv42",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "طلب تجديد متكرر أو امتلاء DPF وتقييد العزم"
+    ],
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "multimeterTestProcedureAr": [
+      "انفخ أنابيب الضغط بهواء معتدل وتحقق من عدم تشقق الخراطيم أو انسدادها بالسخام قبل تبديل الحساس."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_adblue_level",
+    "nameAr": "حساس مستوى AdBlue (اليوريا)",
+    "nameEn": "AdBlue / DEF Level Sensor",
+    "nameDe": "AdBlue-Füllstandssensor",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [],
+    "manufacturerName": "MAN / Bosch",
+    "manufacturerPartNumbers": [],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس مستوى سائل AdBlue داخل الخزان لمنع التشغيل الجاف للمضخة وتنبيه السائق.",
+    "compatibleEngineIds": [
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d1556"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "داخل وحدة سحب خزان AdBlue",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "مدمج مع حساس حرارة/جودة اليوريا في وحدة الخزان",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية وحدة خزان AdBlue",
+        "functionEn": "Tank Supply",
+        "supplyVoltage": "5V/12V/24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي وحدة الخزان",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي DCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة مستوى AdBlue / CAN-H",
+        "functionEn": "Level / CAN-H",
+        "supplyVoltage": "تناظري/CAN",
+        "groundType": null,
+        "signalType": "Analog/CAN",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "إشارة حرارة AdBlue / CAN-L",
+        "functionEn": "Temp / CAN-L",
+        "supplyVoltage": "NTC/CAN",
+        "groundType": null,
+        "signalType": "NTC/CAN",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "من وحدة SCR/DCU",
+    "groundTypeAr": "أرضي",
+    "signalTypeAr": "مقاومي / CAN حسب الجيل",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "0% – 100%",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": null,
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_scr",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار فراغ خزان AdBlue رغم امتلائه وتفعيل حد السرعة"
+    ],
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص جودة السائل وتأكد من عدم تبلور اليوريا حول العوامة أو المسبار."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_adblue_quality",
+    "nameAr": "حساس جودة وتركيز AdBlue (32.5%)",
+    "nameEn": "AdBlue Quality / Concentration Sensor",
+    "nameDe": "AdBlue-Qualitätssensor",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [],
+    "manufacturerName": "Continental / Bosch",
+    "manufacturerPartNumbers": [],
+    "sensorType": "CAN",
+    "functionAr": "قياس تركيز اليوريا بالموجات فوق الصوتية للتأكد من مطابقتها للمعيار ISO 22241 (32.5%).",
+    "compatibleEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "مدمج في قاع وحدة سحب خزان AdBlue (يورو 6)",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "اتصال CAN أو SENT مع DCU",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية وحدة الجودة (12/24V)",
+        "functionEn": "Supply",
+        "supplyVoltage": "12V/24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي DCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "بيانات CAN High / SENT",
+        "functionEn": "CAN-H / SENT",
+        "supplyVoltage": "2.5–3.5V",
+        "groundType": null,
+        "signalType": "CAN/SENT",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "بيانات CAN Low",
+        "functionEn": "CAN-L",
+        "supplyVoltage": "1.5–2.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "12/24V حسب النسخة",
+    "groundTypeAr": "أرضي",
+    "signalTypeAr": "CAN / SENT رقمي",
+    "expectedWaveformAr": null,
+    "normalRangeAr": "تركيز قياسي 32.5% ± 1.5%",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": "32.5%",
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_scr",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار سوء جودة اليوريا وتقييد العزم التنظيمي"
+    ],
+    "relatedFaultCodes": [
+      "05246"
+    ],
+    "multimeterTestProcedureAr": [
+      "اختبر سائل الخزان بجهاز Refractometer (يجب أن يكون 32.5%) وتأكد من عدم وجود تلوث بالديزل أو الماء."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_adblue_temp",
+    "nameAr": "حساس حرارة AdBlue",
+    "nameEn": "AdBlue Temperature Sensor",
+    "nameDe": "AdBlue-Temperatursensor",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [],
+    "manufacturerName": "Bosch / MAN",
+    "manufacturerPartNumbers": [],
+    "sensorType": "NTC",
+    "functionAr": "مراقبة حرارة سائل اليوريا لتفعيل دائرة التسخين ومنع تجمده تحت -11°C.",
+    "compatibleEngineIds": [
+      "eng_d2066_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "مدمج مع مسبار خزان AdBlue",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "مدمج داخل فيشة وحدة الخزان",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة اليوريا (NTC)",
+        "functionEn": "AdBlue Temp",
+        "supplyVoltage": "5V Pull-up",
+        "groundType": null,
+        "signalType": "NTC",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي DCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "SCR DCU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V Pull-up",
+    "groundTypeAr": "أرضي DCU",
+    "signalTypeAr": "NTC",
+    "expectedWaveformAr": null,
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "فحص مقاومة NTC بعد فصل الفيشة",
+    "engineOffValuesAr": null,
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_scr",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "عدم تشغيل سخان الخزان في الشتاء أو توقف نظام SCR"
+    ],
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن قراءة حرارة اليوريا بحرارة الجو المحيط على جهاز الفحص."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_ambient_temp",
+    "nameAr": "حساس درجة الحرارة الخارجية",
+    "nameEn": "Ambient Air Temperature Sensor",
+    "nameDe": "Außentemperatursensor",
+    "categoryAr": "التبريد والحرارة",
+    "manOemPartNumbers": [
+      "81.27421-xxxx"
+    ],
+    "manufacturerName": "MAN",
+    "manufacturerPartNumbers": [],
+    "sensorType": "NTC",
+    "functionAr": "قياس حرارة الجو الخارجي لعرضها على الشاشة وتزويد ZBR2 والتكييف وSCR بالمرجع الحراري.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "locationAr": "خلف الصدام الأمامي أسفل الشبكة الأمامية",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف NTC",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة الحرارة الخارجية إلى ZBR2",
+        "functionEn": "Ambient Temp",
+        "supplyVoltage": "5V Pull-up",
+        "groundType": null,
+        "signalType": "NTC",
+        "ecuCorrespondingPin": "ZBR2 A302/8",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 A302/3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V Pull-up من ZBR2",
+    "groundTypeAr": "أرضي ZBR2",
+    "signalTypeAr": "NTC",
+    "expectedWaveformAr": null,
+    "normalRangeAr": null,
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "تطابق حرارة الجو الفعلي",
+    "engineIdleValuesAr": null,
+    "underLoadValuesAr": null,
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": null,
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "عرض حرارة شاذة (-40°C أو +85°C) مما يعطل عمل التكييف أو يؤثر على SCR"
+    ],
+    "relatedFaultCodes": [
+      "00171"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من سلامة السلك والفيشة خلف الصدام الأمامي (معرضة للماء والأملاح)."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_mprop_feedback",
+    "nameAr": "وحدة معايرة ضغط الوقود (MProp / ZME)",
+    "nameEn": "Fuel Metering Unit (MProp / ZME)",
+    "nameDe": "Zumesseinheit (ZME / MProp)",
+    "categoryAr": "نظام الوقود والحقن",
+    "manOemPartNumbers": [
+      "51.12505-0002",
+      "51.12505-0003"
+    ],
+    "manufacturerName": "Bosch",
+    "manufacturerPartNumbers": [
+      "0 928 400 617",
+      "0 928 400 712"
+    ],
+    "sensorType": "PWM",
+    "functionAr": "تنظيم كمية الديزل الداخلة إلى مضخة الضغط العالي CP3 عبر تحكم PWM من EDC للتحكم الدقيق بضغط المسطرة.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "مثبتة على جانب مضخة الوقود عالية الضغط Bosch CP3",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف Bosch (تغذية +24V من EDC وتحكم أرضي PWM)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية ملف MProp الموجبة (من EDC)",
+        "functionEn": "MProp Coil + Supply",
+        "supplyVoltage": "24V محكومة من EDC",
+        "groundType": null,
+        "signalType": "24V Switched",
+        "ecuCorrespondingPin": "EDC A16+ (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "تحكم أرضي متقطع (Low-Side PWM)",
+        "functionEn": "MProp PWM Control (-)",
+        "supplyVoltage": "PWM ~180–200 Hz",
+        "groundType": "تحكم EDC",
+        "signalType": "PWM Current",
+        "ecuCorrespondingPin": "EDC A16- (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "supplyVoltageAr": "24V PWM محكوم بالتيار من EDC",
+    "groundTypeAr": "تحكم Low-Side من EDC",
+    "signalTypeAr": "PWM ~180–200 Hz (Normally Open)",
+    "expectedWaveformAr": "موجة مربعة PWM؛ زيادة التيار تقلل تدفق الوقود نحو المضخة",
+    "normalRangeAr": "مقاومة الملف ≈ 2.6 – 3.5 Ω عند 20°C (بعد فصل الفيشة)",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح قياس مقاومة الملف بعد فصل الفيشة (2.6–3.5 Ω)",
+    "engineOffValuesAr": "الكونتاك ON: بدون سحب تيار مستمر (2.6–3.5 Ω مفصول)",
+    "engineIdleValuesAr": "السلو: نسبة تشغيل PWM ~30–40%",
+    "underLoadValuesAr": "الحمل الكامل: تقليل التيار لفتح أقصى تدفق",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "EDC Connector A (A16 مرجعي)",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "كود SPN 03776 / 03779 (انحراف ضغط المسطرة)",
+      "تذبذب دوران السلو (Hunting) أو انطفاء المحرك",
+      "ارتفاع الضغط وفتح صمام الأمان DBV عند فصل الفيشة"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "multimeterTestProcedureAr": [
+      "افصل الفيشة وقس مقاومة الملف (2.6–3.5 Ω).",
+      "تأكد من عدم وجود قصر مع جسم المضخة (∞ Ω).",
+      "راقب تيار MProp في Live Data ومقارنته بالمطلوب."
+    ],
+    "oscilloscopeTestProcedureAr": [
+      "افحص موجة PWM وتيار الملف بمشبك تيار (Current Clamp)."
+    ],
+    "benchTestProcedureAr": [
+      "لا توصل 24V مباشرة لفترات طويلة حتى لا يحترق الملف."
+    ],
+    "harnessVerificationAr": [
+      "افحص الفيشة من تبلل الديزل وتراخي المسمار."
+    ],
+    "testProhibitionsAr": [
+      "يُمنع توصيل 24V مستمر من البطارية للملف!",
+      "نظّف حول MProp تماماً قبل الفك لمنع دخول أوساخ لمضخة CP3."
+    ],
+    "calibrationCurve": [
+      {
+        "inputValue": 20.0,
+        "inputUnit": "°C",
+        "outputValue": 3.0,
+        "outputUnit": "Ω",
+        "tolerance": "±0.5 Ω"
+      }
+    ],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_egr_pos",
+    "nameAr": "حساس وضعية صمام تدوير العادم (EGR Position)",
+    "nameEn": "EGR Valve Position Sensor",
+    "nameDe": "AGR-Ventil Positionssensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [
+      "51.08150-xxxx"
+    ],
+    "manufacturerName": "MAN / Pierburg / Bosch",
+    "manufacturerPartNumbers": [
+      "EGR Hall Position"
+    ],
+    "sensorType": "HALL_EFFECT",
+    "functionAr": "تحديد فتحة صمام EGR الفعلية وإبلاغ EDC للتحكم بالانبعاثات وحماية العزم.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "مثبت على مشغل صمام تدوير غازات العادم EGR بجانب مشعب السحب",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف (5V / GND / Signal)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية 5V المرجعية من EDC",
+        "functionEn": "5V Reference",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "EDC A25 (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس (Sensor GND)",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC A26 (مرجعي)",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة وضعية صمام EGR",
+        "functionEn": "EGR Position Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Hall Analog",
+        "ecuCorrespondingPin": "EDC Conn B",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "تماثلي خطي (0.6V مغلق إلى 4.2V مفتوح)",
+    "expectedWaveformAr": "يتغير الجهد بسلاسة مع شوط الصمام",
+    "normalRangeAr": "0% مغلق (~0.7V) | 100% مفتوح (~4.0V)",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — حساس Hall نشط",
+    "engineOffValuesAr": "~0.7 V (صمام مغلق بالكامل)",
+    "engineIdleValuesAr": "تغير حسب حرارة المحرك والحمل",
+    "underLoadValuesAr": "يُغلق تحت الحمل الكامل الكثيف",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "EDC Connector B",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "ضعف عزم شديد ودخان أسود بسبب تعليق صمام EGR مفتوحاً",
+      "كود انحراف وضعية EGR"
+    ],
+    "relatedFaultCodes": [
+      "03004",
+      "03088"
+    ],
+    "multimeterTestProcedureAr": [
+      "قس تغذية 5V والأرضي.",
+      "فعّل اختبار مشغل EGR من جهاز التشخيص وراقب الجهد وحركة الذراع."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [
+      "تحقق من عدم تيبس الصمام بالكربون قبل تبديل الحساس."
+    ],
+    "testProhibitionsAr": [
+      "اترك مكونات EGR تبرد قبل الفك."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_egr_temp",
+    "nameAr": "حساس حرارة غازات EGR (بعد المبرد)",
+    "nameEn": "EGR Cooler Outlet Temp Sensor",
+    "nameDe": "AGR-Temperatursensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [
+      "51.27421-xxxx"
+    ],
+    "manufacturerName": "MAN / Bosch",
+    "manufacturerPartNumbers": [
+      "EGR Temp NTC"
+    ],
+    "sensorType": "NTC",
+    "functionAr": "مراقبة كفاءة مبرد EGR واكتشاف انسداد المبرد أو تسرب غازات ساخنة نحو السحب.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "على ماسورة خروج غازات EGR بعد المبرد وقبل صمام الخلط",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف مقاومة حرارية",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة EGR",
+        "functionEn": "EGR Temp Signal",
+        "supplyVoltage": "5V Pull-up",
+        "groundType": null,
+        "signalType": "NTC / PTC",
+        "ecuCorrespondingPin": "EDC Conn B",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC A26",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V Pull-up",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "حراري NTC/PTC",
+    "expectedWaveformAr": "تتغير المقاومة والجهد بحرارة غازات EGR",
+    "normalRangeAr": "يطابق حرارة الجو صباحاً (~25°C) ويرتفع إلى 90–160°C عند عمل EGR",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "مطابق لحرارة الجو بارداً",
+    "engineIdleValuesAr": "80 – 140°C عند فتح EGR",
+    "underLoadValuesAr": "ارتفاع > 220°C يشير لفشل مبرد EGR",
+    "correspondingEcuModuleId": "ecu_edc7c32",
+    "correspondingEcuPinsAr": "EDC Connector B",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار حرارة EGR وإلغاء عمل المنظومة"
+    ],
+    "relatedFaultCodes": [
+      "00105",
+      "03004"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن القراءة صباحاً قبل التشغيل بحرارة الجو والمياه."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "تحذير حرارة عادم."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_intake_throttle",
+    "nameAr": "حساس وضعية بوابة خنق الهواء (Intake Throttle)",
+    "nameEn": "Intake Air Throttle Position",
+    "nameDe": "Drosselklappen-Positionssensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [
+      "51.09411-xxxx"
+    ],
+    "manufacturerName": "Pierburg / Continental",
+    "manufacturerPartNumbers": [
+      "Euro 6 Throttle Body"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس زاوية بوابة الهواء عند مدخل السحب لتنظيم تدفق EGR ورفع حرارة العادم أثناء تجديد DPF.",
+    "compatibleEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "على مدخل مشعب السحب قبل نقطة التقاء ماسورة EGR",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (محرك DC + إشارة وضعية + أرضي)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تحكم محرك البوابة (+)",
+        "functionEn": "Motor Drive +",
+        "supplyVoltage": "24V PWM",
+        "groundType": null,
+        "signalType": "Actuator",
+        "ecuCorrespondingPin": "EDC17",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "تحكم محرك البوابة (-)",
+        "functionEn": "Motor Drive -",
+        "supplyVoltage": "PWM",
+        "groundType": null,
+        "signalType": "Actuator",
+        "ecuCorrespondingPin": "EDC17",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة وضعية البوابة (Feedback)",
+        "functionEn": "Flap Position",
+        "supplyVoltage": "0.5–4.5V / PWM",
+        "groundType": null,
+        "signalType": "Analog/PWM",
+        "ecuCorrespondingPin": "EDC17",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC17",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC17",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V للحساس / 24V PWM للمشغل",
+    "groundTypeAr": "أرضي EDC17",
+    "signalTypeAr": "تماثلي / PWM",
+    "expectedWaveformAr": "استجابة فورية أثناء التجديد والإطفاء",
+    "normalRangeAr": "مفتوحة 100% بالسير العادي؛ تغلق جزئياً لتجديد DPF",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح لقسم الحساس",
+    "engineOffValuesAr": "مفتوحة بالكامل عند الكونتاك ON",
+    "engineIdleValuesAr": "تغلق لحظياً عند إطفاء المحرك لمنع الرجفة",
+    "underLoadValuesAr": "تغلق جزئياً لرفع حرارة DPF",
+    "correspondingEcuModuleId": "ecu_edc17cv42",
+    "correspondingEcuPinsAr": "EDC17 Engine Connector",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "فشل تجديد DPF واهتزاز قوي عند إطفاء المحرك"
+    ],
+    "relatedFaultCodes": [
+      "04094",
+      "03088"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص نظافة قرص البوابة من الزيت والسخام وسلاسة حركته."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تحرك القرص بقوة مفرطة لحماية التروس."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_air_filter_vacuum",
+    "nameAr": "حساس انسداد فلتر الهواء (Air Filter Restriction)",
+    "nameEn": "Air Filter Vacuum Sensor",
+    "nameDe": "Luftfilter-Unterdrucksensor",
+    "categoryAr": "التيربو والهواء",
+    "manOemPartNumbers": [
+      "81.27421-xxxx"
+    ],
+    "manufacturerName": "MAN / Hella",
+    "manufacturerPartNumbers": [
+      "B101 Air Filter"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس التخلخل بعد فلتر الهواء لتنبيه السائق وZBR2/EDC عند انسداد الفلتر بالأتربة.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "على ماسورة السحب النظيفة مباشرة بعد علبة فلتر الهواء وقبل التيربو",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف (أو 2 طرف مفتاح تخلخل)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية الحساس (5V/24V)",
+        "functionEn": "Supply",
+        "supplyVoltage": "5V / 24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة التخلخل / الانسداد",
+        "functionEn": "Vacuum Signal",
+        "supplyVoltage": "0.5–4.5V / Switch",
+        "groundType": null,
+        "signalType": "Analog/Switch",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V أو 24V حسب الجيل",
+    "groundTypeAr": "أرضي إلكتروني",
+    "signalTypeAr": "تماثلي أو مفتاح تخلخل",
+    "expectedWaveformAr": "هبوط الضغط عند السحب العالي",
+    "normalRangeAr": "< 35 mbar لفلتر نظيف؛ تحذير فوق ~55 mbar",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "مسموح لنوع المفتاح فقط",
+    "engineOffValuesAr": "0 mbar فرق ضغط",
+    "engineIdleValuesAr": "< 10 mbar عند السلو",
+    "underLoadValuesAr": "> 55 mbar يستدعي تبديل فلتر الهواء",
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": "ZBR2 / EDC",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إنذار انسداد فلتر الهواء وضعف السحب"
+    ],
+    "relatedFaultCodes": [
+      "00107"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص فلتر الهواء بصرياً أولاً وتأكد من نظافة خرطوم التوصيل."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_pressure",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_exhaust_backpress",
+    "nameAr": "حساس الضغط المرتد للعادم (Exhaust Backpressure)",
+    "nameEn": "Exhaust Gas Backpressure Sensor",
+    "nameDe": "Abgasgegendrucksensor",
+    "categoryAr": "معالجة العادم SCR/DPF",
+    "manOemPartNumbers": [
+      "51.27421-0244"
+    ],
+    "manufacturerName": "Bosch / Sensata",
+    "manufacturerPartNumbers": [
+      "Exhaust Pressure 3-Pin"
+    ],
+    "sensorType": "ANALOG",
+    "functionAr": "قياس ضغط غازات العادم قبل التيربو للتحكم بفرملة المحرك EVBec وحماية التيربو وضبط EGR.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "قرب مشعب العادم ومتصل عبر أنبوب معدني مبرد بالهواء",
+    "connectorPinCount": 3,
+    "connectorViewNoteAr": "فيشة 3 أطراف Bosch (أرضي / إشارة / 5V)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "أرضي الحساس (GND)",
+        "functionEn": "Sensor Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EDC",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EDC A26",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "إشارة ضغط العادم المرتد",
+        "functionEn": "Backpressure Signal",
+        "supplyVoltage": "0.5–4.5 V",
+        "groundType": null,
+        "signalType": "Analog Linear",
+        "ecuCorrespondingPin": "EDC Conn B",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "تغذية 5V المرجعية",
+        "functionEn": "5V Reference",
+        "supplyVoltage": "5.0 V ± 0.1 V",
+        "groundType": null,
+        "signalType": "5V DC",
+        "ecuCorrespondingPin": "EDC A25",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5.0 V ± 0.1 V DC",
+    "groundTypeAr": "أرضي EDC",
+    "signalTypeAr": "تماثلي خطي (0.5–4.5V)",
+    "expectedWaveformAr": "يرتفع الجهد مع ضغط العادم أو تفعيل EVB",
+    "normalRangeAr": "عند التوقف يطابق الضغط الجوي (~1.0 بار مطلق)",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "~1.0 V (مطابق للضغط الجوي)",
+    "engineIdleValuesAr": "~1.1–1.3 بار مطلق",
+    "underLoadValuesAr": "2.5–4.5 بار مطلق أثناء فرملة المحرك EVB",
+    "correspondingEcuModuleId": "ecu_edc17cv42",
+    "correspondingEcuPinsAr": "EDC7 / EDC17",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "ضعف فرامل المحرك EVB وانسداد الأنبوب المعدني بالكربون"
+    ],
+    "relatedFaultCodes": [
+      "03088",
+      "04094"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن قراءته قبل التشغيل بالضغط الجوي.",
+      "فك الأنبوب المعدني الواصل للمشعب وتأكد من عدم انسداده بالكربون."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تفك الأنبوب والمشعب ساخن."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_water_in_fuel",
+    "nameAr": "حساس وجود الماء في الوقود (Water-in-Fuel)",
+    "nameEn": "Water in Fuel Sensor (WIF)",
+    "nameDe": "Wasser-im-Kraftstoff-Sensor",
+    "categoryAr": "نظام الوقود والحقن",
+    "manOemPartNumbers": [
+      "51.12501-xxxx"
+    ],
+    "manufacturerName": "MAN / Separ / Racor",
+    "manufacturerPartNumbers": [
+      "WIF Probe"
+    ],
+    "sensorType": "RESISTIVE",
+    "functionAr": "رصد تجمع المياه أسفل فاصل الماء لحماية مضخة CP3 وبخاخات Common Rail من الصدأ والتآكل.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d0836"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "أسفل كأس فاصل الماء (Fuel Pre-Filter / Separ) على الشاصي",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف (مسبار توصيلية كهربائية)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة كشف الماء إلى ZBR2/EDC",
+        "functionEn": "Water Detection Signal",
+        "supplyVoltage": "Pull-up",
+        "groundType": null,
+        "signalType": "Conductivity",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي المسبار",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 / EDC",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "Pull-up من ZBR2/EDC",
+    "groundTypeAr": "أرضي إلكتروني",
+    "signalTypeAr": "استشعار توصيلية الماء",
+    "expectedWaveformAr": "تغير فوري عند غمر القطبين بالماء",
+    "normalRangeAr": "ديزل نقي: عازل | ماء: توصيل وتنبيه فوري",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فك الكأس",
+    "engineOffValuesAr": "بدون تحذير عند خلو الكأس من الماء",
+    "engineIdleValuesAr": "تنبيه قطرة ماء عند تجمع المياه",
+    "underLoadValuesAr": "صرف الماء فوراً لحماية البخاخات",
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": "ZBR2 / EDC",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إضاءة رمز الماء في الديزل وخطر تلف البخاخات"
+    ],
+    "relatedFaultCodes": [
+      "00097"
+    ],
+    "multimeterTestProcedureAr": [
+      "افتح صمام التصريف أسفل الفلتر وتأكد من وجود ماء.",
+      "افحص الفيشة السفلية من الأكسدة."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "أوقف التشغيل وصرف الماء فوراً؛ وصول الماء للبخاخات يتلفها بسرعة."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_steering_angle",
+    "nameAr": "حساس زاوية عجلة القيادة (Steering Angle SAS)",
+    "nameEn": "Steering Angle Sensor (ESP/EBS)",
+    "nameDe": "Lenkwinkelsensor",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [
+      "81.25937-xxxx"
+    ],
+    "manufacturerName": "WABCO / Bosch",
+    "manufacturerPartNumbers": [
+      "SAS CAN Sensor"
+    ],
+    "sensorType": "CAN",
+    "functionAr": "قياس زاوية وسرعة دوران عجلة القيادة وإرسالها عبر CAN لوحدة EBS5/ESP لمنع الانقلاب والانزلاق.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "أعلى عمود الدركسيون خلف عجلة القيادة",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (تغذية / أرضي / Brake CAN-H / CAN-L)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية الحساس من EBS5",
+        "functionEn": "Power Supply",
+        "supplyVoltage": "12V/24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EBS5",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "شبكة Brake CAN High",
+        "functionEn": "Brake CAN-H",
+        "supplyVoltage": "2.5–3.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EBS5 E1/6",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "شبكة Brake CAN Low",
+        "functionEn": "Brake CAN-L",
+        "supplyVoltage": "1.5–2.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EBS5 E1/6",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "من EBS5",
+    "groundTypeAr": "أرضي EBS5",
+    "signalTypeAr": "CAN رقمي",
+    "expectedWaveformAr": "تغير سلس من -780° إلى +780°",
+    "normalRangeAr": "0.0° ± 2° عند استقامة العجلات الأمامية",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "0° والعجلات مستقيمة",
+    "engineIdleValuesAr": "تغير سلس عند تدوير المقود",
+    "underLoadValuesAr": "يتطلب معايرة نقطة الصفر بعد ضبط الزوايا",
+    "correspondingEcuModuleId": "ecu_ebs5",
+    "correspondingEcuPinsAr": "EBS5 Brake CAN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "إضاءة لمبة ESP وتدخل خاطئ في المنعطفات"
+    ],
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من قراءة 0° عند استقامة العجلات وأجرِ معايرة SAS عبر جهاز الفحص."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تدر عجلة القيادة عند فصل عمود التوجيه لحماية الشريط الحلزوني."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_brake_pedal_ebs",
+    "nameAr": "حساس دواسة الفرامل الإلكترونية (EBS Foot Brake Module)",
+    "nameEn": "EBS Foot Brake Module Sensor",
+    "nameDe": "Betriebsbremswertgeber (EBS)",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [
+      "81.52130-xxxx"
+    ],
+    "manufacturerName": "WABCO / Knorr-Bremse",
+    "manufacturerPartNumbers": [
+      "WABCO 480 001 xxx 0"
+    ],
+    "sensorType": "PWM",
+    "functionAr": "قياس ضغطة السائق على دواسة الفرامل بقناتين إلكترونيتين مستقلتين (+ دائرة هواء احتياطية) لوحدة EBS5.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "أسفل دواسة الفرامل داخل الكابينة (مدمج مع صمام القدم الهوائي)",
+    "connectorPinCount": 7,
+    "connectorViewNoteAr": "فيشة 7 أطراف (قناتان PWM + مفتاحي تلامس + تغذية مزدوجة من EBS5)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية القناة 1 من EBS5",
+        "functionEn": "Ch1 Supply",
+        "supplyVoltage": "5V/8V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "EBS5 E1/8",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي القناة 1",
+        "functionEn": "Ch1 Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EBS5",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "إشارة الكبح القناة 1 (PWM1)",
+        "functionEn": "Brake Demand Ch1",
+        "supplyVoltage": "PWM متغير",
+        "groundType": null,
+        "signalType": "PWM",
+        "ecuCorrespondingPin": "EBS5 E1/8",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "تغذية القناة 2 المستقلة",
+        "functionEn": "Ch2 Supply",
+        "supplyVoltage": "5V/8V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "5",
+        "functionAr": "أرضي القناة 2",
+        "functionEn": "Ch2 Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EBS5",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "6",
+        "functionAr": "إشارة الكبح القناة 2 (PWM2)",
+        "functionEn": "Brake Demand Ch2",
+        "supplyVoltage": "PWM متعاكس",
+        "groundType": null,
+        "signalType": "PWM",
+        "ecuCorrespondingPin": "EBS5 E1/8",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "7",
+        "functionAr": "إشارة مفتاح ضوء الفرامل",
+        "functionEn": "Brake Light Switch",
+        "supplyVoltage": "ON/OFF",
+        "groundType": null,
+        "signalType": "Digital",
+        "ecuCorrespondingPin": "EBS5 / ZBR2",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "تغذية مزدوجة من EBS5",
+    "groundTypeAr": "أرضي مزدوج",
+    "signalTypeAr": "PWM مزدوج متعاكس + مفاتيح أمان",
+    "expectedWaveformAr": "تطابق تام بين القناتين 1 و2",
+    "normalRangeAr": "0% بدون ضغط إلى 100% كبح كامل",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — نظام سلامة",
+    "engineOffValuesAr": "0% عند تحرير الدواسة",
+    "engineIdleValuesAr": "ارتفاع متزامن للقناتين",
+    "underLoadValuesAr": "تحذير أحمر فوري عند اختلاف القناتين",
+    "correspondingEcuModuleId": "ecu_ebs5",
+    "correspondingEcuPinsAr": "EBS5 E1/8",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "تحذير EBS أحمر والانتقال للفرملة الهوائية الاحتياطية فقط"
+    ],
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterTestProcedureAr": [
+      "راقب القناتين 1 و2 في Live Data لوحدة EBS5 أثناء الضغط التدريجي."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "نظام سلامة حرج: لا تقُد الشاحنة مع عطل أحمر في دواسة EBS."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "sens_yaw_rate_esp",
+    "nameAr": "حساس معدل الانحراف والتسارع الجانبي (Yaw Rate / ESP)",
+    "nameEn": "Yaw Rate & Lateral Accel Sensor",
+    "nameDe": "Drehratensensor",
+    "categoryAr": "الفرامل والتعليق",
+    "manOemPartNumbers": [
+      "81.25937-xxxx"
+    ],
+    "manufacturerName": "WABCO / Bosch",
+    "manufacturerPartNumbers": [
+      "ESP Yaw Rate Module"
+    ],
+    "sensorType": "CAN",
+    "functionAr": "قياس الدوران حول المحور الرأسي والتسارع العرضي لحماية الشاحنة من الانقلاب عبر EBS5/ESP.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "مثبت أفقياً بدقة على الشاصي قرب مركز ثقل الشاحنة",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (تغذية EBS / أرضي / Brake CAN-H / CAN-L)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية من EBS5",
+        "functionEn": "EBS Supply",
+        "supplyVoltage": "12V/24V",
+        "groundType": null,
+        "signalType": "Power",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي EBS5",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "EBS5",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "شبكة Brake CAN High",
+        "functionEn": "Brake CAN-H",
+        "supplyVoltage": "2.5–3.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EBS5 E1/6",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "شبكة Brake CAN Low",
+        "functionEn": "Brake CAN-L",
+        "supplyVoltage": "1.5–2.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EBS5 E1/6",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "من EBS5",
+    "groundTypeAr": "أرضي EBS5",
+    "signalTypeAr": "Brake CAN رقمي",
+    "expectedWaveformAr": "بيانات جيروسكوب لحظية",
+    "normalRangeAr": "0.0 °/s عند الوقوف على أرض مستوية",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح",
+    "engineOffValuesAr": "0.0 °/s متوقف",
+    "engineIdleValuesAr": "استقرار تام",
+    "underLoadValuesAr": "تتغير بسلاسة في المنعطفات",
+    "correspondingEcuModuleId": "ecu_ebs5",
+    "correspondingEcuPinsAr": "EBS5 Brake CAN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "تعطل ESP/RSC أو تدخل كبح مفاجئ بسبب ارتخاء مسامير التثبيت"
+    ],
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من إحكام مسامير تثبيت الحساس وأجرِ معايرة ESP بعد أي فك."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تطرق الحساس ولا تسقطه."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_retarder_oil_temp",
+    "nameAr": "حساس حرارة زيت الريتاردر (ZF Intarder)",
+    "nameEn": "Retarder Oil Temp Sensor",
+    "nameDe": "Retarder-Öltemperatursensor",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [
+      "81.27421-xxxx"
+    ],
+    "manufacturerName": "ZF / MAN",
+    "manufacturerPartNumbers": [
+      "Intarder NTC Temp"
+    ],
+    "sensorType": "NTC",
+    "functionAr": "مراقبة حرارة زيت الريتاردر لخفض قوة الكبح عند السخونة وحماية زيت القير والمبادل الحراري.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "على جسم الريتاردر الخلفي خلف قير ZF",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف NTC",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة زيت الريتاردر",
+        "functionEn": "Retarder Temp Signal",
+        "supplyVoltage": "5V Pull-up",
+        "groundType": null,
+        "signalType": "NTC",
+        "ecuCorrespondingPin": "Retarder ECU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي Retarder",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "Retarder ECU",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V Pull-up",
+    "groundTypeAr": "أرضي وحدة الريتاردر",
+    "signalTypeAr": "NTC",
+    "expectedWaveformAr": "انخفاض الجهد بارتفاع الحرارة",
+    "normalRangeAr": "70–115°C طبيعي؛ خفض تلقائي فوق 135°C",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "مطابق لحرارة الجو بارداً",
+    "engineIdleValuesAr": "70 – 95°C",
+    "underLoadValuesAr": "حتى 130°C في المنحدرات",
+    "correspondingEcuModuleId": "ecu_retarder",
+    "correspondingEcuPinsAr": "وحدة الريتاردر",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "فصل الريتاردر مبكراً في المنحدرات أو إنذار سخونة كاذب"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterTestProcedureAr": [
+      "قارن قراءته صباحاً بحرارة المياه وافحص مقاومة NTC."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تفك الحساس والزيت ساخن."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_gearbox_oil_temp",
+    "nameAr": "حساس حرارة زيت القير (Gearbox Oil Temp)",
+    "nameEn": "Transmission Oil Temp Sensor",
+    "nameDe": "Getriebeöltemperatursensor",
+    "categoryAr": "القيادة والقير",
+    "manOemPartNumbers": [
+      "81.27421-xxxx"
+    ],
+    "manufacturerName": "ZF",
+    "manufacturerPartNumbers": [
+      "ZF Trans Temp NTC"
+    ],
+    "sensorType": "NTC",
+    "functionAr": "قياس حرارة زيت صندوق التروس لتحسين سلاسة التعشيق وحماية القير من السخونة.",
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "في قاع أو جانب جسم قير ZF (أو مدمج بالميكاترونيك)",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف NTC",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حرارة زيت القير",
+        "functionEn": "Gearbox Oil Temp",
+        "supplyVoltage": "5V Pull-up",
+        "groundType": null,
+        "signalType": "NTC",
+        "ecuCorrespondingPin": "TCU / ZBR2",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الحساس",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي TCU",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "TCU / ZBR2",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "5V Pull-up",
+    "groundTypeAr": "أرضي TCU",
+    "signalTypeAr": "NTC",
+    "expectedWaveformAr": "جهد ينخفض مع ارتفاع الحرارة",
+    "normalRangeAr": "60–95°C طبيعي؛ تحذير فوق 120°C",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "مطابق لحرارة الجو بارداً",
+    "engineIdleValuesAr": "60 – 85°C",
+    "underLoadValuesAr": "85 – 110°C تحت الحمل",
+    "correspondingEcuModuleId": "ecu_tcu",
+    "correspondingEcuPinsAr": "TCU / ZBR2",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "تحذير سخونة زيت القير وتقييد تبديل الغيارات"
+    ],
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "multimeterTestProcedureAr": [
+      "تحقق من مستوى ونوع زيت القير ثم قارن القراءة بحرارة الجو."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_temp",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_fuel_tank_level",
+    "nameAr": "حساس عوامة مستوى خزان الوقود",
+    "nameEn": "Fuel Tank Level Sender",
+    "nameDe": "Kraftstoffvorratsgeber",
+    "categoryAr": "نظام الوقود والحقن",
+    "manOemPartNumbers": [
+      "81.27203-xxxx"
+    ],
+    "manufacturerName": "MAN / VDO",
+    "manufacturerPartNumbers": [
+      "VDO Tank Sender"
+    ],
+    "sensorType": "RESISTIVE",
+    "functionAr": "قياس مستوى الديزل داخل الخزان وإرسال إشارة مقاومية إلى ZBR2 لعرضها في العدادات.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "أعلى خزان الديزل الرئيسي على جانب الشاصي",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (طرفا العوامة + طرفا احتياطي/سخان)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة مقاومة العوامة إلى ZBR2",
+        "functionEn": "Fuel Level Signal",
+        "supplyVoltage": "إشارة مقاومية",
+        "groundType": null,
+        "signalType": "Resistive",
+        "ecuCorrespondingPin": "ZBR2 A302",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي العوامة",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 A302/3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "سخان/احتياطي (اختياري)",
+        "functionEn": "Aux/Heater",
+        "supplyVoltage": "اختياري",
+        "groundType": null,
+        "signalType": "Aux",
+        "ecuCorrespondingPin": "راجع VIN",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "أرضي السخان (اختياري)",
+        "functionEn": "Heater GND",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي شاصي",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "راجع VIN",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "جهد قياس من ZBR2",
+    "groundTypeAr": "أرضي ZBR2",
+    "signalTypeAr": "مقاومة متغيرة (Potentiometer)",
+    "expectedWaveformAr": "تغير تدريجي بين الفارغ والممتلئ",
+    "normalRangeAr": "مدى مقاومي مرجعي ~3–180 Ω (تحقق من رقم VDO)",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح بعد فصل الفيشة",
+    "engineOffValuesAr": "مطابق لمستوى الديزل الفعلي",
+    "engineIdleValuesAr": "تغير سلس مع العوامة",
+    "underLoadValuesAr": "بدون قفزات للصفر",
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": "ZBR2 A302",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "توقف مؤشر الوقود على الصفر أو تذبذبه على المطبات"
+    ],
+    "relatedFaultCodes": [
+      "00096"
+    ],
+    "multimeterTestProcedureAr": [
+      "افصل الفيشة أعلى الخزان وقس المقاومة بين الطرفين 1 و2."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "يُمنع وجود شرر قرب الخزان."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_battery_ibs",
+    "nameAr": "حساس مراقبة البطارية الذكي (IBS)",
+    "nameEn": "Intelligent Battery Sensor (IBS)",
+    "nameDe": "Batteriesensor (IBS)",
+    "categoryAr": "الكهرباء والشاصي",
+    "manOemPartNumbers": [
+      "81.25937-xxxx"
+    ],
+    "manufacturerName": "Hella / Continental",
+    "manufacturerPartNumbers": [
+      "IBS 24V LIN"
+    ],
+    "sensorType": "LIN",
+    "functionAr": "قياس تيار الشحن والتفريغ وجهد وحرارة البطاريات لإدارة الدينمو وحماية البطاريات من التفريغ.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "مثبت مباشرة على القطب السالب لصندوق البطاريات (24V)",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف (قياس جهد +24V وخط اتصال LIN)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية قياس الجهد (+24V Sense)",
+        "functionEn": "Battery +24V Sense",
+        "supplyVoltage": "24.0–28.4 V",
+        "groundType": null,
+        "signalType": "24V Sense",
+        "ecuCorrespondingPin": "موجب البطارية عبر فيوز",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "خط اتصال LIN Bus إلى ZBR2/PTM",
+        "functionEn": "LIN Bus",
+        "supplyVoltage": "9–22V نبضي",
+        "groundType": null,
+        "signalType": "LIN Bus",
+        "ecuCorrespondingPin": "ZBR2 / PTM",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "24V من البطارية",
+    "groundTypeAr": "متصل بالقطب السالب B-",
+    "signalTypeAr": "LIN Bus رقمي",
+    "expectedWaveformAr": "حزم LIN متكررة",
+    "normalRangeAr": "24.4–25.4V متوقف | 27.6–28.4V يعمل",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — وحدة ذكية",
+    "engineOffValuesAr": "24.4–25.4 V",
+    "engineIdleValuesAr": "27.6–28.4 V (شحن سليم)",
+    "underLoadValuesAr": "إدارة ذكية لحالة الشحن SOC",
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": "ZBR2 / PTM LIN",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "تحذير شحن البطارية أو فصل المستهلكات مبكراً"
+    ],
+    "relatedFaultCodes": [
+      "00168"
+    ],
+    "multimeterTestProcedureAr": [
+      "افحص نظافة أصابع البطارية وفيوز سلك قياس الجهد الصغير."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تطرق جسم حساس IBS!"
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_cab_tilt_lock",
+    "nameAr": "حساس/مفتاح قفل إمالة الكابينة (Cab Tilt Lock)",
+    "nameEn": "Cab Lock / Tilt Warning Sensor",
+    "nameDe": "Fahrerhausverriegelungssensor",
+    "categoryAr": "الكهرباء والشاصي",
+    "manOemPartNumbers": [
+      "81.25503-xxxx"
+    ],
+    "manufacturerName": "MAN",
+    "manufacturerPartNumbers": [
+      "Cab Lock Left/Right"
+    ],
+    "sensorType": "HALL_EFFECT",
+    "functionAr": "التأكد من قفل الكابينة بإحكام على الجانبين الأيمن والأيسر وإبلاغ ZBR2.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "locationAr": "على أقفال الكابينة الخلفية (يمين ويسار) أسفل الكابينة",
+    "connectorPinCount": 2,
+    "connectorViewNoteAr": "فيشة 2 طرف (مفتاح تقارب حثي/ميكانيكي)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "إشارة حالة قفل الكابينة إلى ZBR2",
+        "functionEn": "Cab Lock Signal",
+        "supplyVoltage": "24V / Pull-up",
+        "groundType": null,
+        "signalType": "Switch",
+        "ecuCorrespondingPin": "ZBR2 A302",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي المفتاح",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي ZBR2",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "ZBR2 A302/3",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "من ZBR2",
+    "groundTypeAr": "أرضي ZBR2",
+    "signalTypeAr": "مفتاح ON/OFF",
+    "expectedWaveformAr": "حالة منطقية Locked/Unlocked",
+    "normalRangeAr": "كلا القفلين Locked",
+    "resistanceCheckAllowed": true,
+    "resistanceSpecAr": "مسموح للنوع الميكانيكي بعد الفصل",
+    "engineOffValuesAr": "Locked عند إغلاق الكابينة",
+    "engineIdleValuesAr": "إنذار أحمر عند عدم القفل",
+    "underLoadValuesAr": "ثابتة أثناء السير",
+    "correspondingEcuModuleId": "ecu_zbr2",
+    "correspondingEcuPinsAr": "ZBR2 A302",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "استمرار إنذار الكابينة غير مقفلة رغم إغلاقها ميكانيكياً"
+    ],
+    "relatedFaultCodes": [],
+    "multimeterTestProcedureAr": [
+      "تحقق ميكانيكياً من القفلين وافحص الضفيرة الخلفية من القطع."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "لا تحرك الشاحنة قبل التأكد من قفل الكابينة."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_chassis_pedal",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "sens_adas_radar",
+    "nameAr": "حساس رادار الفرامل الطارئة الأمامي (EBA / ACC Radar)",
+    "nameEn": "Front Emergency Brake & ACC Radar",
+    "nameDe": "Abstandsradar (EBA / ACC)",
+    "categoryAr": "الكهرباء والشاصي",
+    "manOemPartNumbers": [
+      "81.25937-xxxx"
+    ],
+    "manufacturerName": "Bosch / Continental",
+    "manufacturerPartNumbers": [
+      "77 GHz Radar Module"
+    ],
+    "sensorType": "CAN",
+    "functionAr": "قياس المسافة والسرعة النسبية للمركبات الأمامية لتشغيل مثبت السرعة المتكيف ACC والفرملة الطارئة EBA.",
+    "compatibleEngineIds": [],
+    "compatibleTruckIds": [
+      "truck_tgx",
+      "truck_tgs",
+      "truck_ntg"
+    ],
+    "locationAr": "خلف الغطاء البلاستيكي بمنتصف الصدام الأمامي",
+    "connectorPinCount": 4,
+    "connectorViewNoteAr": "فيشة 4 أطراف (24V / GND / ADAS CAN-H / CAN-L)",
+    "pins": [
+      {
+        "pinNumber": "1",
+        "functionAr": "تغذية الرادار +24V (Terminal 15)",
+        "functionEn": "Radar +24V",
+        "supplyVoltage": "24.0–28.4 V",
+        "groundType": null,
+        "signalType": "24V Power",
+        "ecuCorrespondingPin": "فيوز ADAS",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "2",
+        "functionAr": "أرضي الرادار (Terminal 31)",
+        "functionEn": "Ground",
+        "supplyVoltage": "0 V",
+        "groundType": "أرضي 31000",
+        "signalType": "Ground",
+        "ecuCorrespondingPin": "خط 31000",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "3",
+        "functionAr": "شبكة ADAS CAN High",
+        "functionEn": "ADAS CAN-H",
+        "supplyVoltage": "2.5–3.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EBS5 / PTM",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "pinNumber": "4",
+        "functionAr": "شبكة ADAS CAN Low",
+        "functionEn": "ADAS CAN-L",
+        "supplyVoltage": "1.5–2.5V",
+        "groundType": null,
+        "signalType": "CAN Bus",
+        "ecuCorrespondingPin": "EBS5 / PTM",
+        "wireColor": null,
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "supplyVoltageAr": "24.0–28.4 V DC",
+    "groundTypeAr": "أرضي الشاصي",
+    "signalTypeAr": "CAN رقمي عالي السرعة",
+    "expectedWaveformAr": "حزم أهداف الرادار عبر CAN",
+    "normalRangeAr": "محاذاة ضمن ±0.5°",
+    "resistanceCheckAllowed": false,
+    "resistanceSpecAr": "غير مسموح — وحدة رادار ذكية",
+    "engineOffValuesAr": "اتصال CAN سليم بدون عمى",
+    "engineIdleValuesAr": "تتبع ثابت للمركبات الأمامية",
+    "underLoadValuesAr": "تفعيل تحذير التصادم والفرملة الطارئة",
+    "correspondingEcuModuleId": "ecu_door",
+    "correspondingEcuPinsAr": "ADAS CAN → EBS5/PTM",
+    "wireColorsAr": null,
+    "failureSymptomsAr": [
+      "رسالة توقف EBA/ACC أو الحساس خارج المعايرة"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "multimeterTestProcedureAr": [
+      "نظّف غطاء الصدام أمام الرادار وافحص استقامة الحامل المعدني وتغذية 24V."
+    ],
+    "oscilloscopeTestProcedureAr": [],
+    "benchTestProcedureAr": [],
+    "harnessVerificationAr": [],
+    "testProhibitionsAr": [
+      "أي فك للرادار يتطلب معايرة دقيقة بجهاز التشخيص."
+    ],
+    "calibrationCurve": [],
+    "assetId": "img_sensor_exhaust_nox",
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MAN",
+    "name": "MAN Truck & Bus SE",
+    "role": "OEM Vehicle & Engine Manufacturer"
+  },
+  {
+    "id": "BOSCH",
+    "name": "Robert Bosch GmbH",
+    "role": "EDC7 / EDC17 / Common Rail / Denoxtronic"
+  },
+  {
+    "id": "ZF",
+    "name": "ZF Friedrichshafen AG",
+    "role": "AS-Tronic / TraXon / Intarder / WABCO"
+  },
+  {
+    "id": "WABCO",
+    "name": "WABCO (ZF)",
+    "role": "EBS / ABS / ECAS"
+  },
+  {
+    "id": "KNORR",
+    "name": "Knorr-Bremse",
+    "role": "Braking & Air Processing Systems"
+  },
+  {
+    "id": "CONTINENTAL",
+    "name": "Continental / VDO",
+    "role": "Instrument Cluster / Tachograph / Sensors"
+  }
+]

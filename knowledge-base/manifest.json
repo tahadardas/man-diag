@@ -1,0 +1,48 @@
+{
+  "packId": "man-core-kb-ar-2026.1",
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "manufacturer": "MAN Truck & Bus SE",
+  "titleAr": "الموسوعة الأساسية المدمجة لشاحنات MAN (TGA / TGS / TGX / TGL / TGM / NTG)",
+  "createdAt": "2026-11-30T00:00:00Z",
+  "coverage": {
+    "trucksCount": 10,
+    "enginesCount": 12,
+    "controlUnitsCount": 12,
+    "connectorsCount": 13,
+    "pinsCount": 120,
+    "sensorsCount": 46,
+    "faultCodesCount": 23,
+    "diagnosticRulesCount": 7,
+    "diagnosticTreesCount": 6,
+    "symptomsCount": 25,
+    "diagramsCount": 9
+  },
+  "sha256Checksums": {
+    "sources/sources.json": "7469b7f0ed05ceefdcc522109bd9aa496acf94a6966d4e2639ab397301e547d1",
+    "trucks/trucks.json": "7847c04bdbc793e126c40dac535de4defcc9f9410e2b2ea2a12f5f697b210ebb",
+    "engines/engines.json": "5f3133927ab133686ee7b838f33f36faabd032e7e668b5dd182ad504427dc20c",
+    "sensors/sensors.json": "e5d5cd72e5ab319f2e8e97d856cee0e97fd913a5938a5149d297327aefd124ba",
+    "control_units/control_units.json": "076ee9437789cd660c203fcd5af0f3a936a94efca025de4f8187161dd9bd4f32",
+    "connectors/connectors.json": "52c8d020fb56ec33c37a29cd3eaf5cf67e67457ce2ed020e6fe17b263c5a36c7",
+    "pinouts/pinouts.json": "4a4ed4d3cb4818bf64f3005ac2bede0b56929b82db2ad7e3c5bef93f47b1e4f7",
+    "fault_codes/fault_codes.json": "bfdfe58e21b57ca203a80d8a05314730075bb55218f6134280dc593c3d0fccb4",
+    "fault_codes/fmi_j1939.json": "7d3da0cc25d582442436aca2bd79d266ba914399eb61b2b7d1918e742f871527",
+    "diagnostic_rules/rules.json": "ac306395c1410b5455fe2883f380dafdc84248ef51abd93abf6330a3640d7ca1",
+    "diagnostic_trees/trees.json": "369f253d7a6f8ca836bbb6898421b5ad8bc5e8d7163bdd16618899bae85399f4",
+    "symptoms/symptoms.json": "03b85dd6f9d4de3ed38534fb647f9a89c87599c45280933f2abe2c4cc170a766",
+    "wiring/diagrams.json": "e27937b4ba1abaa5dfea3531da7e6a81e72cf6007264e10d682446901b4332b4",
+    "measurement_specs/specs.json": "b53eab779bf6a96ff78045fdfe270437114bc3035491bcffb6faabd1d523da94",
+    "manufacturers.json": "5dd6014204459c6cfff06da1af47329bddbc408c8e8db02663f16b7954882fe4"
+  },
+  "sourceManifestIds": [
+    "SRC_MAN_PORTAL",
+    "SRC_MAN_D20_D26_SPEC",
+    "SRC_BOSCH_EDC7C32",
+    "SRC_BOSCH_EDC17CV42",
+    "SRC_WABCO_EBS_ECAS",
+    "SRC_SAE_J1939_73",
+    "SRC_ISO_11898",
+    "SRC_MAN_WORKSHOP_REF"
+  ]
+}

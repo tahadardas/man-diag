@@ -1,0 +1,854 @@
+[
+  {
+    "id": "sym_no_start",
+    "titleAr": "المحرك لا يعمل (No Start / لا يدور أو يدور ولا يشتغل)",
+    "titleEn": "Engine Does Not Start",
+    "systemCategoryAr": "المحرك والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (المحرك لا يعمل (No Start / لا يدور أو يدور ولا يشتغل)) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "هواء في دائرة الوقود أو انسداد فلاتر",
+      "عدم ارتفاع ضغط المسطرة فوق 250 بار",
+      "فقدان تغذية EDC (+30/B36) أو عطل حساس الكرنك",
+      "تفعيل مانع التشغيل Immobilizer بين FFR وEDC"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "00190",
+      "03063"
+    ],
+    "requiredToolsAr": [
+      "أفوميتر رقمي",
+      "جهاز فحص Launch/MAN-cats",
+      "ساعة ضغط وقود منخفض"
+    ],
+    "inspectionStepsAr": [
+      "تحقق من دوران المارش وجهد البطارية أثناء التدوير (> 20V).",
+      "تأكد من اتصال EDC وقراءة RPM وضغط المسطرة أثناء التدوير.",
+      "افحص تنفيس الوقود وصمام PRV."
+    ],
+    "diagnosticTreeId": "tree_no_start",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_stall",
+    "titleAr": "المحرك يتوقف بعد التشغيل مباشرة",
+    "titleEn": "Engine Stalls After Starting",
+    "systemCategoryAr": "المحرك والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (المحرك يتوقف بعد التشغيل مباشرة) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "سحب هواء في خط الوقود",
+      "فتح صمام الأمان PRV أو تسريب راجع بخاخات",
+      "انقطاع متقطع في تغذية EDC أو ريليه K171"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "أدوات فحص راجع البخاخات"
+    ],
+    "inspectionStepsAr": [
+      "راقب هبوط ضغط المسطرة وضغط التغذية المنخفض لحظة التوقف.",
+      "تحقق من عدم انسداد تنفيس تانك الديزل."
+    ],
+    "diagnosticTreeId": "tree_rail_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_low_power",
+    "titleAr": "ضعف عزم المحرك (Low Power / Limp Mode)",
+    "titleEn": "Loss of Engine Power",
+    "systemCategoryAr": "المحرك والتيربو",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ضعف عزم المحرك (Low Power / Limp Mode)) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تسريب هواء من الإنتركولر أو الخراطيم",
+      "انسداد فلاتر الوقود أو الهواء",
+      "تقييد عزم بسبب عطل SCR/AdBlue (05246)",
+      "عطل حساس TMAP أو تيبس التيربو/EGR"
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "03088",
+      "00094",
+      "04094"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "عدة اختبار ضغط الإنتركولر"
+    ],
+    "inspectionStepsAr": [
+      "افحص وجود تقييد عزم نشط (Inducement).",
+      "قارن ضغط التيربو وضغط المسطرة المطلوب بالفعلي تحت الحمل."
+    ],
+    "diagnosticTreeId": "tree_boost_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_low_boost",
+    "titleAr": "ضغط التيربو منخفض",
+    "titleEn": "Low Turbo Boost Pressure",
+    "systemCategoryAr": "التيربو والهواء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ضغط التيربو منخفض) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "ثقب في مبرد الهواء Intercooler أو انزلاق قفيز خرطوم",
+      "انسداد فلتر الهواء أو دبة العادم DPF",
+      "تعليق صمام EGR مفتوحاً أو ضعف مشغل التيربو"
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "03088"
+    ],
+    "requiredToolsAr": [
+      "مضخة اختبار تسريب الهواء",
+      "جهاز فحص"
+    ],
+    "inspectionStepsAr": [
+      "اختبر إحكام دائرة الهواء بالضغط.",
+      "افحص ريش التيربو والخلوص المحوري."
+    ],
+    "diagnosticTreeId": "tree_boost_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_boost_mismatch",
+    "titleAr": "ضغط التيربو المطلوب لا يطابق الفعلي",
+    "titleEn": "Requested vs Actual Boost Deviation",
+    "systemCategoryAr": "التيربو والهواء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ضغط التيربو المطلوب لا يطابق الفعلي) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تيبس ريش التيربو المتغير VGT أو عطل المشغل الإلكتروني",
+      "قراءة خاطئة من حساس TMAP",
+      "تسريب غازات عادم قبل التيربو"
+    ],
+    "relatedFaultCodes": [
+      "03088",
+      "00102"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص Live Data",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص ذراع VGT يدوياً للتأكد من حرية الحركة.",
+      "نظف حساس TMAP وقارنه بالضغط الجوي."
+    ],
+    "diagnosticTreeId": "tree_boost_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_high_fuel",
+    "titleAr": "ارتفاع استهلاك الوقود",
+    "titleEn": "Excessive Fuel Consumption",
+    "systemCategoryAr": "المحرك والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ارتفاع استهلاك الوقود) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تسريب طفيف بهواء التيربو أو اتساخ حساس TMAP",
+      "تسييل بخاخات أو خلل توقيت",
+      "بقاء الثرموستات مفتوحاً (تشغيل المحرك بارداً)",
+      "احتكاك الفرامل أو انخفاض ضغط الإطارات"
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "00110"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "ترمومتر ليزر"
+    ],
+    "inspectionStepsAr": [
+      "تحقق من حرارة تشغيل المحرك الطبيعية (82–90°C).",
+      "راجع قيم تصحيح البخاخات (Injector Balance) وضغط التيربو."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_overheat",
+    "titleAr": "ارتفاع حرارة المياه",
+    "titleEn": "Engine Overheating",
+    "systemCategoryAr": "التبريد والحرارة",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ارتفاع حرارة المياه) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تلف كلتش المروحة الإلكتروني Visco-fan",
+      "انسداد الردياتير الخارجي بالغبار أو الداخلي بالأملاح",
+      "تعليق الثرموستات أو تلف مضخة المياه",
+      "تهريب ضغط من جوان رأس المحرك أو مبرد EGR"
+    ],
+    "relatedFaultCodes": [
+      "00110"
+    ],
+    "requiredToolsAr": [
+      "ترمومتر ليزر",
+      "مضخة اختبار ضغط دائرة التبريد"
+    ],
+    "inspectionStepsAr": [
+      "قارن حرارة دخول وخروج الردياتير بترمومتر ليزر.",
+      "اختبر تفعيل المروحة بأمر من جهاز التشخيص."
+    ],
+    "diagnosticTreeId": "tree_coolant_temp",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_low_oil",
+    "titleAr": "انخفاض ضغط الزيت",
+    "titleEn": "Low Engine Oil Pressure",
+    "systemCategoryAr": "التزييت",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (انخفاض ضغط الزيت) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "نقص الزيت أو اختلاطه بالديزل مما يقلل اللزوجة",
+      "عطل حساس ضغط الزيت أو تلوث فيش EDC",
+      "انسداد فلتر الزيت أو ضعف المضخة/السبائك"
+    ],
+    "relatedFaultCodes": [
+      "00100",
+      "03082"
+    ],
+    "requiredToolsAr": [
+      "ساعة ضغط زيت ميكانيكية",
+      "جهاز فحص"
+    ],
+    "inspectionStepsAr": [
+      "أوقف المحرك وقس الضغط بساعة ميكانيكية فوراً قبل أي استنتاج!"
+    ],
+    "diagnosticTreeId": "tree_oil_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_rail_fluct",
+    "titleAr": "ارتفاع أو انخفاض ضغط مسطرة الوقود",
+    "titleEn": "Rail Pressure Too High or Too Low",
+    "systemCategoryAr": "المحرك والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ارتفاع أو انخفاض ضغط مسطرة الوقود) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تعلق وحدة معايرة الوقود MProp مفتوحة (ضغط عالٍ) أو مغلقة (ضغط منخفض)",
+      "تسريب صمام PRV أو البخاخات",
+      "خلل حساس ضغط المسطرة"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "أفوميتر",
+      "عدة اختبار الراجع"
+    ],
+    "inspectionStepsAr": [
+      "راقب نسبة تيار وحدة MProp (mA) مع تغير ضغط المسطرة في Live Data."
+    ],
+    "diagnosticTreeId": "tree_rail_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_injectors",
+    "titleAr": "خلل البخاخات (اهتزاز أو طرق)",
+    "titleEn": "Fuel Injector Malfunction",
+    "systemCategoryAr": "المحرك والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (خلل البخاخات (اهتزاز أو طرق)) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تسريب راجع أو تسييل فونية بخاخ",
+      "ارتخاء صواميل ضفيرة البخاخات داخل غطاء الصمامات",
+      "تسرب غازات الاحتراق من الوردة النحاسية"
+    ],
+    "relatedFaultCodes": [
+      "00651",
+      "03779"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص (اختبار قطع الأسطوانات)",
+      "كاسات قياس الراجع"
+    ],
+    "inspectionStepsAr": [
+      "نفذ اختبار قطع الأسطوانات (Cylinder Cut-out) واختبار الضغط النسبي واختبار الراجع."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_misfire",
+    "titleAr": "تقطيع المحرك (Misfire)",
+    "titleEn": "Engine Misfiring / Rough Running",
+    "systemCategoryAr": "المحرك والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (تقطيع المحرك (Misfire)) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "هواء في الديزل",
+      "عطل كهربائي في ضفيرة البخاخات الداخلية",
+      "تذبذب إشارة حساس الكرنك"
+    ],
+    "relatedFaultCodes": [
+      "00651",
+      "00094",
+      "00190"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص أكواد دوائر البخاخات وضغط التغذية المنخفض."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_black_smoke",
+    "titleAr": "دخان أسود كثيف",
+    "titleEn": "Excessive Black Exhaust Smoke",
+    "systemCategoryAr": "التيربو والهواء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (دخان أسود كثيف) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "نقص الهواء مقابل الوقود: تسريب إنتركولر أو انسداد فلتر الهواء",
+      "تعليق صمام EGR مفتوحاً",
+      "تسييل أحد البخاخات"
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "03004"
+    ],
+    "requiredToolsAr": [
+      "عدة اختبار تسريب الهواء",
+      "جهاز فحص"
+    ],
+    "inspectionStepsAr": [
+      "افحص فلتر الهواء ودائرة الإنتركولر وحالة صمام EGR أولاً."
+    ],
+    "diagnosticTreeId": "tree_boost_pressure",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_white_smoke",
+    "titleAr": "دخان أبيض كثيف",
+    "titleEn": "Excessive White Exhaust Smoke",
+    "systemCategoryAr": "التبريد والحقن",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (دخان أبيض كثيف) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تسرب سائل تبريد عبر مبرد EGR (شائع في MAN D20/D26) أو جوان الرأس",
+      "وقود غير محترق بسبب ضعف ضغط الحقن أو برودة المحرك"
+    ],
+    "relatedFaultCodes": [
+      "00110",
+      "03776"
+    ],
+    "requiredToolsAr": [
+      "مضخة ضغط دائرة التبريد"
+    ],
+    "inspectionStepsAr": [
+      "تحقق من نقص مياه القربة ورائحة الدخان (حلوة = مياه/مبرد EGR، ديزل لاذع = حقن)."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_gear_no_shift",
+    "titleAr": "القير لا يعشق غياراً محدداً",
+    "titleEn": "Gearbox Fails To Engage Specific Gear",
+    "systemCategoryAr": "القير والدبرياج",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (القير لا يعشق غياراً محدداً) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "انخفاض ضغط الهواء للقير",
+      "عطل صمام التعشيق أو حساس الوضعية في الميكاترونيك",
+      "تآكل نحاسة الغيار ميكانيكياً"
+    ],
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص TCU",
+      "مانومتر هواء"
+    ],
+    "inspectionStepsAr": [
+      "تحقق من ضغط الهواء (≥8.5 بار) واقرأ أكواد TCU واختبر صمامات الغيارات."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_gear_pop",
+    "titleAr": "القير يعيد الغيار السابق أو يقفز للحياد",
+    "titleEn": "Gearbox Drops Out Of Gear",
+    "systemCategoryAr": "القير والدبرياج",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (القير يعيد الغيار السابق أو يقفز للحياد) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تذبذب ضغط الهواء أو تغذية 24V لوحدة TCU",
+      "انزلاق الدبرياج أو تآكل كرونة التعشيق"
+    ],
+    "relatedFaultCodes": [
+      "03190",
+      "03192"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص ثبات تغذية TCU 24V وضغط الهواء أثناء القيادة."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_clutch_teach",
+    "titleAr": "مشاكل تعليم الدبرياج (Clutch Calibration Failure)",
+    "titleEn": "Clutch Teach-In / Calibration Problems",
+    "systemCategoryAr": "القير والدبرياج",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (مشاكل تعليم الدبرياج (Clutch Calibration Failure)) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "انخفاض ضغط الهواء أثناء التعليم",
+      "تآكل طقم الدبرياج أو تيبس البليه/الشوكة",
+      "تسريب هواء داخلي في مشغل ConAct"
+    ],
+    "relatedFaultCodes": [
+      "03192"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص",
+      "ساعة ضغط هواء"
+    ],
+    "inspectionStepsAr": [
+      "تأكد من امتلاء الهواء تماماً (>9 بار) وعدم تحرك العجلات وفحص شوط المشغل في Live Data."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_limited_func",
+    "titleAr": "ظهور رسالة Limited Functions على الشاشة",
+    "titleEn": "Limited Functions Warning Message",
+    "systemCategoryAr": "الشبكة والكهرباء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (ظهور رسالة Limited Functions على الشاشة) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "انقطاع اتصال T-CAN أو I-CAN مع إحدى الوحدات",
+      "انخفاض جهد البطارية أو تلف فيوز ZBR2/FFR"
+    ],
+    "relatedFaultCodes": [
+      "03063",
+      "03200"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص شامل لجميع الوحدات",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "امسح جميع الوحدات لمعرفة أي وحدة لا تستجيب على الشبكة وافحص فيوزاتها ومقاومة CAN."
+    ],
+    "diagnosticTreeId": "tree_can_bus",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_no_comm_edc",
+    "titleAr": "عدم الاتصال مع وحدة المحرك EDC",
+    "titleEn": "No Communication With EDC",
+    "systemCategoryAr": "الشبكة والكهرباء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (عدم الاتصال مع وحدة المحرك EDC) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تلف ريليه K171 أو فيوزات EDC",
+      "انقطاع إشارة الكونتاك KL15 على الطرف B36",
+      "قطع خط T-CAN أو تآكل فيش الشاصي"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "requiredToolsAr": [
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "نفذ خطوات فحص EDC7C32: Terminal 30 (A01/A07/A12/A13)، Terminal 15 (B36)، Terminal 31، ثم CAN 60Ω."
+    ],
+    "diagnosticTreeId": "tree_can_bus",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_no_comm_ffr",
+    "titleAr": "عدم الاتصال مع وحدة FFR / PTM",
+    "titleEn": "No Communication With FFR / PTM",
+    "systemCategoryAr": "الشبكة والكهرباء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (عدم الاتصال مع وحدة FFR / PTM) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تلف فيوز F371 (في TGA) أو فيوز التغذية الدائمة",
+      "انقطاع Terminal 15 أو خط التشخيص K-Line/CAN"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "requiredToolsAr": [
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص فيوز F371 وتغذية 24V والأرضي 31000 على كتلة فيش FFR."
+    ],
+    "diagnosticTreeId": "tree_can_bus",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_no_comm_zbr",
+    "titleAr": "عدم الاتصال مع الكمبيوتر المركزي ZBR2",
+    "titleEn": "No Communication With ZBR2",
+    "systemCategoryAr": "الشبكة والكهرباء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (عدم الاتصال مع الكمبيوتر المركزي ZBR2) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تلف فيوزات ZBR2 المركزية أو ضعف الأرضي",
+      "قصر في خط I-CAN أو T-CAN"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "requiredToolsAr": [
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص جميع فيوزات ZBR2 في لوحة التوزيع وتأكد من سلامة مقاومة الشبكة 60Ω."
+    ],
+    "diagnosticTreeId": "tree_can_bus",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_can_faults",
+    "titleAr": "أعطال شبكة CAN المتعددة",
+    "titleEn": "Multiple CAN Bus Network Faults",
+    "systemCategoryAr": "الشبكة والكهرباء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (أعطال شبكة CAN المتعددة) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "قصر أو قطع في سلك CAN-H / CAN-L",
+      "دخول ماء في مقبس المقطورة أو فيش الشاصي",
+      "تشويش من وحدة معطلة على نفس الشبكة"
+    ],
+    "relatedFaultCodes": [
+      "03063",
+      "03200"
+    ],
+    "requiredToolsAr": [
+      "أفوميتر",
+      "أوسيلوسكوب"
+    ],
+    "inspectionStepsAr": [
+      "افصل البطارية وقس المقاومة (60Ω سليم، 120Ω قطع، 0Ω قصر) ثم اعزل الفروع تدريجياً."
+    ],
+    "diagnosticTreeId": "tree_can_bus",
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_charging",
+    "titleAr": "مشاكل شحن البطارية (24V Alternator)",
+    "titleEn": "24V Battery Charging Issues",
+    "systemCategoryAr": "الشبكة والكهرباء",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (مشاكل شحن البطارية (24V Alternator)) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "عدم توازن إحدى البطاريتين 12V (سحب حمل 12V من بطارية واحدة خطأ شائع)",
+      "تلف الدينامو أو منظم الجهد أو ضعف سلك الشحن/الأرضي"
+    ],
+    "relatedFaultCodes": [],
+    "requiredToolsAr": [
+      "أفوميتر",
+      "جهاز فحص حمل البطارية"
+    ],
+    "inspectionStepsAr": [
+      "قس جهد كل بطارية 12V على حدة (يجب تساويهما). قس جهد الشحن عند الدينامو والبطارية (27.6–28.4V) وقس هبوط الجهد على الكابلات."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_ebs_abs",
+    "titleAr": "مشاكل أنظمة الفرامل EBS وABS",
+    "titleEn": "EBS / ABS Braking System Faults",
+    "systemCategoryAr": "الفرامل والتعليق",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (مشاكل أنظمة الفرامل EBS وABS) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تلف أو اتساع خلوص حساس ABS عند إحدى العجلات",
+      "تسريب هواء من معدّل المحور",
+      "تآكل كابل المقطورة ISO 11992"
+    ],
+    "relatedFaultCodes": [
+      "03200",
+      "00789"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص EBS",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "تحقق من سلامة ضغط الهواء أولاً، ثم افحص مقاومة حساسات ABS وكابل المقطورة."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_ecas",
+    "titleAr": "مشاكل التعليق الهوائي ECAS",
+    "titleEn": "ECAS Air Suspension Problems",
+    "systemCategoryAr": "الفرامل والتعليق",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (مشاكل التعليق الهوائي ECAS) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "كسر ذراع حساس الارتفاع أو تلف سلكه",
+      "تسريب وسادة هوائية أو تعلق صمام الملفات",
+      "فقدان المعايرة"
+    ],
+    "relatedFaultCodes": [
+      "03100",
+      "03200"
+    ],
+    "requiredToolsAr": [
+      "جهاز فحص ECAS",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص الأذرع والوسائد بصرياً، قس مقاومة حساسات الارتفاع، وأعد معايرة ECAS."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "sym_scr_adblue",
+    "titleAr": "مشاكل نظام SCR وAdBlue وتقييد العزم",
+    "titleEn": "SCR / AdBlue & Inducement Issues",
+    "systemCategoryAr": "معالجة العادم",
+    "descriptionAr": "دليل التشخيص المنهجي لحالة (مشاكل نظام SCR وAdBlue وتقييد العزم) حتى في حال عدم ظهور أكواد واضحة على لوحة العدادات.",
+    "possibleCausesAr": [
+      "تبلور اليوريا في البخاخ أو تلف مضخة Denoxtronic بسبب فصل البطارية فوراً بعد الإطفاء",
+      "سائل AdBlue غير مطابق (≠ 32.5%)",
+      "تلف حساس NOx أو انقطاع Exhaust CAN"
+    ],
+    "relatedFaultCodes": [
+      "04094",
+      "05246"
+    ],
+    "requiredToolsAr": [
+      "جهاز Refractometer",
+      "جهاز فحص",
+      "أفوميتر"
+    ],
+    "inspectionStepsAr": [
+      "افحص تركيز اليوريا، نظف البخاخ، وتأكد من وصول 24V وCAN لحساسات NOx."
+    ],
+    "diagnosticTreeId": null,
+    "postRepairVerificationAr": [
+      "إعادة مسح الأعطال وتجربة الشاحنة تحت ظروف التشغيل الفعلية للتأكد من اختفاء العرض بالكامل."
+    ],
+    "safetyNotesAr": [
+      "التزم بإجراءات السلامة المهنية وتثبيت العجلات وفصل البطارية عند فحص الدوائر الكهربائية."
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  }
+]

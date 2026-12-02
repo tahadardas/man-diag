@@ -1,0 +1,492 @@
+[
+  {
+    "id": "truck_tgx",
+    "family": "TGX",
+    "nameAr": "مان TGX (النقل الثقيل والمسافات الطويلة)",
+    "nameEn": "MAN TGX (Long-Haul Heavy Duty)",
+    "generation": "TG1 / TG2 (Euro 4 / 5 / 6)",
+    "productionYears": "2007 – 2020",
+    "chassisTypes": [
+      "4x2 Tractor",
+      "6x2",
+      "6x4",
+      "8x4 Heavy Haul"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d3876"
+    ],
+    "gearboxTypes": [
+      "ZF 12AS TipMatic",
+      "ZF 16S Manual",
+      "ZF TraXon (Euro 6c/d)"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "EEV",
+      "Euro 6",
+      "Euro 6c/d"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42",
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2",
+      "ecu_ebs5",
+      "ecu_ecas",
+      "ecu_tcu",
+      "ecu_icuc",
+      "ecu_scr",
+      "ecu_retarder"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology",
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_ffr_zbr_gateway",
+      "diag_ebs_ecas",
+      "diag_scr_denox"
+    ],
+    "documentedKnownFaultsAr": [
+      "تسرب زيت المحرك عبر الضفيرة إلى فيش وحدة EDC7C32 مسبباً قراءات خاطئة لحساسات الضغط والحرارة",
+      "أعطال ضغط مسطرة الوقود (SPN 03776 / 03779) بسبب تلف راجع البخاخات أو صمام الأمان PRV",
+      "انقطاع شبكة T-CAN بين PTM/FFR وEDC نتيجة تآكل فيش الشاصي قرب القير"
+    ],
+    "notesAr": "الأولوية القصوى في الورش. قد تختلف الوحدات (FFR في الموديلات الأقدم مقابل PTM في Euro 5/6) حتى ضمن نفس سنة الإنتاج؛ تحقق دائماً من رقم VIN وملصق الوحدة.",
+    "priorityRank": 1,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "truck_tgs",
+    "family": "TGS",
+    "nameAr": "مان TGS (الإنشاءات والتوزيع الثقيل)",
+    "nameEn": "MAN TGS (Construction & Heavy Distribution)",
+    "generation": "TG1 / TG2 (Euro 4 / 5 / 6)",
+    "productionYears": "2007 – 2020",
+    "chassisTypes": [
+      "4x2",
+      "4x4",
+      "6x4 Tipper",
+      "6x6",
+      "8x4 Mixer/Tipper"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d1556"
+    ],
+    "gearboxTypes": [
+      "ZF 16S Manual",
+      "ZF 12AS TipMatic Offroad",
+      "ZF TraXon"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "EEV",
+      "Euro 6"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42",
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2",
+      "ecu_ebs5",
+      "ecu_ecas",
+      "ecu_tcu",
+      "ecu_icuc",
+      "ecu_scr"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology",
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_ffr_zbr_gateway",
+      "diag_ebs_ecas"
+    ],
+    "documentedKnownFaultsAr": [
+      "تلف حساسات سرعة العجلات ABS وحساسات ارتفاع ECAS بسبب ظروف العمل الشاقة والغبار",
+      "أعطال نظام الوقود منخفض الضغط (SPN 00094) نتيجة انسداد الفلاتر أو سحب هواء",
+      "أعطال وحدة معالجة العادم SCR / مضخة Denoxtronic وحساسات NOx"
+    ],
+    "notesAr": "أكثر شاحنات القلابات والخلاطات انتشاراً. راجع رقم قطعة ECU الفعلي قبل فحص الأطراف لاختلاف تجهيزات PTO والصندوق.",
+    "priorityRank": 2,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "truck_tga",
+    "family": "TGA",
+    "nameAr": "مان TGA (الجيل الكلاسيكي عالي الانتشار)",
+    "nameEn": "MAN TGA (Trucknology Generation A)",
+    "generation": "TGA (Euro 3 / Euro 4 / Euro 5)",
+    "productionYears": "2000 – 2008",
+    "chassisTypes": [
+      "4x2 Tractor",
+      "6x2",
+      "6x4",
+      "8x4"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5",
+      "eng_d2866",
+      "eng_d2876"
+    ],
+    "gearboxTypes": [
+      "ZF 16S ComfortShift",
+      "ZF 12AS AS-Tronic"
+    ],
+    "emissionStandards": [
+      "Euro 3",
+      "Euro 4",
+      "Euro 5"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr",
+      "ecu_zbr2",
+      "ecu_ebs5",
+      "ecu_ecas",
+      "ecu_tcu",
+      "ecu_icuc",
+      "ecu_retarder"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology",
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_ffr_zbr_gateway",
+      "diag_ebs_ecas"
+    ],
+    "documentedKnownFaultsAr": [
+      "انقطاع اتصال T-CAN بين FFR وEDC (كود FFR 03063 / EDC 03063)",
+      "فقدان تغذية Terminal 15 أو Terminal 30 عن وحدة ZBR2 أو FFR بسبب فيوزات اللوحة المركزية (مثل F371)",
+      "أعطال معقولية حساس ضغط الزيت SPN 03082 وحساس ضغط التيربو SPN 00102"
+    ],
+    "notesAr": "يعتمد جيل TGA بشكل أساسي على معمارية FFR + ZBR2 + EDC7/EDC7C32. لا تفترض تطابق التوصيلات بين محركات D28 (EDC7C3) ومحركات D20/D26 (EDC7C32).",
+    "priorityRank": 3,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_BOSCH_EDC7C32",
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "truck_ntg",
+    "family": "NTG",
+    "nameAr": "مان الجيل الجديد TG3 (New Truck Generation)",
+    "nameEn": "MAN New Truck Generation (TG3: TGX/TGS/TGM/TGL)",
+    "generation": "TG3 (Euro 6d / Euro 6e)",
+    "productionYears": "2020 – حتى الآن",
+    "chassisTypes": [
+      "4x2",
+      "6x2",
+      "6x4",
+      "8x4"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876",
+      "eng_d3066",
+      "eng_d0836"
+    ],
+    "gearboxTypes": [
+      "MAN TipMatic 12 / 14 (ZF TraXon / PowerLion)"
+    ],
+    "emissionStandards": [
+      "Euro 6d",
+      "Euro 6e"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc17cv42",
+      "ecu_ptm",
+      "ecu_ebs5",
+      "ecu_ecas",
+      "ecu_tcu",
+      "ecu_icuc",
+      "ecu_scr",
+      "ecu_adas",
+      "ecu_door"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology",
+      "diag_scr_denox"
+    ],
+    "documentedKnownFaultsAr": [
+      "معمارية كهربائية جديدة كلياً (Central Vehicle Master / CVM) مع شبكات CAN متعددة وبوابة أمان تشخيصي",
+      "تتطلب المخططات التفصيلية الوصول المرخص لبوابة MAN Service Portal"
+    ],
+    "notesAr": "معمارية TG3 تختلف جذرياً عن TG1/TG2 في توزيع الوحدات؛ يمكن استيراد مخططات PDF/JSON الرسمية عبر مدير حزم المعرفة.",
+    "priorityRank": 4,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "truck_tgm",
+    "family": "TGM",
+    "nameAr": "مان TGM (النقل المتوسط 12–26 طن)",
+    "nameEn": "MAN TGM (Medium Duty 12–26t)",
+    "generation": "TG1 / TG2 / TG3",
+    "productionYears": "2005 – حتى الآن",
+    "chassisTypes": [
+      "4x2",
+      "4x4",
+      "6x2",
+      "6x4"
+    ],
+    "compatibleEngineIds": [
+      "eng_d0836"
+    ],
+    "gearboxTypes": [
+      "ZF 9S Manual",
+      "MAN TipMatic 12"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "EEV",
+      "Euro 6"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42",
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2",
+      "ecu_ebs5",
+      "ecu_ecas"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology",
+      "diag_edc7_power"
+    ],
+    "documentedKnownFaultsAr": [
+      "أعطال مبرد EGR وحساس ضغط التيربو على محرك D0836",
+      "أعطال حساسات ABS"
+    ],
+    "notesAr": "تستخدم محركات D0836 سداسية الأسطوانات بحجم 6.9 لتر.",
+    "priorityRank": 5,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "truck_tgl",
+    "family": "TGL",
+    "nameAr": "مان TGL (التوزيع الخفيف 7.5–12 طن)",
+    "nameEn": "MAN TGL (Light Distribution 7.5–12t)",
+    "generation": "TG1 / TG2 / TG3",
+    "productionYears": "2005 – حتى الآن",
+    "chassisTypes": [
+      "4x2 Rigid"
+    ],
+    "compatibleEngineIds": [
+      "eng_d0834",
+      "eng_d0836"
+    ],
+    "gearboxTypes": [
+      "ZF 6S Manual",
+      "MAN TipMatic 6 / 12"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "Euro 6"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42",
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2",
+      "ecu_ebs5"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology",
+      "diag_edc7_power"
+    ],
+    "documentedKnownFaultsAr": [
+      "توقف تجديد DPF في القيادة داخل المدن",
+      "أعطال حساس ضغط الوقود المنخفض"
+    ],
+    "notesAr": "تعتمد على محركات D0834 (4 أسطوانات) أو D0836 (6 أسطوانات).",
+    "priorityRank": 6,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "truck_f2000",
+    "family": "F2000",
+    "nameAr": "مان F2000 / Evolution (الجيل الثقيل الأسبق)",
+    "nameEn": "MAN F2000 / Evolution",
+    "generation": "F2000 (Euro 2 / Euro 3)",
+    "productionYears": "1994 – 2001",
+    "chassisTypes": [
+      "4x2",
+      "6x4",
+      "8x4"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2866",
+      "eng_d2876"
+    ],
+    "gearboxTypes": [
+      "ZF 16S151 / 16S181 / 16S221 Manual"
+    ],
+    "emissionStandards": [
+      "Euro 2",
+      "Euro 3"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr",
+      "ecu_ebs5"
+    ],
+    "availableDiagramIds": [
+      "diag_can_topology"
+    ],
+    "documentedKnownFaultsAr": [
+      "أعطال وحدة EDC MS5 / MS6.1 ومشغل كمية الوقود بالمضخة الدوارة/الخطية",
+      "تآكل ضفيرة حساس الكرنك"
+    ],
+    "notesAr": "النسخ القديمة تستخدم EDC MS5 / MS6.1 ومقبس تشخيص دائري MAN قبل الانتقال الكامل لـ OBD/J1939.",
+    "priorityRank": 7,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "truck_m2000",
+    "family": "M2000",
+    "nameAr": "مان M2000 (الفئة المتوسطة الكلاسيكية)",
+    "nameEn": "MAN M2000 (Medium Duty Classic)",
+    "generation": "M2000 L / M",
+    "productionYears": "1996 – 2005",
+    "chassisTypes": [
+      "4x2",
+      "4x4",
+      "6x2"
+    ],
+    "compatibleEngineIds": [
+      "eng_d0824",
+      "eng_d0836"
+    ],
+    "gearboxTypes": [
+      "ZF 6S / 9S Manual"
+    ],
+    "emissionStandards": [
+      "Euro 2",
+      "Euro 3"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr"
+    ],
+    "availableDiagramIds": [],
+    "documentedKnownFaultsAr": [
+      "أعطال حساس سرعة المحرك ومضخة الحقن VP44 في نسخ Euro 3"
+    ],
+    "notesAr": "المخططات التفصيلية مصنفة ضمن Missing Sources وتتطلب استيراد كتيب الصيانة الرسمي.",
+    "priorityRank": 8,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "truck_l2000",
+    "family": "L2000",
+    "nameAr": "مان L2000 (الفئة الخفيفة الكلاسيكية)",
+    "nameEn": "MAN L2000 (Light Duty Classic)",
+    "generation": "L2000",
+    "productionYears": "1993 – 2005",
+    "chassisTypes": [
+      "4x2",
+      "4x4"
+    ],
+    "compatibleEngineIds": [
+      "eng_d0824",
+      "eng_d0834"
+    ],
+    "gearboxTypes": [
+      "ZF 5S / 6S Manual"
+    ],
+    "emissionStandards": [
+      "Euro 2",
+      "Euro 3"
+    ],
+    "compatibleModuleIds": [
+      "ecu_edc7c32"
+    ],
+    "availableDiagramIds": [],
+    "documentedKnownFaultsAr": [
+      "أعطال نظام الحقن الميكانيكي/الإلكتروني المبكر وضعف تغذية البطارية 24V"
+    ],
+    "notesAr": "تتوفر معلومات عامة؛ استورد مخطط الطراز المحدد من بوابة MAN عند الفحص الكهربائي الدقيق.",
+    "priorityRank": 9,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "truck_f90",
+    "family": "F90",
+    "nameAr": "مان F90 (الجيل التاريخي الثقيل)",
+    "nameEn": "MAN F90 (Classic Heavy Duty)",
+    "generation": "F90 (Euro 0 / Euro 1 / Euro 2)",
+    "productionYears": "1986 – 1994",
+    "chassisTypes": [
+      "4x2",
+      "6x4",
+      "8x4"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2866"
+    ],
+    "gearboxTypes": [
+      "ZF 16S130 / 16S151 Manual"
+    ],
+    "emissionStandards": [
+      "Euro 0",
+      "Euro 1",
+      "Euro 2"
+    ],
+    "compatibleModuleIds": [],
+    "availableDiagramIds": [],
+    "documentedKnownFaultsAr": [
+      "أعطال دوائر الفيوزات الميكانيكية، مضخة الحقن الخطية الميكانيكية، وأعطال ABS الجيل الأول"
+    ],
+    "notesAr": "غالبية الأنظمة ميكانيكية/كهروميكانيكية مع تشخيص وميضي (Blink Code) في النسخ المجهزة بـ EDC مبكر.",
+    "priorityRank": 10,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  }
+]

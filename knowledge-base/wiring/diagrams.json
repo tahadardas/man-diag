@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "diag_can_topology",
+    "titleAr": "طوبولوجيا شبكات CAN الرئيسية في شاحنات MAN (T-CAN / I-CAN / Exhaust CAN)",
+    "titleEn": "MAN Truck Main CAN Network Topology (Functional Redrawn)",
+    "categoryAr": "شبكات الاتصال CAN",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676",
+      "D0836"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم للتوضيح وتتبع الشبكات (وليس صورة أصلية من كتالوج MAN). تحقق من أرقام الفيش عبر مخطط VIN قبل القياس.",
+    "nodes": [
+      {
+        "id": "n_obd",
+        "code": "X200",
+        "labelAr": "مقبس الفحص OBD/MAN",
+        "labelEn": "Diagnostic Socket",
+        "type": "DIAGNOSTIC_SOCKET",
+        "xNorm": 0.12,
+        "yNorm": 0.16,
+        "linkedEntityId": null,
+        "detailsAr": "نقطة اتصال جهاز الفحص (Launch / MAN-cats)",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "n_ffr",
+        "code": "A403",
+        "labelAr": "FFR / PTM (بوابة الحركة)",
+        "labelEn": "FFR / PTM Gateway",
+        "type": "MODULE",
+        "xNorm": 0.48,
+        "yNorm": 0.18,
+        "linkedEntityId": "ecu_ffr",
+        "detailsAr": "يربط T-CAN بين المحرك والقير والفرامل والكمبيوتر المركزي",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "n_zbr",
+        "code": "A302",
+        "labelAr": "ZBR2 المركزي",
+        "labelEn": "ZBR2 Central Computer",
+        "type": "MODULE",
+        "xNorm": 0.18,
+        "yNorm": 0.5,
+        "linkedEntityId": "ecu_zbr2",
+        "detailsAr": "بث حالات الكونتاك 15/50 وإدارة الإنارة والسوائل",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "n_inst",
+        "code": "A407",
+        "labelAr": "لوحة العدادات INST",
+        "labelEn": "Instrument Cluster",
+        "type": "MODULE",
+        "xNorm": 0.18,
+        "yNorm": 0.82,
+        "linkedEntityId": "ecu_icuc",
+        "detailsAr": "عرض التحذيرات والأكواد للسائق عبر I-CAN",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "n_tcan_star",
+        "code": "T-CAN",
+        "labelAr": "نقطة توزيع T-CAN (60Ω)",
+        "labelEn": "Powertrain CAN Backbone",
+        "type": "CAN_BUS",
+        "xNorm": 0.5,
+        "yNorm": 0.5,
+        "linkedEntityId": null,
+        "detailsAr": "شبكة نقل الحركة السريعة ISO 11898 — مقاومة نهائية 60Ω بدون بطارية",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "n_edc",
+        "code": "A435",
+        "labelAr": "عقل المحرك EDC7/17",
+        "labelEn": "EDC7C32 / EDC17",
+        "type": "MODULE",
+        "xNorm": 0.84,
+        "yNorm": 0.22,
+        "linkedEntityId": "ecu_edc7c32",
+        "detailsAr": "إدارة الحقن والتيربو والحساسات؛ يحوي مقاومة نهاية 120Ω",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "n_tcu",
+        "code": "A330",
+        "labelAr": "عقل القير TCU/GS",
+        "labelEn": "ZF AS-Tronic / TraXon",
+        "type": "MODULE",
+        "xNorm": 0.84,
+        "yNorm": 0.5,
+        "linkedEntityId": "ecu_tcu",
+        "detailsAr": "تعشيق القير والدبرياج عبر T-CAN",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "n_ebs",
+        "code": "A402",
+        "labelAr": "نظام الفرامل EBS5",
+        "labelEn": "WABCO EBS5",
+        "type": "MODULE",
+        "xNorm": 0.52,
+        "yNorm": 0.84,
+        "linkedEntityId": "ecu_ebs5",
+        "detailsAr": "الفرامل الإلكترونية والتنسيق مع ECAS",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "n_scr",
+        "code": "A808",
+        "labelAr": "معالجة العادم SCR",
+        "labelEn": "Denoxtronic SCR/DCU",
+        "type": "MODULE",
+        "xNorm": 0.84,
+        "yNorm": 0.8,
+        "linkedEntityId": "ecu_scr",
+        "detailsAr": "يتصل بـ EDC7 عبر طرف B25 (Exhaust CAN)",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_obd_ffr",
+        "fromNodeId": "n_obd",
+        "toNodeId": "n_ffr",
+        "wireNumber": "K-Line/CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "خط التشخيص Diagnostic CAN / K-Line",
+        "circuitGroupId": "DIAG_BUS",
+        "fromPinLabel": "OBD",
+        "toPinLabel": "FFR/PTM",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_PORTAL"
+        ]
+      },
+      {
+        "id": "e_ffr_tcan",
+        "fromNodeId": "n_ffr",
+        "toNodeId": "n_tcan_star",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN High / Low (250/500 kbps)",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "T-CAN",
+        "toPinLabel": "Star",
+        "verificationStatus": "VERIFIED_OEM",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      },
+      {
+        "id": "e_zbr_tcan",
+        "fromNodeId": "n_zbr",
+        "toNodeId": "n_tcan_star",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN (Terminal 15/50 Broadcast)",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "ZBR2",
+        "toPinLabel": "Star",
+        "verificationStatus": "VERIFIED_OEM",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      },
+      {
+        "id": "e_zbr_inst",
+        "fromNodeId": "n_zbr",
+        "toNodeId": "n_inst",
+        "wireNumber": "I-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "I-CAN (لوحة العدادات)",
+        "circuitGroupId": "I_CAN",
+        "fromPinLabel": "ZBR2",
+        "toPinLabel": "INST",
+        "verificationStatus": "VERIFIED_OEM",
+        "sourceRefs": [
+          "SRC_MAN_PORTAL"
+        ]
+      },
+      {
+        "id": "e_tcan_edc",
+        "fromNodeId": "n_tcan_star",
+        "toNodeId": "n_edc",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN High/Low (EEC1 — SPN 03063)",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "Star",
+        "toPinLabel": "EDC",
+        "verificationStatus": "VERIFIED_OEM",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      },
+      {
+        "id": "e_tcan_tcu",
+        "fromNodeId": "n_tcan_star",
+        "toNodeId": "n_tcu",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN (التحكم بالقير)",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "Star",
+        "toPinLabel": "TCU",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      },
+      {
+        "id": "e_tcan_ebs",
+        "fromNodeId": "n_tcan_star",
+        "toNodeId": "n_ebs",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN (الفرامل والتعشيق)",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "Star",
+        "toPinLabel": "EBS5",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_WABCO_EBS_ECAS"
+        ]
+      },
+      {
+        "id": "e_edc_scr",
+        "fromNodeId": "n_edc",
+        "toNodeId": "n_scr",
+        "wireNumber": "EXH-CAN",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#A855F7",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Exhaust Aftertreatment CAN High/Low",
+        "circuitGroupId": "EXHAUST_CAN",
+        "fromPinLabel": "B25 (CAN-H)",
+        "toPinLabel": "SCR DCU",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_ISO_11898",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "diag_edc7_power",
+    "titleAr": "دائرة التغذية والأرضي والكونتاك لوحدة Bosch EDC7C32",
+    "titleEn": "Bosch EDC7C32 Power (+30), Ignition (+15) & Ground (31) Circuit",
+    "categoryAr": "التغذية والأرضي",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676",
+      "D0836"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم يعتمد على أطراف التغذية الموثقة لوحدة Bosch 0 281 020 067 (A01/A07/A12/A13 وA03/A09/A14/A15 وB36). الألوان توضيحية فقط.",
+    "nodes": [
+      {
+        "id": "p_bat",
+        "code": "G100",
+        "labelAr": "البطارية 24V (+30)",
+        "labelEn": "24V Battery",
+        "type": "FUSE",
+        "xNorm": 0.14,
+        "yNorm": 0.22,
+        "linkedEntityId": null,
+        "detailsAr": "24.0 – 28.4 V DC",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "p_relay",
+        "code": "K171",
+        "labelAr": "ريليه EDC الرئيسي",
+        "labelEn": "EDC Main Relay",
+        "type": "RELAY",
+        "xNorm": 0.45,
+        "yNorm": 0.22,
+        "linkedEntityId": null,
+        "detailsAr": "يغذي أطراف Ubat عند فتح الكونتاك ويؤخر الفصل لحفظ الذاكرة",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "p_ign",
+        "code": "KL15",
+        "labelAr": "مفتاح الكونتاك +15",
+        "labelEn": "Ignition Switch KL15",
+        "type": "FUSE",
+        "xNorm": 0.14,
+        "yNorm": 0.54,
+        "linkedEntityId": null,
+        "detailsAr": "إشارة إيقاظ 24V عند التشغيل",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "p_gnd",
+        "code": "31000",
+        "labelAr": "الأرضي المركزي Terminal 31",
+        "labelEn": "Chassis Ground 31000",
+        "type": "GROUND",
+        "xNorm": 0.45,
+        "yNorm": 0.82,
+        "linkedEntityId": null,
+        "detailsAr": "هبوط جهد مسموح < 0.2V تحت الحمل",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "p_edc",
+        "code": "EDC7C32",
+        "labelAr": "وحدة EDC7C32 (0 281 020 067)",
+        "labelEn": "Bosch EDC7C32",
+        "type": "MODULE",
+        "xNorm": 0.82,
+        "yNorm": 0.5,
+        "linkedEntityId": "ecu_edc7c32",
+        "detailsAr": "Connector A: +30 & GND | Connector B: B36 KL15",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ep_1",
+        "fromNodeId": "p_bat",
+        "toNodeId": "p_relay",
+        "wireNumber": "30000",
+        "wireColorLabelAr": "لون توضيحي (أحمر للتغذية)",
+        "illustrativeColorHex": "#EF4444",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "+24V Terminal 30",
+        "circuitGroupId": "EDC_TERM_30",
+        "fromPinLabel": "B+",
+        "toPinLabel": "30",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "ep_2",
+        "fromNodeId": "p_relay",
+        "toNodeId": "p_edc",
+        "wireNumber": "30009",
+        "wireColorLabelAr": "لون توضيحي (أحمر للتغذية)",
+        "illustrativeColorHex": "#EF4444",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "+Ubat Power Supply",
+        "circuitGroupId": "EDC_TERM_30",
+        "fromPinLabel": "87",
+        "toPinLabel": "A01, A07, A12, A13",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "ep_3",
+        "fromNodeId": "p_ign",
+        "toNodeId": "p_edc",
+        "wireNumber": "15000",
+        "wireColorLabelAr": "لون توضيحي (برتقالي للكونتاك)",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "KL15 Ignition Wake-up (+24V)",
+        "circuitGroupId": "EDC_TERM_15",
+        "fromPinLabel": "15",
+        "toPinLabel": "B36",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "ep_4",
+        "fromNodeId": "p_gnd",
+        "toNodeId": "p_edc",
+        "wireNumber": "31000",
+        "wireColorLabelAr": "لون توضيحي (رمادي/أرضي)",
+        "illustrativeColorHex": "#94A3B8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Terminal 31 Power Ground",
+        "circuitGroupId": "EDC_TERM_31",
+        "fromPinLabel": "GND",
+        "toPinLabel": "A03, A09, A14, A15",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "diag_cr_5v_sensors",
+    "titleAr": "دائرة تغذية الحساسات المرجعية 5V (حساس المسطرة والتيربو وضغط الزيت)",
+    "titleEn": "Engine 5V Sensor Reference Circuit (Rail, Boost, Oil Pressure)",
+    "categoryAr": "دوائر الحساسات 5V",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم يوضح مبدأ تغذية الحساسات 5V المرجعية من EDC وأثر تسرب الزيت أو القصر على خط 5V. راجع مخطط VIN لأرقام أطراف الإشارة.",
+    "nodes": [
+      {
+        "id": "s_edc",
+        "code": "EDC",
+        "labelAr": "منظم 5V داخل EDC",
+        "labelEn": "EDC 5V Regulator",
+        "type": "MODULE",
+        "xNorm": 0.16,
+        "yNorm": 0.5,
+        "linkedEntityId": "ecu_edc7c32",
+        "detailsAr": "تغذية مرجعية مستقرة 5.0V ± 0.1V",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "s_rail",
+        "code": "B487",
+        "labelAr": "حساس ضغط المسطرة",
+        "labelEn": "Rail Pressure Sensor",
+        "type": "SENSOR",
+        "xNorm": 0.8,
+        "yNorm": 0.2,
+        "linkedEntityId": "sens_rail_pressure",
+        "detailsAr": "Bosch 0 281 002 842 (3 أسلاك: 5V / GND / Signal)",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "s_boost",
+        "code": "B623",
+        "labelAr": "حساس ضغط وحرارة التيربو",
+        "labelEn": "Boost / TMAP Sensor",
+        "type": "SENSOR",
+        "xNorm": 0.8,
+        "yNorm": 0.5,
+        "linkedEntityId": "sens_boost_tmap",
+        "detailsAr": "51.27421-0180 / 0216 (4 أسلاك)",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "s_oil",
+        "code": "B104",
+        "labelAr": "حساس ضغط الزيت",
+        "labelEn": "Oil Pressure Sensor",
+        "type": "SENSOR",
+        "xNorm": 0.8,
+        "yNorm": 0.8,
+        "linkedEntityId": "sens_oil_pressure",
+        "detailsAr": "51.27421-0246 / 0262",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "edges": [
+      {
+        "id": "es_1",
+        "fromNodeId": "s_edc",
+        "toNodeId": "s_rail",
+        "wireNumber": "5V-REF",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "5V Reference + Ground + Analog Signal",
+        "circuitGroupId": "SENSOR_5V_BUS",
+        "fromPinLabel": "EDC 5V",
+        "toPinLabel": "Rail Sensor",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "es_2",
+        "fromNodeId": "s_edc",
+        "toNodeId": "s_boost",
+        "wireNumber": "5V-REF",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "5V Reference + Pressure + Temp Signal",
+        "circuitGroupId": "SENSOR_5V_BUS",
+        "fromPinLabel": "EDC 5V",
+        "toPinLabel": "Boost Sensor",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "es_3",
+        "fromNodeId": "s_edc",
+        "toNodeId": "s_oil",
+        "wireNumber": "5V-REF",
+        "wireColorLabelAr": "لون توضيحي فقط",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "5V Reference + Oil Pressure Signal",
+        "circuitGroupId": "SENSOR_5V_BUS",
+        "fromPinLabel": "EDC 5V",
+        "toPinLabel": "Oil Sensor",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "diag_ffr_zbr_gateway",
+    "titleAr": "ترابط وحدة FFR / PTM مع الكمبيوتر المركزي ZBR2 والفيوز F371",
+    "titleEn": "FFR/PTM – ZBR2 Power & Gateway Overview",
+    "categoryAr": "الكمبيوتر المركزي",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم للتوضيح؛ الألوان توضيحية فقط.",
+    "nodes": [
+      {
+        "id": "fz_f371",
+        "code": "F371",
+        "labelAr": "فيوز تغذية FFR (F371)",
+        "labelEn": "FFR Fuse F371",
+        "type": "FUSE",
+        "xNorm": 0.18,
+        "yNorm": 0.25,
+        "linkedEntityId": null,
+        "detailsAr": "تغذية Terminal 30 لوحدة FFR في جيل TGA",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "fz_ffr",
+        "code": "FFR/PTM",
+        "labelAr": "وحدة FFR / PTM",
+        "labelEn": "FFR / PTM",
+        "type": "MODULE",
+        "xNorm": 0.55,
+        "yNorm": 0.25,
+        "linkedEntityId": "ecu_ffr",
+        "detailsAr": "بوابة القيادة ودعسة الوقود",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "fz_pedal",
+        "code": "B469",
+        "labelAr": "حساس دعسة الوقود",
+        "labelEn": "Accelerator Pedal",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.25,
+        "linkedEntityId": "sens_accel_pedal",
+        "detailsAr": "إشارة مزدوجة للأمان إلى FFR/PTM",
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "id": "fz_zbr",
+        "code": "ZBR2",
+        "labelAr": "الكمبيوتر المركزي ZBR2",
+        "labelEn": "ZBR2 (A302)",
+        "type": "MODULE",
+        "xNorm": 0.55,
+        "yNorm": 0.72,
+        "linkedEntityId": "ecu_zbr2",
+        "detailsAr": "مراقبة السوائل والإنارة وحالة الكونتاك",
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "edges": [
+      {
+        "id": "efz_1",
+        "fromNodeId": "fz_f371",
+        "toNodeId": "fz_ffr",
+        "wireNumber": "30000",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#EF4444",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "+24V Terminal 30",
+        "circuitGroupId": "FFR_POWER",
+        "fromPinLabel": "F371",
+        "toPinLabel": "T30",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_WABCO_EBS_ECAS"
+        ]
+      },
+      {
+        "id": "efz_2",
+        "fromNodeId": "fz_pedal",
+        "toNodeId": "fz_ffr",
+        "wireNumber": "PEDAL",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "PWM / Dual Analog Pedal Signal",
+        "circuitGroupId": "PEDAL_CIRCUIT",
+        "fromPinLabel": "Pedal",
+        "toPinLabel": "FFR",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_PORTAL"
+        ]
+      },
+      {
+        "id": "efz_3",
+        "fromNodeId": "fz_ffr",
+        "toNodeId": "fz_zbr",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN Communication",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "FFR",
+        "toPinLabel": "ZBR2",
+        "verificationStatus": "VERIFIED_OEM",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS",
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "diag_ebs_ecas",
+    "titleAr": "منظومة الفرامل EBS5 والتعليق الهوائي ECAS وحساسات المحاور",
+    "titleEn": "EBS5 Braking & ECAS Air Suspension Functional Diagram",
+    "categoryAr": "الفرامل والتعليق الهوائي",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS"
+    ],
+    "applicableEngines": [],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم للتوضيح؛ اتبع إجراءات السلامة الخاصة بالفرامل والتعليق الهوائي.",
+    "nodes": [
+      {
+        "id": "ee_ebs",
+        "code": "EBS5",
+        "labelAr": "وحدة EBS5",
+        "labelEn": "EBS5 Control Unit",
+        "type": "MODULE",
+        "xNorm": 0.25,
+        "yNorm": 0.3,
+        "linkedEntityId": "ecu_ebs5",
+        "detailsAr": "التحكم بضغط الفرامل والـ ABS",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ee_abs",
+        "code": "ABS",
+        "labelAr": "حساسات سرعة العجلات",
+        "labelEn": "ABS Wheel Speed Sensors",
+        "type": "SENSOR",
+        "xNorm": 0.78,
+        "yNorm": 0.25,
+        "linkedEntityId": "sens_abs_wheel",
+        "detailsAr": "حساسات حثية عند كل محور",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ee_ecas",
+        "code": "ECAS",
+        "labelAr": "وحدة التعليق ECAS",
+        "labelEn": "ECAS Module",
+        "type": "MODULE",
+        "xNorm": 0.25,
+        "yNorm": 0.72,
+        "linkedEntityId": "ecu_ecas",
+        "detailsAr": "تنظيم ارتفاع الوسائد الهوائية",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ee_height",
+        "code": "B129",
+        "labelAr": "حساسات ارتفاع المحاور",
+        "labelEn": "Axle Height Sensors",
+        "type": "SENSOR",
+        "xNorm": 0.78,
+        "yNorm": 0.72,
+        "linkedEntityId": "sens_ecas_height",
+        "detailsAr": "ترتبط بوحدة ECAS (SPN 03100)",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "edges": [
+      {
+        "id": "eee_1",
+        "fromNodeId": "ee_ebs",
+        "toNodeId": "ee_abs",
+        "wireNumber": "ABS",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Inductive AC Wheel Speed Signal",
+        "circuitGroupId": "ABS_SENSORS",
+        "fromPinLabel": "EBS",
+        "toPinLabel": "Wheel Sensors",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_WABCO_EBS_ECAS"
+        ]
+      },
+      {
+        "id": "eee_2",
+        "fromNodeId": "ee_ebs",
+        "toNodeId": "ee_ecas",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN Inter-Module Exchange (SPN 03200)",
+        "circuitGroupId": "T_CAN_BACKBONE",
+        "fromPinLabel": "EBS",
+        "toPinLabel": "ECAS",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_WABCO_EBS_ECAS"
+        ]
+      },
+      {
+        "id": "eee_3",
+        "fromNodeId": "ee_ecas",
+        "toNodeId": "ee_height",
+        "wireNumber": "ECAS-H",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Inductive / Hall Axle Level Signal (SPN 03100)",
+        "circuitGroupId": "ECAS_LEVEL",
+        "fromPinLabel": "ECAS",
+        "toPinLabel": "Height Sensor",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_WABCO_EBS_ECAS"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "diag_scr_denox",
+    "titleAr": "منظومة معالجة العادم SCR / Denoxtronic 2.2 وحساسات NOx وDPF",
+    "titleEn": "SCR / Denoxtronic 2.2 & Exhaust Sensors Functional Diagram",
+    "categoryAr": "معالجة العادم والانبعاثات",
+    "applicableGenerations": [
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676",
+      "D1556",
+      "D3876"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم لشبكة Exhaust CAN وحساسات العادم (الطرف الموثق B25 في EDC7C32). الألوان توضيحية فقط.",
+    "nodes": [
+      {
+        "id": "sc_edc",
+        "code": "EDC",
+        "labelAr": "وحدة المحرك EDC (B25)",
+        "labelEn": "EDC7/EDC17",
+        "type": "MODULE",
+        "xNorm": 0.16,
+        "yNorm": 0.5,
+        "linkedEntityId": "ecu_edc17cv42",
+        "detailsAr": "تتحكم وتراقب كفاءة SCR وتقييد العزم التنظيمي",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "sc_dcu",
+        "code": "SCR/DCU",
+        "labelAr": "وحدة ومضخة Denoxtronic",
+        "labelEn": "Denoxtronic 2.2",
+        "type": "MODULE",
+        "xNorm": 0.52,
+        "yNorm": 0.3,
+        "linkedEntityId": "ecu_scr",
+        "detailsAr": "ضخ وتذرية AdBlue وتفريغ الخطوط بعد الإطفاء",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "sc_nox",
+        "code": "NOx",
+        "labelAr": "حساسات NOx (قبل/بعد)",
+        "labelEn": "NOx Sensors (CAN)",
+        "type": "SENSOR",
+        "xNorm": 0.84,
+        "yNorm": 0.25,
+        "linkedEntityId": "sens_nox",
+        "detailsAr": "تتصل عبر شبكة Exhaust CAN بتغذية 24V مستقلة",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "sc_dpf",
+        "code": "DPF ΔP",
+        "labelAr": "حساس الضغط التفاضلي DPF",
+        "labelEn": "DPF Differential Pressure",
+        "type": "SENSOR",
+        "xNorm": 0.84,
+        "yNorm": 0.72,
+        "linkedEntityId": "sens_dpf_diff",
+        "detailsAr": "يقيس فرق الضغط لطلب التجديد",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "edges": [
+      {
+        "id": "esc_1",
+        "fromNodeId": "sc_edc",
+        "toNodeId": "sc_dcu",
+        "wireNumber": "EXH-CAN",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#A855F7",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Exhaust Aftertreatment CAN (B25)",
+        "circuitGroupId": "EXHAUST_CAN",
+        "fromPinLabel": "B25",
+        "toPinLabel": "DCU",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "esc_2",
+        "fromNodeId": "sc_dcu",
+        "toNodeId": "sc_nox",
+        "wireNumber": "EXH-CAN",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "NOx Digital CAN Bus",
+        "circuitGroupId": "EXHAUST_CAN",
+        "fromPinLabel": "CAN",
+        "toPinLabel": "NOx",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC17CV42"
+        ]
+      },
+      {
+        "id": "esc_3",
+        "fromNodeId": "sc_edc",
+        "toNodeId": "sc_dpf",
+        "wireNumber": "DPF-SIG",
+        "wireColorLabelAr": "لون توضيحي",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "5V Reference + Differential Analog Signal",
+        "circuitGroupId": "DPF_CIRCUIT",
+        "fromPinLabel": "EDC",
+        "toPinLabel": "DPF ΔP",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC17CV42"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "diag_edc7_pinout_sensors",
+    "titleAr": "مخطط ربط أطراف EDC7C32 مع الحساسات والمشغلات (أرقام البنات)",
+    "titleEn": "Bosch EDC7C32 Pin-to-Sensor & Actuator Map",
+    "categoryAr": "عقل المحرك EDC7C32",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676",
+      "D0836"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي بأرقام البنات الموثقة (A01..A15, B25, B36) والأطراف المرجعية للحساسات (تحقق من مخطط VIN لأرقام أطراف الحساسات الدقيقة).",
+    "nodes": [
+      {
+        "id": "ed_ecu",
+        "code": "A435 EDC7",
+        "labelAr": "وحدة EDC7C32 (A/B/C)",
+        "labelEn": "Bosch EDC7C32",
+        "type": "MODULE",
+        "xNorm": 0.5,
+        "yNorm": 0.5,
+        "linkedEntityId": "ecu_edc7c32",
+        "detailsAr": "Conn A: +30(A01/07/12/13) GND(A03/09/14/15) | Conn B: B36 KL15, B25 EXH-CAN",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ed_k171",
+        "code": "K171 +30",
+        "labelAr": "ريليه EDC الرئيسي",
+        "labelEn": "Main Relay K171",
+        "type": "RELAY",
+        "xNorm": 0.14,
+        "yNorm": 0.18,
+        "linkedEntityId": null,
+        "detailsAr": "يغذي A01, A07, A12, A13 بجهد +24V عبر سلك 30009",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ed_kl15",
+        "code": "KL15",
+        "labelAr": "إشارة الكونتاك +15",
+        "labelEn": "Ignition KL15",
+        "type": "FUSE",
+        "xNorm": 0.14,
+        "yNorm": 0.5,
+        "linkedEntityId": null,
+        "detailsAr": "إيقاظ وحدة EDC7C32 على الطرف الموثق B36",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ed_gnd",
+        "code": "31000",
+        "labelAr": "الأرضي المركزي 31",
+        "labelEn": "Ground 31000",
+        "type": "GROUND",
+        "xNorm": 0.14,
+        "yNorm": 0.82,
+        "linkedEntityId": null,
+        "detailsAr": "متصل بـ A03, A09, A14, A15 (هبوط جهد < 0.2V)",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ed_rail",
+        "code": "B487 Rail",
+        "labelAr": "حساس ضغط المسطرة",
+        "labelEn": "Rail Pressure",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.16,
+        "linkedEntityId": "sens_rail_pressure",
+        "detailsAr": "Pin3: 5V (A25) | Pin1: GND (A26) | Pin2: Sig (B28 مرجعي)",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ed_mprop",
+        "code": "Y332 MProp",
+        "labelAr": "وحدة معايرة MProp",
+        "labelEn": "MProp / ZME",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.39,
+        "linkedEntityId": "sens_mprop_feedback",
+        "detailsAr": "تحكم PWM ~200Hz عبر A16 (مرجعي) — مقاومة الملف 2.6–3.5Ω",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "ed_crk",
+        "code": "B488 CRK",
+        "labelAr": "حساس الكرنك والكامات",
+        "labelEn": "Crank & Cam",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.62,
+        "linkedEntityId": "sens_crank_rpm",
+        "detailsAr": "إشارة AC حثية على B05/B06 والكامات B11 (مرجعي)",
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "id": "ed_inj",
+        "code": "C01–C12",
+        "labelAr": "بخاخات Bank 1 & 2",
+        "labelEn": "Injectors 1–6",
+        "type": "MODULE",
+        "xNorm": 0.86,
+        "yNorm": 0.85,
+        "linkedEntityId": "ecu_edc7c32",
+        "detailsAr": "فيشة Connector C عالية الجهد (48–80V نبضي)",
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "edges": [
+      {
+        "id": "eed_1",
+        "fromNodeId": "ed_k171",
+        "toNodeId": "ed_ecu",
+        "wireNumber": "30009",
+        "wireColorLabelAr": "أحمر توضيحي (+24V)",
+        "illustrativeColorHex": "#EF4444",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "+24V Terminal 30",
+        "circuitGroupId": "EDC_POWER",
+        "fromPinLabel": "K171/87",
+        "toPinLabel": "A01,A07,A12,A13",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "eed_2",
+        "fromNodeId": "ed_kl15",
+        "toNodeId": "ed_ecu",
+        "wireNumber": "15000",
+        "wireColorLabelAr": "برتقالي توضيحي (+15)",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "KL15 Ignition Wake-up",
+        "circuitGroupId": "EDC_KL15",
+        "fromPinLabel": "KL15",
+        "toPinLabel": "B36",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "eed_3",
+        "fromNodeId": "ed_gnd",
+        "toNodeId": "ed_ecu",
+        "wireNumber": "31000",
+        "wireColorLabelAr": "رمادي توضيحي (أرضي)",
+        "illustrativeColorHex": "#94A3B8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Power Ground 31",
+        "circuitGroupId": "EDC_GND",
+        "fromPinLabel": "31000",
+        "toPinLabel": "A03,A09,A14,A15",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "eed_4",
+        "fromNodeId": "ed_ecu",
+        "toNodeId": "ed_rail",
+        "wireNumber": "5V/SIG",
+        "wireColorLabelAr": "تيل توضيحي (حساس)",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "5V Ref + Analog Signal (0.5–4.5V)",
+        "circuitGroupId": "RAIL_SENS",
+        "fromPinLabel": "A25/A26/B28",
+        "toPinLabel": "Pin 3/1/2",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "eed_5",
+        "fromNodeId": "ed_ecu",
+        "toNodeId": "ed_mprop",
+        "wireNumber": "PWM",
+        "wireColorLabelAr": "أزرق توضيحي (PWM)",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "24V PWM Metering Valve",
+        "circuitGroupId": "MPROP_CTRL",
+        "fromPinLabel": "A16 (Ref)",
+        "toPinLabel": "Pin 1/2",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "eed_6",
+        "fromNodeId": "ed_ecu",
+        "toNodeId": "ed_crk",
+        "wireNumber": "AC-RPM",
+        "wireColorLabelAr": "أخضر توضيحي (RPM)",
+        "illustrativeColorHex": "#22C55E",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Inductive AC Crank + Cam",
+        "circuitGroupId": "TIMING_RPM",
+        "fromPinLabel": "B05/B06/B11",
+        "toPinLabel": "Pin 1/2",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      },
+      {
+        "id": "eed_7",
+        "fromNodeId": "ed_ecu",
+        "toNodeId": "ed_inj",
+        "wireNumber": "INJ-HV",
+        "wireColorLabelAr": "بنفسجي توضيحي (جهد عالٍ)",
+        "illustrativeColorHex": "#A855F7",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "48–80V Injector Bank 1 & 2",
+        "circuitGroupId": "INJECTORS",
+        "fromPinLabel": "C01–C12",
+        "toPinLabel": "Cyl 1–6",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_BOSCH_EDC7C32"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "diag_ffr_edc_interconnect",
+    "titleAr": "مخطط الترابط الكامل FFR (A403) ↔ EDC7C32 (A435) ↔ ZBR2 (A302) بالبنات",
+    "titleEn": "FFR (A403) – EDC7C32 (A435) – ZBR2 (A302) Pin-Level Interconnect",
+    "categoryAr": "بوابة FFR والمحرك",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط ترابط وظيفي بأرقام البنات المرجعية لتشخيص أعطال انقطاع الاتصال (SPN 03063) وعدم دوران المارش أو الدعسة.",
+    "nodes": [
+      {
+        "id": "fi_f371",
+        "code": "F371",
+        "labelAr": "فيوز FFR (+30)",
+        "labelEn": "Fuse F371",
+        "type": "FUSE",
+        "xNorm": 0.14,
+        "yNorm": 0.2,
+        "linkedEntityId": null,
+        "detailsAr": "تغذية +24V الدائمة لوحدة FFR",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "fi_ffr",
+        "code": "A403 FFR",
+        "labelAr": "وحدة FFR (X1/X2)",
+        "labelEn": "FFR Vehicle Computer",
+        "type": "MODULE",
+        "xNorm": 0.5,
+        "yNorm": 0.24,
+        "linkedEntityId": "ecu_ffr",
+        "detailsAr": "X1/1:+30 | X1/2:+15 | X1/4-5:T-CAN | X2/1-5:Pedal | X1/9:Start 50",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "fi_pedal",
+        "code": "B469",
+        "labelAr": "دعسة الوقود (6-Pin)",
+        "labelEn": "Accelerator Pedal",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.2,
+        "linkedEntityId": "sens_accel_pedal",
+        "detailsAr": "قناتان PWM1/PWM2 إلى FFR X2/3 و X2/4",
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "id": "fi_zbr",
+        "code": "A302 ZBR2",
+        "labelAr": "الكمبيوتر المركزي ZBR2",
+        "labelEn": "ZBR2 Central Computer",
+        "type": "MODULE",
+        "xNorm": 0.18,
+        "yNorm": 0.72,
+        "linkedEntityId": "ecu_zbr2",
+        "detailsAr": "A302/4-5: T-CAN | A302/6: I-CAN للعدادات",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "fi_edc",
+        "code": "A435 EDC7",
+        "labelAr": "عقل المحرك EDC7C32",
+        "labelEn": "Bosch EDC7C32",
+        "type": "MODULE",
+        "xNorm": 0.82,
+        "yNorm": 0.72,
+        "linkedEntityId": "ecu_edc7c32",
+        "detailsAr": "A37/A38: T-CAN | B36: KL15 | A01/07/12/13: +30",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "fi_start",
+        "code": "M100",
+        "labelAr": "ريليه ومارش التشغيل",
+        "labelEn": "Starter Relay Term 50",
+        "type": "RELAY",
+        "xNorm": 0.5,
+        "yNorm": 0.82,
+        "linkedEntityId": null,
+        "detailsAr": "يتفعل من FFR X1/9 بشرط إشارة الحياد N على X2/7",
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "edges": [
+      {
+        "id": "efi_1",
+        "fromNodeId": "fi_f371",
+        "toNodeId": "fi_ffr",
+        "wireNumber": "30000",
+        "wireColorLabelAr": "أحمر (+30)",
+        "illustrativeColorHex": "#EF4444",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "+24V Terminal 30 via F371",
+        "circuitGroupId": "FFR_PWR",
+        "fromPinLabel": "F371",
+        "toPinLabel": "X1/1",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_WABCO_EBS_ECAS"
+        ]
+      },
+      {
+        "id": "efi_2",
+        "fromNodeId": "fi_pedal",
+        "toNodeId": "fi_ffr",
+        "wireNumber": "PWM1/2",
+        "wireColorLabelAr": "أزرق (دعسة)",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Dual PWM Accelerator Signal",
+        "circuitGroupId": "PEDAL",
+        "fromPinLabel": "Pin 3/4",
+        "toPinLabel": "X2/3,X2/4",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_PORTAL"
+        ]
+      },
+      {
+        "id": "efi_3",
+        "fromNodeId": "fi_ffr",
+        "toNodeId": "fi_edc",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "تيل (T-CAN)",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "T-CAN High/Low (60Ω)",
+        "circuitGroupId": "T_CAN",
+        "fromPinLabel": "X1/4,X1/5",
+        "toPinLabel": "A37,A38",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      },
+      {
+        "id": "efi_4",
+        "fromNodeId": "fi_ffr",
+        "toNodeId": "fi_zbr",
+        "wireNumber": "M-CAN",
+        "wireColorLabelAr": "برتقالي (M-CAN)",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "M-CAN / T-CAN Gateway",
+        "circuitGroupId": "M_CAN",
+        "fromPinLabel": "X1/6,X1/7",
+        "toPinLabel": "A302/4,5",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_PORTAL"
+        ]
+      },
+      {
+        "id": "efi_5",
+        "fromNodeId": "fi_ffr",
+        "toNodeId": "fi_start",
+        "wireNumber": "50000",
+        "wireColorLabelAr": "أخضر (مارش)",
+        "illustrativeColorHex": "#22C55E",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Terminal 50 Starter Enable",
+        "circuitGroupId": "START_50",
+        "fromPinLabel": "X1/9",
+        "toPinLabel": "Term 50",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_PORTAL"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "diag_tcu_drivetrain",
+    "titleAr": "مخطط قير ZF AS-Tronic / TipMatic (TCU) والدبرياج وسرعة الخرج KITAS",
+    "titleEn": "ZF AS-Tronic / TipMatic TCU, Clutch Actuator & KITAS Speed Map",
+    "categoryAr": "القير والدبرياج",
+    "applicableGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "applicableEngines": [
+      "D2066",
+      "D2676",
+      "D0836"
+    ],
+    "isRedrawnFunctionalDiagram": true,
+    "diagramDisclaimerAr": "مخطط وظيفي معاد الرسم لتتبع تغذية القير وشبكة T-CAN ومشغل الدبرياج ConAct.",
+    "nodes": [
+      {
+        "id": "tc_pwr",
+        "code": "F-TCU",
+        "labelAr": "تغذية القير +30/+15",
+        "labelEn": "TCU Power Fuses",
+        "type": "FUSE",
+        "xNorm": 0.14,
+        "yNorm": 0.25,
+        "linkedEntityId": null,
+        "detailsAr": "تغذية عالية التيار للصمامات على T1/1 والكونتاك T1/2",
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "id": "tc_tcu",
+        "code": "A330 TCU",
+        "labelAr": "ميكاترونيك قير ZF",
+        "labelEn": "ZF AS-Tronic TCU",
+        "type": "MODULE",
+        "xNorm": 0.5,
+        "yNorm": 0.48,
+        "linkedEntityId": "ecu_tcu",
+        "detailsAr": "T1/1:+30 | T1/2:+15 | T1/3:GND | T1/4-5:T-CAN",
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "id": "tc_ffr",
+        "code": "FFR/PTM",
+        "labelAr": "بوابة الحركة FFR/PTM",
+        "labelEn": "FFR / PTM",
+        "type": "MODULE",
+        "xNorm": 0.16,
+        "yNorm": 0.76,
+        "linkedEntityId": "ecu_ffr",
+        "detailsAr": "تبادل طلبات الغيارات وعزم المحرك عبر T-CAN",
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "id": "tc_cl",
+        "code": "ConAct",
+        "labelAr": "مشغل وحساس الدبرياج",
+        "labelEn": "Clutch Actuator",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.26,
+        "linkedEntityId": "sens_clutch_pos",
+        "detailsAr": "يتصل بالطرف T1/6 (صمامات هواء + حساس شوط بالمليمتر)",
+        "verificationStatus": "REFERENCE_ONLY"
+      },
+      {
+        "id": "tc_kitas",
+        "code": "KITAS",
+        "labelAr": "حساس سرعة الخرج (4-Pin)",
+        "labelEn": "KITAS Output Speed",
+        "type": "SENSOR",
+        "xNorm": 0.86,
+        "yNorm": 0.76,
+        "linkedEntityId": "sens_gearbox_output",
+        "detailsAr": "تغذية ~8V من التاكوجراف + بيانات مشفرة (B1–B4)",
+        "verificationStatus": "REFERENCE_ONLY"
+      }
+    ],
+    "edges": [
+      {
+        "id": "etc_1",
+        "fromNodeId": "tc_pwr",
+        "toNodeId": "tc_tcu",
+        "wireNumber": "30/15-TCU",
+        "wireColorLabelAr": "أحمر (+24V)",
+        "illustrativeColorHex": "#EF4444",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "+24V Power & KL15",
+        "circuitGroupId": "TCU_PWR",
+        "fromPinLabel": "Fuse",
+        "toPinLabel": "T1/1,T1/2",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_WORKSHOP_REF"
+        ]
+      },
+      {
+        "id": "etc_2",
+        "fromNodeId": "tc_ffr",
+        "toNodeId": "tc_tcu",
+        "wireNumber": "T-CAN",
+        "wireColorLabelAr": "تيل (T-CAN)",
+        "illustrativeColorHex": "#14B8A6",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Powertrain T-CAN (60Ω)",
+        "circuitGroupId": "T_CAN",
+        "fromPinLabel": "X1/4,5",
+        "toPinLabel": "T1/4,T1/5",
+        "verificationStatus": "VERIFIED_SUPPLIER",
+        "sourceRefs": [
+          "SRC_ISO_11898"
+        ]
+      },
+      {
+        "id": "etc_3",
+        "fromNodeId": "tc_tcu",
+        "toNodeId": "tc_cl",
+        "wireNumber": "CLUTCH",
+        "wireColorLabelAr": "برتقالي (دبرياج)",
+        "illustrativeColorHex": "#F59E0B",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Clutch Valve & Travel Sensor",
+        "circuitGroupId": "CLUTCH",
+        "fromPinLabel": "T1/6",
+        "toPinLabel": "Pin 1–4",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_WORKSHOP_REF"
+        ]
+      },
+      {
+        "id": "etc_4",
+        "fromNodeId": "tc_tcu",
+        "toNodeId": "tc_kitas",
+        "wireNumber": "SPEED",
+        "wireColorLabelAr": "أزرق (سرعة)",
+        "illustrativeColorHex": "#38BDF8",
+        "isActualHarnessColorVerified": false,
+        "signalTypeAr": "Vehicle Output Speed via Tacho/CAN",
+        "circuitGroupId": "SPEED",
+        "fromPinLabel": "T-CAN",
+        "toPinLabel": "B1–B4",
+        "verificationStatus": "REFERENCE_ONLY",
+        "sourceRefs": [
+          "SRC_MAN_WORKSHOP_REF"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  }
+]

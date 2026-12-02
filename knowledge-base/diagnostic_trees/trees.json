@@ -1,0 +1,519 @@
+[
+  {
+    "treeId": "tree_rail_pressure",
+    "titleAr": "شجرة التشخيص التفاعلي: انخفاض أو تسريب ضغط مسطرة الوقود (03776 / 03779 / 00094)",
+    "titleEn": "Guided Diagnosis: Common Rail Fuel Pressure (03776 / 03779)",
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094",
+      "P0087"
+    ],
+    "relatedModuleCodes": [
+      "EDC"
+    ],
+    "rootNodeId": "rp_1",
+    "nodes": [
+      {
+        "nodeId": "rp_1",
+        "titleAr": "1. فحص تغذية حساس المسطرة 5V (الكونتاك ON والمحرك متوقف)",
+        "instructionAr": "افتح الكونتاك والمحرك متوقف. قس جهد التغذية المرجعية على فيشة حساس ضغط المسطرة (الطرف 3 بالنسبة للطرف 1) بالأفوميتر DC V.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "4.9 – 5.1 V DC",
+        "unit": "V",
+        "safetyWarningAr": "تحذير: لا تفك الحساس أو أي ماسورة ضغط عالٍ والمحرك يعمل؛ ولا تقس المقاومة Ω.",
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_rp1_ok",
+            "labelAr": "الجهد سليم (4.9 – 5.1 V)",
+            "conditionSummaryAr": "التغذية 5V سليمة ← الانتقال لفحص إشارة الصفر والأرضي",
+            "minThreshold": 4.9,
+            "maxThreshold": 5.1,
+            "nextNodeId": "rp_2",
+            "conclusionAr": null
+          },
+          {
+            "id": "b_rp1_bad",
+            "labelAr": "الجهد خارج المجال (< 4.9V أو > 5.1V)",
+            "conditionSummaryAr": "خلل تغذية 5V أو قصر في الضفيرة/حساس مشترك",
+            "minThreshold": null,
+            "maxThreshold": null,
+            "nextNodeId": "rp_harness",
+            "conclusionAr": null
+          }
+        ],
+        "isTerminal": false,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "nodeId": "rp_harness",
+        "titleAr": "فحص الضفيرة ودائرة 5V المشتركة وفيش EDC",
+        "instructionAr": "افصل فيش الحساسات المشتركة على خط 5V (الزيت والتيربو) واحداً تلو الآخر وراقب عودة الـ 5V، وافحص فيش EDC7C32 من تسرب الزيت.",
+        "inputType": "PASS_FAIL",
+        "expectedRangeAr": "عودة الجهد إلى 5.0V وتنظيف الضفيرة",
+        "unit": null,
+        "safetyWarningAr": "افصل البطارية قبل فصل فيش EDC.",
+        "relatedPinId": "pin_edc7_a01",
+        "branches": [
+          {
+            "id": "b_rph_done",
+            "labelAr": "تم تحديد القصر/القطع وإصلاحه",
+            "conditionSummaryAr": "إغلاق مسار الضفيرة",
+            "nextNodeId": null,
+            "conclusionAr": "السبب المؤكد: خلل في دائرة التغذية المرجعية 5V أو تسرب زيت بفيش EDC. أصلح الضفيرة وأعد فحص ضغط المسطرة."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "nodeId": "rp_2",
+        "titleAr": "2. فحص إشارة الحساس والمحرك متوقف (Zero Offset) والأرضي",
+        "instructionAr": "قس جهد الإشارة على الطرف 2 والمحرك متوقف (بدون ضغط متبقٍ)، وقارن قراءة جهاز Launch بالضغط الصفري.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "0.45 – 0.55 V (0 bar)",
+        "unit": "V",
+        "safetyWarningAr": null,
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_rp2_ok",
+            "labelAr": "إشارة الصفر سليمة (~0.5V)",
+            "conditionSummaryAr": "الحساس كهربائياً سليم ← فحص ضغط التغذية المنخفض",
+            "minThreshold": 0.45,
+            "maxThreshold": 0.55,
+            "nextNodeId": "rp_3",
+            "conclusionAr": null
+          },
+          {
+            "id": "b_rp2_bad",
+            "labelAr": "قراءة شاذة (0V أو 5V أو >0.65V)",
+            "conditionSummaryAr": "انزياح أو تلف حساس ضغط المسطرة أو الأرضي",
+            "nextNodeId": null,
+            "conclusionAr": "النتيجة: خلل في حساس ضغط المسطرة (Bosch 0 281 002 842) أو خط الأرضي/الإشارة. تحقق من استمرارية السلك قبل تبديل الحساس."
+          }
+        ],
+        "isTerminal": false,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "nodeId": "rp_3",
+        "titleAr": "3. فحص ضغط الوقود المنخفض وفلاتر الديزل (قبل الضغط العالي)",
+        "instructionAr": "قس ضغط التغذية المنخفض بعد الفلتر بساعة ميكانيكية وتأكد من خلو الوقود من فقاعات الهواء.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "4.5 – 7.5 bar",
+        "unit": "bar",
+        "safetyWarningAr": null,
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_rp3_low",
+            "labelAr": "الضغط منخفض (< 4.5 bar) أو يوجد هواء",
+            "conditionSummaryAr": "تجويع في دائرة الضغط المنخفض",
+            "minThreshold": 0.0,
+            "maxThreshold": 4.49,
+            "nextNodeId": null,
+            "conclusionAr": "السبب الجذري: دائرة الضغط المنخفض! بدل فلاتر الديزل وأحكم ليات السحب واختبر مضخة التغذية قبل لمس البخاخات أو الطرمبة."
+          },
+          {
+            "id": "b_rp3_ok",
+            "labelAr": "ضغط التغذية سليم (≥ 4.5 bar)",
+            "conditionSummaryAr": "الانتقال لفحص تسريب صمام PRV وراجع البخاخات",
+            "minThreshold": 4.5,
+            "maxThreshold": 12.0,
+            "nextNodeId": "rp_4",
+            "conclusionAr": null
+          }
+        ],
+        "isTerminal": false,
+        "verificationStatus": "VERIFIED_OEM"
+      },
+      {
+        "nodeId": "rp_4",
+        "titleAr": "4. فحص صمام الأمان PRV واختبار راجع البخاخات",
+        "instructionAr": "افصل لي راجع صمام الأمان PRV على طرف المسطرة أثناء تشغيل المحرك/التدوير؛ هل يخرج منه ديزل؟",
+        "inputType": "YES_NO",
+        "expectedRangeAr": "0 قطرة (جاف تماماً)",
+        "unit": null,
+        "safetyWarningAr": "ارتدِ نظارات واقية وتجنب رذاذ الوقود المضغوط.",
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_rp4_yes",
+            "labelAr": "نعم — يخرج وقود من صمام PRV",
+            "conditionSummaryAr": "صمام الأمان مفتوح ومسرّب",
+            "nextNodeId": null,
+            "conclusionAr": "النتيجة المؤكدة: تلف/انفتاح صمام الأمان الميكانيكي PRV. يجب استبداله وفحص سبب ارتفاع الضغط المفاجئ سابقاً (مثل وحدة MProp)."
+          },
+          {
+            "id": "b_rp4_no",
+            "labelAr": "لا — صمام PRV جاف تماماً",
+            "conditionSummaryAr": "أجرِ اختبار راجع البخاخات الـ 6 ثم فحص MProp وCP3",
+            "nextNodeId": null,
+            "conclusionAr": "الخطوة الحاسمة: نفذ اختبار كاسات الراجع للبخاخات الـ 6 لتحديد البخاخ المسرب. إذا كان راجع البخاخات متساوياً ومنخفضاً، افحص وحدة MProp وقدرة مضخة CP3."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "treeId": "tree_can_bus",
+    "titleAr": "شجرة التشخيص التفاعلي: انقطاع اتصال T-CAN / عدم اتصال وحدة EDC أو FFR (03063)",
+    "titleEn": "Guided Diagnosis: T-CAN Bus & No Communication (SPN 03063)",
+    "relatedFaultCodes": [
+      "03063",
+      "03200"
+    ],
+    "relatedModuleCodes": [
+      "FFR",
+      "EDC",
+      "ZBR",
+      "PTM"
+    ],
+    "rootNodeId": "can_1",
+    "nodes": [
+      {
+        "nodeId": "can_1",
+        "titleAr": "1. فحص تغذية الوحدة المفقودة (+30 و+15 والأرضي 31)",
+        "instructionAr": "تأكد من وصول 24V على أطراف التغذية (مثل EDC A01/A07/A12/A13 وإشارة الكونتاك B36، أو فيوز F371 لـ FFR) مع هبوط أرضي < 0.2V.",
+        "inputType": "PASS_FAIL",
+        "expectedRangeAr": "24.0 – 28.4 V | أرضي < 0.2V",
+        "unit": "V",
+        "safetyWarningAr": "لا تحكم على تلف العقل قبل التحقق من التغذية والأرضي تحت الحمل!",
+        "relatedPinId": "pin_edc7_b36",
+        "branches": [
+          {
+            "id": "b_c1_fail",
+            "labelAr": "فقدان 24V أو KL15 أو ضعف أرضي",
+            "conditionSummaryAr": "عطل تغذية كهربائية يمنع استيقاظ الوحدة",
+            "nextNodeId": null,
+            "conclusionAr": "السبب الجذري: فقدان التغذية/الكونتاك/الأرضي! افحص ريليه EDC الرئيسي K171 وفيوزات اللوحة المركزية ونقطة الأرضي 31000."
+          },
+          {
+            "id": "b_c1_ok",
+            "labelAr": "التغذية والأرضي سليمين 100%",
+            "conditionSummaryAr": "الانتقال لفحص مقاومة شبكة T-CAN بدون بطارية",
+            "nextNodeId": "can_2",
+            "conclusionAr": null
+          }
+        ],
+        "isTerminal": false,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "nodeId": "can_2",
+        "titleAr": "2. قياس مقاومة نهايات شبكة T-CAN (والبطارية مفصولة!)",
+        "instructionAr": "افصل مفتاح البطارية الرئيسي وانتظر دقيقة، ثم قس المقاومة (Ω) بين خط CAN-H وخط CAN-L.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "55 – 65 Ω (القياسي 60 Ω)",
+        "unit": "Ω",
+        "safetyWarningAr": "يُمنع قياس المقاومة والبطارية متصلة!",
+        "relatedPinId": "pin_edc7_b25",
+        "branches": [
+          {
+            "id": "b_c2_60",
+            "labelAr": "حوالي 60 Ω (الشبكة متصلة ومكتملة)",
+            "conditionSummaryAr": "سلامة الطبقة الفيزيائية الساكنة ← فحص الجهد أو الأوسيلوسكوب",
+            "minThreshold": 55.0,
+            "maxThreshold": 65.0,
+            "nextNodeId": null,
+            "conclusionAr": "المقاومة الفيزيائية سليمة (60Ω). افحص جهد CAN-H (~2.7V) وCAN-L (~2.3V) مع الكونتاك ON أو افحص الحزم بالأوسيلوسكوب لاكتشاف وحدة مشوشة على الخط."
+          },
+          {
+            "id": "b_c2_120",
+            "labelAr": "حوالي 120 Ω (قطع في أحد الفروع)",
+            "conditionSummaryAr": "قطع في سلك T-CAN أو فقدان مقاومة نهاية",
+            "minThreshold": 100.0,
+            "maxThreshold": 140.0,
+            "nextNodeId": null,
+            "conclusionAr": "النتيجة المؤكدة (120Ω): يوجد قطع في سلك T-CAN أو فيشة مفصولة/متآكلة بين الكابينة والمحرك (تحقق من فيش ربط الشاصي)."
+          },
+          {
+            "id": "b_c2_short",
+            "labelAr": "قريب من 0 Ω (قصر مباشر)",
+            "conditionSummaryAr": "قصر بين CAN-H وCAN-L",
+            "minThreshold": 0.0,
+            "maxThreshold": 10.0,
+            "nextNodeId": null,
+            "conclusionAr": "النتيجة المؤكدة (~0Ω): قصر مباشر بين CAN-H وCAN-L! افصل الوحدات ومقبس المقطورة واحداً تلو الآخر لعزل الجزء المقصر."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "sourceRefs": [
+      "SRC_ISO_11898",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "treeId": "tree_oil_pressure",
+    "titleAr": "شجرة التشخيص التفاعلي: ضغط الزيت ومعقولية الحساس (00100 / 03082)",
+    "titleEn": "Guided Diagnosis: Engine Oil Pressure & Plausibility",
+    "relatedFaultCodes": [
+      "00100",
+      "03082"
+    ],
+    "relatedModuleCodes": [
+      "EDC"
+    ],
+    "rootNodeId": "oil_1",
+    "nodes": [
+      {
+        "nodeId": "oil_1",
+        "titleAr": "1. قراءة ضغط الزيت على جهاز التشخيص والمحرك متوقف (الكونتاك ON)",
+        "instructionAr": "افتح الكونتاك دون تشغيل المحرك واقرأ قيمة Oil Pressure على جهاز Launch/MAN-cats.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "0.0 – 0.2 bar",
+        "unit": "bar",
+        "safetyWarningAr": "لا تشغل المحرك قبل التأكد من مستوى الزيت بالمقاس اليدوي.",
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_o1_high",
+            "labelAr": "أعلى من 0.5 bar والمحرك متوقف",
+            "conditionSummaryAr": "خطأ حساس أو تلوث فيش EDC بالزيت",
+            "minThreshold": 0.5,
+            "maxThreshold": 20.0,
+            "nextNodeId": null,
+            "conclusionAr": "السبب المؤكد (SPN 03082): انزياح قراءة حساس ضغط الزيت أو هجرة الزيت إلى فيش EDC7C32. افحص الفيشة واستبدل الحساس (51.27421-0246/0262)."
+          },
+          {
+            "id": "b_o1_ok",
+            "labelAr": "صفر طبيعي (0.0 – 0.2 bar)",
+            "conditionSummaryAr": "قارن القراءة بساعة ضغط زيت ميكانيكية",
+            "minThreshold": 0.0,
+            "maxThreshold": 0.49,
+            "nextNodeId": "oil_2",
+            "conclusionAr": null
+          }
+        ],
+        "isTerminal": false,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "nodeId": "oil_2",
+        "titleAr": "2. قياس ضغط الزيت الفعلي بساعة ميكانيكية مستقلة",
+        "instructionAr": "وصل ساعة ضغط ميكانيكية على خط الزيت الرئيسي وشغل المحرك بحذر على السلو.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "≥ 1.5 bar ساخن",
+        "unit": "bar",
+        "safetyWarningAr": "أوقف المحرك فوراً إذا لم يرتفع الضغط خلال 5 ثوانٍ!",
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_o2_ok",
+            "labelAr": "الضغط الميكانيكي سليم (≥ 1.5 bar)",
+            "conditionSummaryAr": "عطل كهربائي في الحساس أو الضفيرة",
+            "minThreshold": 1.5,
+            "maxThreshold": 10.0,
+            "nextNodeId": null,
+            "conclusionAr": "المحرك سليم ميكانيكياً! الخلل في حساس ضغط الزيت أو ضفيرته (افحص 5V والأرضي والإشارة)."
+          },
+          {
+            "id": "b_o2_low",
+            "labelAr": "الضغط الميكانيكي منخفض فعلاً (< 1.5 bar)",
+            "conditionSummaryAr": "عطل ميكانيكي حقيقي في التزييت",
+            "minThreshold": 0.0,
+            "maxThreshold": 1.49,
+            "nextNodeId": null,
+            "conclusionAr": "تحذير ميكانيكي حرج: انخفاض ضغط زيت حقيقي! افحص لزوجة الزيت (اختلاط ديزل)، الفلتر، صمام التنفيس، طرمبة الزيت، والسبائك."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_WORKSHOP"
+      }
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "treeId": "tree_boost_pressure",
+    "titleAr": "شجرة التشخيص التفاعلي: ضعف التيربو وضغط هواء السحب (00102 / 03088)",
+    "titleEn": "Guided Diagnosis: Boost Pressure & Charge Air Path",
+    "relatedFaultCodes": [
+      "00102",
+      "00105",
+      "03088"
+    ],
+    "relatedModuleCodes": [
+      "EDC"
+    ],
+    "rootNodeId": "bp_1",
+    "nodes": [
+      {
+        "nodeId": "bp_1",
+        "titleAr": "1. مقارنة ضغط التيربو بالضغط الجوي والمحرك متوقف",
+        "instructionAr": "افتح الكونتاك والمحرك متوقف وقارن Charge Air Pressure مع Barometric Pressure.",
+        "inputType": "PASS_FAIL",
+        "expectedRangeAr": "الفارق ≤ 50 mbar",
+        "unit": "mbar",
+        "safetyWarningAr": null,
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_bp1_fail",
+            "labelAr": "يوجد فرق كبير (> 80 mbar)",
+            "conditionSummaryAr": "عطل أو اتساخ حساس TMAP",
+            "nextNodeId": null,
+            "conclusionAr": "فك حساس TMAP ونظفه وتأكد من 5V والأرضي؛ إذا استمر الفرق استبدل الحساس (51.27421-0180 / 0216)."
+          },
+          {
+            "id": "b_bp1_ok",
+            "labelAr": "القراءتان متطابقتان",
+            "conditionSummaryAr": "فحص إحكام مبرد الإنتركولر والخرطوم ومشغل التيربو",
+            "nextNodeId": null,
+            "conclusionAr": "الحساس سليم عند الصفر. اختبر دائرة الإنتركولر بالضغط لاكتشاف التسريبات، ثم تحقق من حركة مشغل التيربو VGT وصمام EGR."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "treeId": "tree_coolant_temp",
+    "titleAr": "شجرة التشخيص التفاعلي: حساس حرارة المياه (00110)",
+    "titleEn": "Guided Diagnosis: Coolant Temperature Sensor (ECT)",
+    "relatedFaultCodes": [
+      "00110"
+    ],
+    "relatedModuleCodes": [
+      "EDC"
+    ],
+    "rootNodeId": "ct_1",
+    "nodes": [
+      {
+        "nodeId": "ct_1",
+        "titleAr": "1. قياس جهد Pull-up عند فصل فيشة حساس الحرارة",
+        "instructionAr": "افصل فيشة حساس الحرارة وافتح الكونتاك، ثم قس الجهد بين الطرف 1 والطرف 2 بالأفوميتر DC V.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "4.9 – 5.1 V DC",
+        "unit": "V",
+        "safetyWarningAr": "لا تفك جسم الحساس من المحرك وهو ساخن!",
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_ct1_ok",
+            "labelAr": "الجهد 5.0V سليم",
+            "conditionSummaryAr": "الضفيرة سليمة ← افحص مقاومة الحساس NTC",
+            "minThreshold": 4.9,
+            "maxThreshold": 5.1,
+            "nextNodeId": null,
+            "conclusionAr": "الضفيرة وتغذية EDC سليمة! قس مقاومة الحساس بالأومميتر وقارنها بجدول NTC (20°C ≈ 2500Ω، 80°C ≈ 325Ω)."
+          },
+          {
+            "id": "b_ct1_bad",
+            "labelAr": "0V أو خارج 5V",
+            "conditionSummaryAr": "قطع أو قصر في الضفيرة",
+            "nextNodeId": null,
+            "conclusionAr": "الخلل في الضفيرة بين الحساس ووحدة EDC أو انقطاع أرضي الحساس. افحص الاستمرارية والعزل."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "treeId": "tree_no_start",
+    "titleAr": "شجرة التشخيص التفاعلي: المحرك يدور ولا يعمل (Crank No Start)",
+    "titleEn": "Guided Diagnosis: Engine Cranks But Does Not Start",
+    "relatedFaultCodes": [
+      "03776",
+      "00190",
+      "03063"
+    ],
+    "relatedModuleCodes": [
+      "EDC",
+      "FFR"
+    ],
+    "rootNodeId": "ns_1",
+    "nodes": [
+      {
+        "nodeId": "ns_1",
+        "titleAr": "1. هل يتصل جهاز التشخيص مع EDC ويقرأ سرعة المحرك RPM أثناء التدوير؟",
+        "instructionAr": "راقب قراءة Engine Speed (RPM) أثناء تدوير المارش (يجب أن تظهر 120–220 RPM).",
+        "inputType": "YES_NO",
+        "expectedRangeAr": "120 – 220 RPM أثناء التدوير",
+        "unit": "RPM",
+        "safetyWarningAr": null,
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_ns1_no",
+            "labelAr": "لا يقرأ RPM أو لا يوجد اتصال مع EDC",
+            "conditionSummaryAr": "تحقق من تغذية EDC (30/15/31) أو حساس الكرنك",
+            "nextNodeId": null,
+            "conclusionAr": "إذا لم يتصل EDC افحص ريليه K171 وطرف KL15 B36؛ وإذا اتصل ولكن RPM=0 افحص حساس الكرنك والكامات."
+          },
+          {
+            "id": "b_ns1_yes",
+            "labelAr": "نعم — يقرأ RPM منتظمة",
+            "conditionSummaryAr": "فحص ضغط مسطرة الوقود أثناء التدوير",
+            "nextNodeId": "ns_2",
+            "conclusionAr": null
+          }
+        ],
+        "isTerminal": false,
+        "verificationStatus": "VERIFIED_WORKSHOP"
+      },
+      {
+        "nodeId": "ns_2",
+        "titleAr": "2. هل يرتفع ضغط المسطرة (Rail Pressure) فوق 250 بار أثناء التدوير؟",
+        "instructionAr": "راقب Rail Pressure في Live Data أثناء تدوير المحرك لمدة 4 ثوانٍ.",
+        "inputType": "NUMERIC_VALUE",
+        "expectedRangeAr": "≥ 250 bar لفتح البخاخات",
+        "unit": "bar",
+        "safetyWarningAr": null,
+        "relatedPinId": null,
+        "branches": [
+          {
+            "id": "b_ns2_low",
+            "labelAr": "أقل من 250 bar",
+            "conditionSummaryAr": "الضغط غير كافٍ للتشغيل",
+            "minThreshold": 0.0,
+            "maxThreshold": 249.0,
+            "nextNodeId": null,
+            "conclusionAr": "لن يسمح EDC بفتح البخاخات تحت 250 بار! افحص الفلاتر، تنفيس الهواء، صمام PRV، راجع البخاخات، ووحدة MProp."
+          },
+          {
+            "id": "b_ns2_ok",
+            "labelAr": "أعلى من 250 bar",
+            "conditionSummaryAr": "فحص تزامن الكامات/الكرنك ومنع التشغيل Immobilizer",
+            "minThreshold": 250.0,
+            "maxThreshold": 2000.0,
+            "nextNodeId": null,
+            "conclusionAr": "الضغط كافٍ! تحقق من حالة التزامن (Sync Status) بين الكرنك والكامات، وحالة نظام الحماية Immobilizer بين FFR وEDC، ووصول هواء السحب."
+          }
+        ],
+        "isTerminal": true,
+        "verificationStatus": "VERIFIED_WORKSHOP"
+      }
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  }
+]

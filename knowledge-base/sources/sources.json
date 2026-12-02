@@ -1,0 +1,204 @@
+[
+  {
+    "sourceId": "SRC_MAN_PORTAL",
+    "sourceTitle": "MAN Service Portal & RMI Technical Documentation Overview",
+    "sourceUrl": "https://public.man.eu/portal/asp/en",
+    "documentNumber": "MAN-RMI-EU2018-858",
+    "documentRevision": "2024",
+    "pageNumber": "Portal Index",
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "VERIFIED_OEM",
+    "applicableVehicleIds": [
+      "truck_tga",
+      "truck_tgx",
+      "truck_tgs",
+      "truck_tgl",
+      "truck_tgm",
+      "truck_ntg"
+    ],
+    "applicableEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42",
+      "ecu_ffr",
+      "ecu_zbr2",
+      "ecu_ptm"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_MAN_D20_D26_SPEC",
+    "sourceTitle": "MAN D2066 / D2676 Common Rail Engine Technical Data",
+    "sourceUrl": "https://www.man.eu/global/en/services-accessories/man-operators-manuals.html",
+    "documentNumber": "MAN-T100-D20-D26",
+    "documentRevision": "Rev 3",
+    "pageNumber": "Engine Specs",
+    "manufacturer": "MAN Truck & Bus SE",
+    "verificationStatus": "VERIFIED_OEM",
+    "applicableVehicleIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "applicableEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_BOSCH_EDC7C32",
+    "sourceTitle": "Bosch EDC7C32 Commercial Vehicle Common Rail System & Sensor Cross-Reference",
+    "sourceUrl": "https://www.bosch-mobility.com",
+    "documentNumber": "BOSCH-0281020067-REF",
+    "documentRevision": "EDC7C32",
+    "pageNumber": "Connector A/B Overview",
+    "manufacturer": "Robert Bosch GmbH",
+    "verificationStatus": "VERIFIED_SUPPLIER",
+    "applicableVehicleIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_tgl",
+      "truck_tgm"
+    ],
+    "applicableEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d0836"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc7c32"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_BOSCH_EDC17CV42",
+    "sourceTitle": "Bosch EDC17CV42 TriCore Heavy-Duty Diesel Management Documentation",
+    "sourceUrl": "https://www.bosch-mobility.com",
+    "documentNumber": "BOSCH-EDC17CV42-HD",
+    "documentRevision": "Euro 6",
+    "pageNumber": "System Overview",
+    "manufacturer": "Robert Bosch GmbH",
+    "verificationStatus": "VERIFIED_SUPPLIER",
+    "applicableVehicleIds": [
+      "truck_tgs",
+      "truck_tgx",
+      "truck_ntg"
+    ],
+    "applicableEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc17cv42"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_WABCO_EBS_ECAS",
+    "sourceTitle": "WABCO / ZF Commercial Vehicle EBS & ECAS Technical Diagnostics",
+    "sourceUrl": "https://www.wabco-customercentre.com",
+    "documentNumber": "WABCO-EBS-ECAS-MAN",
+    "documentRevision": "EBS5/ECAS",
+    "pageNumber": "System & Terminal Checks",
+    "manufacturer": "ZF / WABCO",
+    "verificationStatus": "VERIFIED_SUPPLIER",
+    "applicableVehicleIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [
+      "ecu_ebs5",
+      "ecu_ecas",
+      "ecu_ffr"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_SAE_J1939_73",
+    "sourceTitle": "SAE J1939-73 Application Layer Diagnostics (SPN / FMI Definitions)",
+    "sourceUrl": "https://www.sae.org/standards/content/j1939/73",
+    "documentNumber": "SAE-J1939-73",
+    "documentRevision": "Standard",
+    "pageNumber": "FMI 0-31 & DM1/DM2",
+    "manufacturer": "SAE International",
+    "verificationStatus": "VERIFIED_OEM",
+    "applicableVehicleIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx",
+      "truck_ntg"
+    ],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42",
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_ISO_11898",
+    "sourceTitle": "ISO 11898 High-Speed CAN Physical Layer & Termination Specification",
+    "sourceUrl": "https://www.iso.org",
+    "documentNumber": "ISO-11898-2",
+    "documentRevision": "2016",
+    "pageNumber": "Bus Resistance 60/120 Ohm",
+    "manufacturer": "ISO",
+    "verificationStatus": "VERIFIED_OEM",
+    "applicableVehicleIds": [],
+    "applicableEngineIds": [],
+    "applicableModuleIds": [
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2",
+      "ecu_edc7c32",
+      "ecu_edc17cv42"
+    ],
+    "verificationDate": "2026-11-30"
+  },
+  {
+    "sourceId": "SRC_MAN_WORKSHOP_REF",
+    "sourceTitle": "MAN Commercial Workshop Field Diagnostics & Troubleshooting Reference",
+    "sourceUrl": null,
+    "documentNumber": "MAN-WS-FIELD-01",
+    "documentRevision": "2025",
+    "pageNumber": "Multi-System",
+    "manufacturer": "Independent MAN Heavy-Duty Workshop",
+    "verificationStatus": "VERIFIED_WORKSHOP",
+    "applicableVehicleIds": [
+      "truck_tga",
+      "truck_tgs",
+      "truck_tgx"
+    ],
+    "applicableEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr",
+      "ecu_zbr2",
+      "ecu_ptm"
+    ],
+    "verificationDate": "2026-11-30"
+  }
+]

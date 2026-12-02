@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ms_term30_24v",
+    "titleAr": "تغذية النظام 24V (Terminal 30 / 15)",
+    "titleEn": "24V System Supply",
+    "parameter": "Voltage",
+    "conditionAr": "الكونتاك ON (محرك متوقف 24.0–25.6V / محرك يعمل 27.2–28.4V)",
+    "minExpected": 23.5,
+    "maxExpected": 28.8,
+    "unit": "V",
+    "referencePointAr": "Terminal 31 (أرضي الشاصي / سالب البطارية)",
+    "safetyWarningAr": "لا تحقن 24V في أطراف إشارة 5V.",
+    "applicableEngineIds": [],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr",
+      "ecu_zbr2"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "ms_gnd_drop",
+    "titleAr": "هبوط الجهد المسموح على الأرضي Terminal 31",
+    "titleEn": "Ground Terminal 31 Voltage Drop",
+    "parameter": "Voltage",
+    "conditionAr": "الدائرة تحت الحمل والكونتاك ON",
+    "minExpected": 0.0,
+    "maxExpected": 0.2,
+    "unit": "V",
+    "referencePointAr": "القطب السالب للبطارية مباشرة",
+    "safetyWarningAr": "لا تقس المقاومة Ω في دائرة موصلة بالطاقة.",
+    "applicableEngineIds": [],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr",
+      "ecu_zbr2"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ms_can_term",
+    "titleAr": "مقاومة نهايات شبكة CAN (ISO 11898)",
+    "titleEn": "CAN Bus Termination Resistance",
+    "parameter": "Resistance",
+    "conditionAr": "مفتاح البطارية مفصول تماماً (بدون أي طاقة!)",
+    "minExpected": 55.0,
+    "maxExpected": 65.0,
+    "unit": "Ω",
+    "referencePointAr": "بين CAN High و CAN Low",
+    "safetyWarningAr": "تحذير حرج: افصل البطارية قبل قياس المقاومة لتفادي تلف الأفوميتر أو العقل.",
+    "applicableEngineIds": [],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_ffr",
+      "ecu_ptm",
+      "ecu_zbr2"
+    ],
+    "sourceRefs": [
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "ms_sensor_5v",
+    "titleAr": "جهد التغذية المرجعي للحساسات (5V Reference)",
+    "titleEn": "5V Sensor Reference Voltage",
+    "parameter": "Voltage",
+    "conditionAr": "الكونتاك ON، القياس بين خط 5V وأرضي الحساس",
+    "minExpected": 4.9,
+    "maxExpected": 5.1,
+    "unit": "V",
+    "referencePointAr": "أرضي الحساس المرجعي من EDC",
+    "safetyWarningAr": "أي قصر في أحد الحساسات قد يسقط خط 5V المشترك.",
+    "applicableEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42"
+    ],
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ms_rail_idle",
+    "titleAr": "ضغط مسطرة الوقود عند السلو (D2066/D2676)",
+    "titleEn": "Common Rail Pressure at Idle",
+    "parameter": "Pressure",
+    "conditionAr": "المحرك يعمل عند السلو ودرجة حرارة تشغيل طبيعية",
+    "minExpected": 320.0,
+    "maxExpected": 480.0,
+    "unit": "bar",
+    "referencePointAr": "قراءة جهاز التشخيص Live Data",
+    "safetyWarningAr": "خطر ضغط عالٍ قاتل — لا تفتح مواسير الضغط العالي.",
+    "applicableEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5"
+    ],
+    "applicableModuleIds": [
+      "ecu_edc7c32"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  }
+]

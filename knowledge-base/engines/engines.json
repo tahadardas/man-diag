@@ -1,0 +1,678 @@
+[
+  {
+    "id": "eng_d2066_e4",
+    "familyCode": "D2066",
+    "fullCode": "D2066 LF01 / LF02 / LF03 / LF25 / LF36",
+    "nameAr": "محرك MAN D2066 كومن ريل (10.5 لتر — يورو 3/4)",
+    "nameEn": "MAN D2066 Common Rail 10.5L (Euro 3/4)",
+    "displacementCc": 10518,
+    "cylinders": 6,
+    "boreStrokeMm": "120 × 155 mm",
+    "horsepowerRange": "310 – 430 حصان (228 – 316 kW) @ 1900 rpm",
+    "torqueNmRange": "1550 – 2100 نيوتن.متر @ 1000–1400 rpm",
+    "injectionSystemAr": "حقن إلكتروني Common Rail عالي الضغط (مضخة Bosch CP3.4)",
+    "injectionSystemEn": "Bosch Common Rail High-Pressure Injection (CP3.4)",
+    "compatibleEcuIds": [
+      "ecu_edc7c32"
+    ],
+    "emissionStandards": [
+      "Euro 3",
+      "Euro 4"
+    ],
+    "fuelSystemAr": "مضخة تغذية تروسية منخفضة الضغط (5–7 بار تقريباً) تغذي مضخة الضغط العالي CP3 المزودة بوحدة معايرة MProp، ومسطرة ضغط عالٍ (Rail) مع صمام أمان ميكانيكي PRV.",
+    "turboSystemAr": "تيربو شارجر مع مبرد هواء سحب (Intercooler) وتبريد EGR خارجي في نسخ Euro 4.",
+    "coolingSystemAr": "دائرة تبريد مضغوطة بمروحة فيسكو إلكترونية (Visco-fan) وحساس حرارة مياه NTC ومستوى سائل تبريد.",
+    "lubricationSystemAr": "تزييت مضغوط بمضخة زيت ومبرد زيت، مع حساسات ضغط ومستوى وحرارة الزيت.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm",
+      "sens_cam_phase",
+      "sens_low_fuel_press",
+      "sens_oil_level",
+      "sens_coolant_level",
+      "sens_fuel_temp"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail (6 أسطوانات)",
+      "وحدة معايرة الوقود MProp (ZME)",
+      "صمام EGR وتوجيه التيربو",
+      "كلتش مروحة التبريد",
+      "صمام فرامل المحرك EVB"
+    ],
+    "measurementSpecIds": [
+      "ms_rail_idle",
+      "ms_can_term",
+      "ms_term30_24v",
+      "ms_sensor_5v"
+    ],
+    "diagramIds": [
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_can_topology"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094",
+      "00100",
+      "00102",
+      "00105",
+      "00110",
+      "00190",
+      "03082"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d2066_e5",
+    "familyCode": "D2066",
+    "fullCode": "D2066 LF37 / LF40 / LF41 / LF57 (Euro 5 / EEV)",
+    "nameAr": "محرك MAN D2066 كومن ريل (10.5 لتر — يورو 5 / EEV)",
+    "nameEn": "MAN D2066 Common Rail 10.5L (Euro 5 / EEV)",
+    "displacementCc": 10518,
+    "cylinders": 6,
+    "boreStrokeMm": "120 × 155 mm",
+    "horsepowerRange": "320 – 440 حصان (235 – 324 kW) @ 1900 rpm",
+    "torqueNmRange": "1600 – 2100 نيوتن.متر @ 1000–1400 rpm",
+    "injectionSystemAr": "Bosch Common Rail (ضغط مسطرة حتى 1800 بار) مع EDC7C32 أو EDC17CV42 حسب سنة الإنتاج",
+    "injectionSystemEn": "Bosch Common Rail (up to 1800 bar)",
+    "compatibleEcuIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42"
+    ],
+    "emissionStandards": [
+      "Euro 5",
+      "EEV"
+    ],
+    "fuelSystemAr": "نظام حقن عالي الضغط مع فلاتر وقود ثنائية المرحلة وحساس ضغط وقود منخفض ومسطرة ضغط عالٍ.",
+    "turboSystemAr": "تيربو شارجر أحادي أو ثنائي المرحلة (في نسخ EGR+PM-Kat) مع صمام تحكم بالضغط.",
+    "coolingSystemAr": "دائرة تبريد عالية السعة مع مبرد غازات العادم EGR Cooler.",
+    "lubricationSystemAr": "تزييت مضغوط مع مراقبة إلكترونية للضغط والحرارة والمستوى.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm",
+      "sens_cam_phase",
+      "sens_low_fuel_press",
+      "sens_nox",
+      "sens_egt",
+      "sens_adblue_level"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail",
+      "وحدة MProp",
+      "مشغل صمام EGR",
+      "وحدة حقن AdBlue (في نسخ SCR)"
+    ],
+    "measurementSpecIds": [
+      "ms_rail_idle",
+      "ms_can_term",
+      "ms_term30_24v",
+      "ms_sensor_5v"
+    ],
+    "diagramIds": [
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_scr_denox"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094",
+      "00102",
+      "00105",
+      "03004",
+      "03088"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d2676_e5",
+    "familyCode": "D2676",
+    "fullCode": "D2676 LF01 / LF07 / LF11 / LF12 / LF18 (Euro 4/5)",
+    "nameAr": "محرك MAN D2676 كومن ريل (12.4 لتر — يورو 4/5)",
+    "nameEn": "MAN D2676 Common Rail 12.4L (Euro 4/5)",
+    "displacementCc": 12419,
+    "cylinders": 6,
+    "boreStrokeMm": "126 × 166 mm",
+    "horsepowerRange": "440 – 480 حصان (324 – 353 kW) @ 1900 rpm",
+    "torqueNmRange": "2100 – 2300 نيوتن.متر @ 1000–1400 rpm",
+    "injectionSystemAr": "Bosch Common Rail EDC7C32 عالي الضغط (مضخة CP3.4+)",
+    "injectionSystemEn": "Bosch Common Rail EDC7C32",
+    "compatibleEcuIds": [
+      "ecu_edc7c32"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "EEV"
+    ],
+    "fuelSystemAr": "تغذية وقود منخفضة الضغط مع حساس ضغط وحرارة، ومضخة ضغط عالٍ CP3 مع MProp، ومسطرة وقود مع حساس Bosch 0 281 002 842.",
+    "turboSystemAr": "تيربو شارجر (Wastegate أو VGT حسب الكود) مع مبرد Intercooler وحساس ضغط/حرارة هواء السحب.",
+    "coolingSystemAr": "عمود كامات علوي (OHC) و4 صمامات لكل أسطوانة مع تبريد عالي الكفاءة.",
+    "lubricationSystemAr": "دائرة تزييت بضغط عالٍ مع حساس ضغط زيت (51.27421-0246 / 0262) ومراقبة معقولية عبر EDC.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_oil_temp",
+      "sens_oil_level",
+      "sens_crank_rpm",
+      "sens_cam_phase",
+      "sens_low_fuel_press",
+      "sens_baro_press"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail (6 أسطوانات)",
+      "وحدة معايرة الوقود MProp",
+      "مشغل EGR",
+      "فرامل المحرك EVBec"
+    ],
+    "measurementSpecIds": [
+      "ms_rail_idle",
+      "ms_can_term",
+      "ms_term30_24v",
+      "ms_sensor_5v"
+    ],
+    "diagramIds": [
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_can_topology"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094",
+      "00100",
+      "00102",
+      "00105",
+      "00110",
+      "00190",
+      "03082",
+      "03088"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d2676_e6",
+    "familyCode": "D2676",
+    "fullCode": "D2676 LF25 / LF45 / LF51 / LF78 / LF79 (Euro 6 / 6c / 6d / 6e)",
+    "nameAr": "محرك MAN D2676 كومن ريل (12.4 لتر — يورو 6)",
+    "nameEn": "MAN D2676 Common Rail 12.4L (Euro 6 / 6c / 6d / 6e)",
+    "displacementCc": 12419,
+    "cylinders": 6,
+    "boreStrokeMm": "126 × 166 mm",
+    "horsepowerRange": "440 – 540 حصان (324 – 397 kW) @ 1800 rpm",
+    "torqueNmRange": "2100 – 2650 نيوتن.متر @ 930–1350 rpm",
+    "injectionSystemAr": "Bosch Common Rail عالي الضغط جداً مع معالج TriCore EDC17CV42",
+    "injectionSystemEn": "Bosch Common Rail EDC17CV42 (TriCore)",
+    "compatibleEcuIds": [
+      "ecu_edc17cv42",
+      "ecu_scr"
+    ],
+    "emissionStandards": [
+      "Euro 6",
+      "Euro 6c",
+      "Euro 6d",
+      "Euro 6e"
+    ],
+    "fuelSystemAr": "نظام حقن متعدد المراحل (Pre/Main/Post Injection) لدعم تجديد DPF والاحتراق النظيف.",
+    "turboSystemAr": "تيربو ثنائي المرحلة أو VGT بمشغل إلكتروني يتحكم فيه EDC17CV42 مباشرة.",
+    "coolingSystemAr": "إدارة حرارية إلكترونية بمضخة مياه ومروحة تحكم إلكتروني ومبرد EGR.",
+    "lubricationSystemAr": "نظام تزييت متطور مع حساسات ضغط وحرارة ومستوى زيت متصلة بـ EDC17.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm",
+      "sens_cam_phase",
+      "sens_vgt_pos",
+      "sens_nox",
+      "sens_egt",
+      "sens_dpf_diff",
+      "sens_adblue_level",
+      "sens_adblue_quality",
+      "sens_adblue_temp"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail Euro 6",
+      "مشغل التيربو الإلكتروني VGT",
+      "صمام الخنق ومشغل EGR",
+      "وحدة حقن AdBlue Denoxtronic 2.2",
+      "فرامل المحرك EVBec"
+    ],
+    "measurementSpecIds": [
+      "ms_rail_idle",
+      "ms_can_term",
+      "ms_term30_24v",
+      "ms_sensor_5v"
+    ],
+    "diagramIds": [
+      "diag_can_topology",
+      "diag_scr_denox",
+      "diag_cr_5v_sensors"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00102",
+      "03004",
+      "03088",
+      "04094",
+      "05246"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d0836",
+    "familyCode": "D0836",
+    "fullCode": "D0836 LFL (6.9L 6-Cyl)",
+    "nameAr": "محرك MAN D0836 (6.9 لتر — 6 أسطوانات)",
+    "nameEn": "MAN D0836 6.9L Inline-6",
+    "displacementCc": 6871,
+    "cylinders": 6,
+    "boreStrokeMm": "108 × 125 mm",
+    "horsepowerRange": "250 – 340 حصان",
+    "torqueNmRange": "1000 – 1250 نيوتن.متر",
+    "injectionSystemAr": "Bosch Common Rail (EDC7C32 / EDC17CV42)",
+    "injectionSystemEn": "Bosch Common Rail",
+    "compatibleEcuIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "Euro 6"
+    ],
+    "fuelSystemAr": "نظام حقن Common Rail مشترك مع فلاتر ثنائية.",
+    "turboSystemAr": "تيربو شارجر أحادي أو ثنائي المرحلة مع Intercooler.",
+    "coolingSystemAr": "دائرة تبريد قياسية لمحركات TGM/TGL.",
+    "lubricationSystemAr": "تزييت مضغوط مع مراقبة ضغط الزيت.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm",
+      "sens_cam_phase"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail",
+      "وحدة MProp",
+      "مشغل EGR"
+    ],
+    "measurementSpecIds": [
+      "ms_can_term",
+      "ms_term30_24v"
+    ],
+    "diagramIds": [
+      "diag_edc7_power"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "00094",
+      "00102",
+      "00110"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d0834",
+    "familyCode": "D0834",
+    "fullCode": "D0834 LFL (4.6L 4-Cyl)",
+    "nameAr": "محرك MAN D0834 (4.6 لتر — 4 أسطوانات)",
+    "nameEn": "MAN D0834 4.6L Inline-4",
+    "displacementCc": 4580,
+    "cylinders": 4,
+    "boreStrokeMm": "108 × 125 mm",
+    "horsepowerRange": "150 – 220 حصان",
+    "torqueNmRange": "570 – 850 نيوتن.متر",
+    "injectionSystemAr": "Bosch Common Rail",
+    "injectionSystemEn": "Bosch Common Rail",
+    "compatibleEcuIds": [
+      "ecu_edc7c32",
+      "ecu_edc17cv42"
+    ],
+    "emissionStandards": [
+      "Euro 4",
+      "Euro 5",
+      "Euro 6"
+    ],
+    "fuelSystemAr": "نظام Common Rail رباعي الأسطوانات.",
+    "turboSystemAr": "تيربو شارجر مع Intercooler.",
+    "coolingSystemAr": "دائرة تبريد مدمجة لفئة TGL.",
+    "lubricationSystemAr": "تزييت مضغوط.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail (4)",
+      "وحدة MProp"
+    ],
+    "measurementSpecIds": [
+      "ms_term30_24v"
+    ],
+    "diagramIds": [
+      "diag_edc7_power"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "00094",
+      "00102"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d0824",
+    "familyCode": "D0824",
+    "fullCode": "D0824 LFL (4.6L Classic)",
+    "nameAr": "محرك MAN D0824 (4.6 لتر — جيل L2000/M2000)",
+    "nameEn": "MAN D0824 4.6L Inline-4 Classic",
+    "displacementCc": 4580,
+    "cylinders": 4,
+    "boreStrokeMm": "108 × 125 mm",
+    "horsepowerRange": "110 – 160 حصان",
+    "torqueNmRange": "410 – 580 نيوتن.متر",
+    "injectionSystemAr": "مضخة حقن ميكانيكية أو إلكترونية مبكرة Bosch",
+    "injectionSystemEn": "Mechanical / Early Electronic Bosch Pump",
+    "compatibleEcuIds": [],
+    "emissionStandards": [
+      "Euro 2",
+      "Euro 3"
+    ],
+    "fuelSystemAr": "مضخة حقن تقليدية (غير Common Rail).",
+    "turboSystemAr": "تيربو شارجر قياسي مع Intercooler.",
+    "coolingSystemAr": "تبريد ميكانيكي تقليدي.",
+    "lubricationSystemAr": "تزييت مضغوط مع مفتاح ضغط زيت.",
+    "sensorIds": [
+      "sens_coolant_temp",
+      "sens_oil_pressure"
+    ],
+    "actuatorNamesAr": [
+      "صمام إيقاف الوقود"
+    ],
+    "measurementSpecIds": [],
+    "diagramIds": [],
+    "relatedFaultCodes": [],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "eng_d1556",
+    "familyCode": "D1556",
+    "fullCode": "D1556 LF (9.0L Euro 6d/e)",
+    "nameAr": "محرك MAN D1556 (9.0 لتر — يورو 6d/e)",
+    "nameEn": "MAN D1556 9.0L Inline-6 (Euro 6d/e)",
+    "displacementCc": 9037,
+    "cylinders": 6,
+    "boreStrokeMm": "115 × 145 mm",
+    "horsepowerRange": "330 – 400 حصان",
+    "torqueNmRange": "1600 – 1800 نيوتن.متر",
+    "injectionSystemAr": "Bosch Common Rail (حتى 2500 بار) — بدون EGR (SCR فقط)",
+    "injectionSystemEn": "Bosch Common Rail (SCR-only)",
+    "compatibleEcuIds": [
+      "ecu_edc17cv42",
+      "ecu_scr"
+    ],
+    "emissionStandards": [
+      "Euro 6d",
+      "Euro 6e"
+    ],
+    "fuelSystemAr": "نظام حقن عالي الضغط حديث بدون صمام EGR لتبسيط الصيانة.",
+    "turboSystemAr": "تيربو شارجر أحادي المرحلة بمشغل إلكتروني.",
+    "coolingSystemAr": "تبريد إلكتروني منظم.",
+    "lubricationSystemAr": "تزييت مضغوط عالي الكفاءة.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_nox",
+      "sens_dpf_diff",
+      "sens_adblue_level"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail",
+      "نظام SCR/AdBlue"
+    ],
+    "measurementSpecIds": [
+      "ms_can_term"
+    ],
+    "diagramIds": [
+      "diag_scr_denox"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "04094",
+      "05246"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d2866",
+    "familyCode": "D2866",
+    "fullCode": "D2866 LF (12.0L F90/F2000/TGA)",
+    "nameAr": "محرك MAN D2866 (12.0 لتر — F90/F2000/TGA)",
+    "nameEn": "MAN D2866 12.0L Inline-6",
+    "displacementCc": 11967,
+    "cylinders": 6,
+    "boreStrokeMm": "128 × 155 mm",
+    "horsepowerRange": "310 – 410 حصان",
+    "torqueNmRange": "1400 – 1850 نيوتن.متر",
+    "injectionSystemAr": "مضخة حقن خطية Bosch / EDC MS6.1 (في TGA يورو 3)",
+    "injectionSystemEn": "Bosch In-Line Pump / EDC MS6.1",
+    "compatibleEcuIds": [
+      "ecu_ffr"
+    ],
+    "emissionStandards": [
+      "Euro 1",
+      "Euro 2",
+      "Euro 3"
+    ],
+    "fuelSystemAr": "مضخة حقن خطية ميكانيكية أو متحكم بها إلكترونياً عبر MS6.1.",
+    "turboSystemAr": "تيربو شارجر مع مبرد هواء.",
+    "coolingSystemAr": "رؤوس أسطوانات منفصلة (Individual Cylinder Heads).",
+    "lubricationSystemAr": "تزييت مضغوط كلاسيكي.",
+    "sensorIds": [
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm",
+      "sens_boost_tmap"
+    ],
+    "actuatorNamesAr": [
+      "مشغل جريدة المضخة (MS6.1)"
+    ],
+    "measurementSpecIds": [],
+    "diagramIds": [],
+    "relatedFaultCodes": [
+      "00100",
+      "00110",
+      "00190"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "eng_d2876",
+    "familyCode": "D2876",
+    "fullCode": "D2876 LF (12.8L F2000/TGA)",
+    "nameAr": "محرك MAN D2876 (12.8 لتر — F2000/TGA)",
+    "nameEn": "MAN D2876 12.8L Inline-6",
+    "displacementCc": 12816,
+    "cylinders": 6,
+    "boreStrokeMm": "128 × 166 mm",
+    "horsepowerRange": "460 – 530 حصان",
+    "torqueNmRange": "2100 – 2400 نيوتن.متر",
+    "injectionSystemAr": "EDC MS6.1 (Euro 3) أو Bosch Common Rail EDC7C3 (TGA 480/530)",
+    "injectionSystemEn": "EDC MS6.1 / EDC7C3 Common Rail",
+    "compatibleEcuIds": [
+      "ecu_edc7c32",
+      "ecu_ffr"
+    ],
+    "emissionStandards": [
+      "Euro 2",
+      "Euro 3"
+    ],
+    "fuelSystemAr": "توجد نسخ بمضخة خطية ونسخ Common Rail مبكرة؛ تحقق من الكود الكامل للمحرك.",
+    "turboSystemAr": "تيربو شارجر عالي التدفق.",
+    "coolingSystemAr": "دائرة تبريد عالية القدرة.",
+    "lubricationSystemAr": "تزييت مضغوط.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات Common Rail (نسخ EDC7C3)"
+    ],
+    "measurementSpecIds": [],
+    "diagramIds": [],
+    "relatedFaultCodes": [
+      "03776",
+      "00094",
+      "00100",
+      "00190"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "eng_d3876",
+    "familyCode": "D3876",
+    "fullCode": "D3876 LF (15.2L Heavy Haul Euro 6)",
+    "nameAr": "محرك MAN D3876 (15.2 لتر — النقل الثقيل الفائق)",
+    "nameEn": "MAN D3876 15.2L Inline-6 (Euro 6)",
+    "displacementCc": 15256,
+    "cylinders": 6,
+    "boreStrokeMm": "138 × 170 mm",
+    "horsepowerRange": "540 – 640 حصان",
+    "torqueNmRange": "2700 – 3000 نيوتن.متر",
+    "injectionSystemAr": "Bosch Common Rail (ضغط حتى 2500 بار) مع EDC17CV42",
+    "injectionSystemEn": "Bosch Common Rail 2500 bar",
+    "compatibleEcuIds": [
+      "ecu_edc17cv42",
+      "ecu_scr"
+    ],
+    "emissionStandards": [
+      "Euro 6",
+      "Euro 6c",
+      "Euro 6d",
+      "Euro 6e"
+    ],
+    "fuelSystemAr": "حقن Common Rail فائق الضغط للقدرات العالية.",
+    "turboSystemAr": "شحن تيربو ثنائي المرحلة (Two-stage Turbocharging).",
+    "coolingSystemAr": "تبريد علوي متقدم (Top-down cooling).",
+    "lubricationSystemAr": "تزييت مضغوط متطور.",
+    "sensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_nox",
+      "sens_egt",
+      "sens_dpf_diff"
+    ],
+    "actuatorNamesAr": [
+      "بخاخات 2500 بار",
+      "صمامات التيربو ثنائي المرحلة",
+      "نظام SCR"
+    ],
+    "measurementSpecIds": [
+      "ms_can_term"
+    ],
+    "diagramIds": [
+      "diag_scr_denox"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "00102",
+      "04094"
+    ],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "eng_d3066",
+    "familyCode": "D3066",
+    "fullCode": "D3066 LF (12.7L PowerLion TG3 Euro 6e)",
+    "nameAr": "محرك MAN D3066 PowerLion (12.7 لتر — جيل TG3 الحديث)",
+    "nameEn": "MAN D3066 PowerLion 12.7L (Euro 6e)",
+    "displacementCc": 12740,
+    "cylinders": 6,
+    "boreStrokeMm": "غير موثق في الحزمة الأساسية",
+    "horsepowerRange": "380 – 560 حصان",
+    "torqueNmRange": "2100 – 2800 نيوتن.متر",
+    "injectionSystemAr": "Common Rail حديث (منصة TRATON Group PowerLion)",
+    "injectionSystemEn": "TRATON PowerLion Common Rail",
+    "compatibleEcuIds": [
+      "ecu_edc17cv42",
+      "ecu_scr"
+    ],
+    "emissionStandards": [
+      "Euro 6e"
+    ],
+    "fuelSystemAr": "مضخة ضغط عالٍ وكفاءة حرارية تفوق 50% (تفاصيل الأطراف تتطلب حزمة MAN Portal الحديثة).",
+    "turboSystemAr": "تيربو شارجر عالي الكفاءة مع نظام SCR ثنائي الحقن.",
+    "coolingSystemAr": "إدارة حرارية ذكية.",
+    "lubricationSystemAr": "تزييت منخفض الاحتكاك.",
+    "sensorIds": [
+      "sens_nox",
+      "sens_dpf_diff",
+      "sens_adblue_level"
+    ],
+    "actuatorNamesAr": [
+      "نظام حقن SCR المزدوج"
+    ],
+    "measurementSpecIds": [],
+    "diagramIds": [],
+    "relatedFaultCodes": [],
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  }
+]

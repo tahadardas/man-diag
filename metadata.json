@@ -1,0 +1,6 @@
+{
+  "name": "MAN Diagnostic Pro",
+  "description": "موسوعة فنية ونظام تشخيص وصيانة احترافي لشاحنات MAN يعمل دون اتصال بالإنترنت بالكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,315 @@
+[
+  {
+    "ruleId": "RULE_HP_FUEL_CASCADE",
+    "titleAr": "تسلسل انهيار ضغط الوقود (تغذية منخفضة ← ضغط المسطرة ← توقف المحرك)",
+    "titleEn": "Low-Pressure Feed Starvation Causing Rail Pressure Drop",
+    "category": "FUEL_HP",
+    "condition": {
+      "requiredModuleCodes": [
+        "EDC"
+      ],
+      "requiredFaultCodes": [
+        "00094",
+        "03776",
+        "03779",
+        "00190"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": false,
+      "sharedCircuitId": null
+    },
+    "rootCauseAr": "العطل الأولي في دائرة الوقود منخفضة الضغط (00094) أو تسريب الضغط العالي (03779) هو المسبب المباشر لانهيار ضغط المسطرة (03776) وتوقف المحرك (00190).",
+    "explanationAr": "عندما يجتمع كود التغذية المنخفضة 00094 مع كود المسطرة 03776 أو كود الدوران 00190، فإن 03776 و00190 غالباً أكواد تابعة لتجويع مضخة الضغط العالي. ابدأ دائماً بالأقل تكلفة: الفلاتر والهواء وضغط التغذية قبل فك البخاخات أو الطرمبة.",
+    "primaryCodes": [
+      "00094",
+      "03779"
+    ],
+    "secondaryConsequenceCodes": [
+      "03776",
+      "00190"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. استبدل فلتر الوقود الأولي والرئيسي ونظف مصفاة الخزان.",
+      "2. تحقق من عدم سحب هواء عبر طرمبة التحضير اليدوية أو ليات السحب.",
+      "3. افحص صمام الأمان PRV على طرف المسطرة للتأكد من عدم تفريغه للراجع.",
+      "4. نفذ اختبار راجع البخاخات الـ 6 قبل اتهام مضخة الضغط العالي CP3."
+    ],
+    "requiredMeasurementsAr": [
+      "ضغط الوقود المنخفض بالساعة الميكانيكية (5–7 بار)",
+      "كمية راجع صمام PRV (يجب 0 قطرة)",
+      "كمية راجع البخاخات الـ 6 بالمليلتر"
+    ],
+    "confidence": "STRONG_EVIDENCE",
+    "severity": "CRITICAL",
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "ruleId": "RULE_HP_LEAK_PRV_INJ",
+    "titleAr": "تسريب داخلي في دائرة الضغط العالي (PRV / بخاخات)",
+    "titleEn": "High-Pressure Common Rail Internal Leakage",
+    "category": "FUEL_HP",
+    "condition": {
+      "requiredModuleCodes": [
+        "EDC"
+      ],
+      "requiredFaultCodes": [
+        "03776",
+        "03779"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": false,
+      "sharedCircuitId": null
+    },
+    "rootCauseAr": "تسريب داخلي مرتفع في صمام الأمان الميكانيكي PRV أو راجع أحد البخاخات يمنع تثبيت ضغط المسطرة.",
+    "explanationAr": "اجتماع SPN 03776 مع SPN 03779 (تعويض كمية الوقود) دليل قوي على تسريب حقيقي في جانب الضغط العالي وليس مجرد خلل كهربائي في الحساس.",
+    "primaryCodes": [
+      "03779"
+    ],
+    "secondaryConsequenceCodes": [
+      "03776"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. افحص خط راجع صمام PRV أثناء التشغيل (يجب عدم خروج أي وقود).",
+      "2. نفذ اختبار كاسات راجع البخاخات الـ 6.",
+      "3. افحص نظافة صمام MProp من الرايش المعدني."
+    ],
+    "requiredMeasurementsAr": [
+      "حالة راجع PRV (جاف/مسرب)",
+      "قراءة راجع كل بخاخ خلال دقيقة"
+    ],
+    "confidence": "STRONG_EVIDENCE",
+    "severity": "CRITICAL",
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "ruleId": "RULE_OIL_MIGRATION_EDC_5V",
+    "titleAr": "اشتباه دائرة حساسات 5V المشتركة أو هجرة زيت المحرك في فيش EDC",
+    "titleEn": "Verified Shared 5V Sensor Reference Bus / Oil Ingress in EDC Plugs",
+    "category": "REF_5V",
+    "condition": {
+      "requiredModuleCodes": [
+        "EDC"
+      ],
+      "requiredFaultCodes": [
+        "00100",
+        "03082",
+        "00102",
+        "00105",
+        "00110"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": true,
+      "sharedCircuitId": "SENSOR_5V_BUS"
+    },
+    "rootCauseAr": "تشير الأعطال المتزامنة لعدة حساسات ضغط/حرارة مرتبطة بنفس دائرة 5V الموثقة بالمخطط إلى هبوط خط 5V المرجعي أو تسرب زيت المحرك داخل فيش وحدة EDC7C32.",
+    "explanationAr": "تم التحقق من اشتراك هذه الحساسات في مخطط دوائر الحساسات المرجعية (SENSOR_5V_BUS). في محركات MAN D20/D26 يُعد تسرب الزيت من حساس ضغط الزيت عبر الضفيرة إلى فيش EDC سبباً متكرراً لقراءات متعددة غير منطقية.",
+    "primaryCodes": [
+      "03082",
+      "00100",
+      "00102"
+    ],
+    "secondaryConsequenceCodes": [
+      "00105",
+      "00110"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. افصل البطارية وافتح فيش وحدة EDC7C32 للتحقق من وجود زيت محرك داخلها.",
+      "2. قس جهد خط التغذية المرجعي 5V (يجب 4.9–5.1V) مع فصل الحساسات واحداً تلو الآخر لعزل الحساس المقصر.",
+      "3. افحص هبوط الجهد على أرضي EDC (A03/A09/A14/A15)."
+    ],
+    "requiredMeasurementsAr": [
+      "جهد خط 5V المرجعي",
+      "حالة فيش EDC (جافة أم ملوثة بالزيت)"
+    ],
+    "confidence": "SUPPORTED_HYPOTHESIS",
+    "severity": "HIGH",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "ruleId": "RULE_TCAN_BACKBONE",
+    "titleAr": "عطل اتصال متعدد الوحدات على شبكة T-CAN",
+    "titleEn": "Multi-Module T-CAN Bus Communication Failure",
+    "category": "CAN",
+    "condition": {
+      "requiredModuleCodes": [],
+      "requiredFaultCodes": [
+        "03063",
+        "03200",
+        "03088"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": false,
+      "sharedCircuitId": "T_CAN_BACKBONE"
+    },
+    "rootCauseAr": "انقطاع أو تشويش في شبكة نقل الحركة T-CAN أو فقدان تغذية إحدى الوحدات الرئيسية (EDC / FFR / PTM / EBS).",
+    "explanationAr": "ظهور أكواد فقدان رسائل CAN بين عدة وحدات (مثل 03063 و03200) يوجب فحص البنية التحتية لشبكة T-CAN وتغذية الوحدات قبل تبديل أي عقل.",
+    "primaryCodes": [
+      "03063"
+    ],
+    "secondaryConsequenceCodes": [
+      "03200",
+      "03088"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. افصل البطارية تماماً وقس مقاومة T-CAN بين CAN-H وCAN-L (القيمة السليمة 60 Ω).",
+      "2. افحص تغذية Terminal 30 وTerminal 15 (مثل B36 في EDC وفيوز F371 لـ FFR).",
+      "3. افصل مقبس المقطورة وافحص فيش ربط الكابينة بالشاصي من التآكل."
+    ],
+    "requiredMeasurementsAr": [
+      "مقاومة T-CAN والبطارية مفصولة (Ω)",
+      "جهد CAN-H وCAN-L والكونتاك ON"
+    ],
+    "confidence": "STRONG_EVIDENCE",
+    "severity": "CRITICAL",
+    "sourceRefs": [
+      "SRC_ISO_11898",
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "ruleId": "RULE_SCR_INDUCEMENT_CHAIN",
+    "titleAr": "تقييد العزم التبعي (05246) الناتج عن خلل كفاءة SCR (04094)",
+    "titleEn": "SCR Inducement Triggered By Low NOx Conversion",
+    "category": "AFTERTREATMENT",
+    "condition": {
+      "requiredModuleCodes": [
+        "SCR"
+      ],
+      "requiredFaultCodes": [
+        "04094",
+        "05246"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": false,
+      "sharedCircuitId": null
+    },
+    "rootCauseAr": "كود التقييد 05246 ناتج مباشرة عن استمرار عطل كفاءة معالجة NOx (04094).",
+    "explanationAr": "لا تبحث عن عطل منفصل لـ 05246؛ عالج سبب انخفاض تحويل NOx (جودة AdBlue، تبلور البخاخ، ضغط مضخة Denoxtronic، أو حساس NOx).",
+    "primaryCodes": [
+      "04094"
+    ],
+    "secondaryConsequenceCodes": [
+      "05246"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. افحص تركيز AdBlue بجهاز Refractometer (32.5%).",
+      "2. فك بخاخ اليوريا ونظف التبلور الأبيض.",
+      "3. أجرِ اختبار كمية الحقن وفحص ضغط مضخة Denoxtronic."
+    ],
+    "requiredMeasurementsAr": [
+      "تركيز سائل AdBlue (%)",
+      "ضغط مضخة Denoxtronic (bar)"
+    ],
+    "confidence": "STRONG_EVIDENCE",
+    "severity": "HIGH",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "ruleId": "RULE_BOOST_AIR_PATH",
+    "titleAr": "خلل متزامن في مسار هواء التيربو / حساس TMAP",
+    "titleEn": "Boost Pressure & Charge Air System Deviation",
+    "category": "BOOST",
+    "condition": {
+      "requiredModuleCodes": [
+        "EDC"
+      ],
+      "requiredFaultCodes": [
+        "00102",
+        "00105",
+        "03088",
+        "03004"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": false,
+      "sharedCircuitId": null
+    },
+    "rootCauseAr": "اجتماع أكواد ضغط وحرارة هواء السحب (00102 / 00105 / 03088) يشير إما لفيشة وحساس TMAP أو لتسريب هواء بعد التيربو أو تعليق EGR.",
+    "explanationAr": "ابدأ بتنظيف وفحص حساس TMAP واختبار تسريب مبرد الهواء Intercooler قبل فك التيربو.",
+    "primaryCodes": [
+      "00102",
+      "03004"
+    ],
+    "secondaryConsequenceCodes": [
+      "03088",
+      "00105"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. نظف حساس TMAP وتحقق من تطابق قراءته مع الضغط الجوي عند التوقف.",
+      "2. اضغط دائرة الهواء والإنتركولر لاكتشاف أي ثقب أو خرطوم مفكوك.",
+      "3. تأكد من إغلاق صمام EGR بالكامل عند التسارع."
+    ],
+    "requiredMeasurementsAr": [
+      "قراءة Boost عند التوقف مقابل الضغط الجوي",
+      "نتيجة اختبار ضغط الإنتركولر"
+    ],
+    "confidence": "SUPPORTED_HYPOTHESIS",
+    "severity": "HIGH",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "ruleId": "RULE_GEARBOX_AIR_CLUTCH",
+    "titleAr": "ترابط أعطال التعشيق والدبرياج في قير ZF TipMatic",
+    "titleEn": "ZF Gearbox Shift & Clutch Actuation Fault",
+    "category": "GEARBOX",
+    "condition": {
+      "requiredModuleCodes": [
+        "TCU"
+      ],
+      "requiredFaultCodes": [
+        "03190",
+        "03192"
+      ],
+      "minMatchingCodes": 2,
+      "requiredFmis": [],
+      "requiresVerifiedSharedCircuit": false,
+      "sharedCircuitId": null
+    },
+    "rootCauseAr": "فشل التعشيق المتزامن مع خطأ الدبرياج غالباً ناتج عن هبوط ضغط الهواء لدائرة القير أو تآكل طقم/مشغل الدبرياج.",
+    "explanationAr": "فشل الدبرياج في الفصل الكامل يمنع تعشيق الغيارات (03190). افحص ضغط الهواء ومشغل الدبرياج قبل فك الميكاترونيك.",
+    "primaryCodes": [
+      "03192"
+    ],
+    "secondaryConsequenceCodes": [
+      "03190"
+    ],
+    "lowCostChecksFirstAr": [
+      "1. قس ضغط الهواء الواصل لدائرة القير (يجب ≥ 8.5 بار) وصرف الماء من الخزانات.",
+      "2. تحقق من عدم وجود تسريب هواء من مشغل الدبرياج.",
+      "3. راقب قيمة شوط الدبرياج في Live Data."
+    ],
+    "requiredMeasurementsAr": [
+      "ضغط هواء القير (bar)",
+      "قيمة شوط الدبرياج (mm)"
+    ],
+    "confidence": "SUPPORTED_HYPOTHESIS",
+    "severity": "HIGH",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  }
+]

@@ -1,0 +1,122 @@
+package com.example.data.local
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Transaction
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface ManDiagnosticDao {
+
+    // Workshop Trucks
+    @Query("SELECT * FROM workshop_trucks ORDER BY createdAtMillis DESC")
+    fun observeAllTrucks(): Flow<List<WorkshopTruckEntity>>
+
+    @Query("SELECT * FROM workshop_trucks ORDER BY createdAtMillis DESC")
+    suspend fun getAllTrucksOnce(): List<WorkshopTruckEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTruck(truck: WorkshopTruckEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTrucks(trucks: List<WorkshopTruckEntity>)
+
+    @Query("DELETE FROM workshop_trucks WHERE id = :id")
+    suspend fun deleteTruck(id: String)
+
+    // Diagnostic Sessions
+    @Query("SELECT * FROM diagnostic_sessions ORDER BY sessionDateMillis DESC")
+    fun observeAllSessions(): Flow<List<DiagnosticSessionEntity>>
+
+    @Query("SELECT * FROM diagnostic_sessions WHERE truckRecordId = :truckId ORDER BY sessionDateMillis DESC")
+    fun observeSessionsForTruck(truckId: String): Flow<List<DiagnosticSessionEntity>>
+
+    @Query("SELECT * FROM diagnostic_sessions ORDER BY sessionDateMillis DESC")
+    suspend fun getAllSessionsOnce(): List<DiagnosticSessionEntity>
+
+    @Query("SELECT * FROM diagnostic_sessions WHERE isDraft = 1 ORDER BY sessionDateMillis DESC LIMIT 1")
+    suspend fun getLatestDraftSession(): DiagnosticSessionEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSession(session: DiagnosticSessionEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSessions(sessions: List<DiagnosticSessionEntity>)
+
+    @Query("DELETE FROM diagnostic_sessions WHERE id = :id")
+    suspend fun deleteSession(id: String)
+
+    // Workshop Knowledge Base (isolated from OEM KB)
+    @Query("SELECT * FROM workshop_knowledge ORDER BY createdAtMillis DESC")
+    fun observeAllWorkshopNotes(): Flow<List<WorkshopKnowledgeEntity>>
+
+    @Query("SELECT * FROM workshop_knowledge ORDER BY createdAtMillis DESC")
+    suspend fun getAllWorkshopNotesOnce(): List<WorkshopKnowledgeEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertWorkshopNote(note: WorkshopKnowledgeEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertWorkshopNotes(notes: List<WorkshopKnowledgeEntity>)
+
+    @Query("DELETE FROM workshop_knowledge WHERE id = :id")
+    suspend fun deleteWorkshopNote(id: String)
+
+    // Technical Documents (Imported PDF / CSV / DBC / JSON)
+    @Query("SELECT * FROM technical_documents ORDER BY importedAtMillis DESC")
+    fun observeAllDocuments(): Flow<List<TechnicalDocumentEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDocument(doc: TechnicalDocumentEntity)
+
+    @Query("DELETE FROM technical_documents WHERE id = :id")
+    suspend fun deleteDocument(id: String)
+
+    // Installed Knowledge Packs
+    @Query("SELECT * FROM installed_knowledge_packs ORDER BY installedAtMillis DESC")
+    fun observeInstalledPacks(): Flow<List<InstalledPackEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPack(pack: InstalledPackEntity)
+
+    @Query("UPDATE installed_knowledge_packs SET isActive = 0")
+    suspend fun deactivateAllPacks()
+
+    @Transaction
+    suspend fun activatePackAtomically(pack: InstalledPackEntity) {
+        deactivateAllPacks()
+        upsertPack(pack.copy(isActive = true))
+    }
+
+    // FTS4 Index Management
+    @Query("DELETE FROM kb_search_fts")
+    suspend fun clearSearchIndex()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSearchEntries(entries: List<KbSearchFtsEntity>)
+
+    @Query("SELECT * FROM kb_search_fts WHERE kb_search_fts MATCH :ftsQuery LIMIT :limit")
+    suspend fun querySearchFts(ftsQuery: String, limit: Int = 40): List<KbSearchFtsEntity>
+
+    @Transaction
+    suspend fun rebuildSearchIndex(entries: List<KbSearchFtsEntity>) {
+        clearSearchIndex()
+        if (entries.isNotEmpty()) {
+            insertSearchEntries(entries)
+        }
+    }
+
+    // Atomic Backup Restore (Preserves/Restores User Data Safely)
+    @Transaction
+    suspend fun restoreFullBackupAtomically(
+        trucks: List<WorkshopTruckEntity>,
+        sessions: List<DiagnosticSessionEntity>,
+        notes: List<WorkshopKnowledgeEntity>
+    ) {
+        if (trucks.isNotEmpty()) upsertTrucks(trucks)
+        if (sessions.isNotEmpty()) upsertSessions(sessions)
+        if (notes.isNotEmpty()) upsertWorkshopNotes(notes)
+    }
+}

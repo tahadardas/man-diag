@@ -1,0 +1,1466 @@
+[
+  {
+    "id": "fc_edc_03776",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03776",
+      "fmi": 1,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "انخفاض ضغط مسطرة الوقود (Rail Pressure Too Low)",
+    "titleEn": "Rail Pressure Control Deviation — Pressure Too Low",
+    "descriptionAr": "فشل نظام Common Rail في الوصول لضغط المسطرة المطلوب أو تثبيته؛ قد يكون ثانوياً نتيجة ضعف التغذية المنخفضة أو تسريب داخلي.",
+    "fmiNotesAr": "FMI 1 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "CRITICAL",
+    "symptomsAr": [
+      "صعوبة أو عدم تشغيل المحرك",
+      "انطفاء المحرك تحت الحمل",
+      "ضعف عزم شديد وإضاءة لمبة EDC الحمراء"
+    ],
+    "possibleCausesAr": [
+      "انسداد فلاتر الوقود أو سحب هواء في دائرة الضغط المنخفض",
+      "تسريب راجع زائد من أحد البخاخات",
+      "انفتاح وتعليق صمام أمان المسطرة الميكانيكي PRV",
+      "عطل وحدة معايرة الوقود MProp أو ضعف مضخة CP3"
+    ],
+    "relatedSensorIds": [
+      "sens_rail_pressure",
+      "sens_low_fuel_press"
+    ],
+    "relatedComponentNamesAr": [
+      "مسطرة الوقود Common Rail",
+      "صمام الأمان PRV",
+      "وحدة MProp",
+      "البخاخات"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "افحص ضغط الوقود المنخفض SPN 00094 وفلاتر الديزل وتنفيس الهواء أولاً.",
+      "تحقق من عدم تسريب صمام الأمان PRV الميكانيكي على طرف المسطرة.",
+      "أجرِ اختبار قياس الراجع للبخاخات الـ 6.",
+      "افحص وحدة MProp وضفيرة حساس ضغط المسطرة (5V / GND / Signal)."
+    ],
+    "expectedValuesAr": [
+      "ضغط سلو: 320–480 بار",
+      "حساس المسطرة بدون ضغط: ~0.5V",
+      "ضغط التغذية المنخفض: 5–7 بار"
+    ],
+    "possibleRepairsAr": [
+      "استبدال فلاتر الوقود وإزالة الهواء",
+      "استبدال صمام PRV المفتوح",
+      "إصلاح أو استبدال البخاخ المسرب للراجع",
+      "استبدال وحدة MProp"
+    ],
+    "postRepairVerificationAr": [
+      "مسح الأعطال ومراقبة تطابق Rail Pressure المطلوب والفعلي تحت الحمل الكامل."
+    ],
+    "relatedFaultCodes": [
+      "03779",
+      "00094",
+      "00190"
+    ],
+    "sharedCircuitTag": "SENSOR_5V_BUS",
+    "diagnosticTreeId": "tree_rail_pressure",
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_03779",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03779",
+      "fmi": 10,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "تسريب في دائرة الضغط العالي للمسطرة (تعويض الكمية)",
+    "titleEn": "Rail Pressure — Leakage Due To Quantity Compensation",
+    "descriptionAr": "تجاوز تعويض كمية الوقود عبر MProp الحد الآمن (عادة >130–180 mg/stroke في D20/D26) مما يثبت وجود تسريب في جانب الضغط العالي.",
+    "fmiNotesAr": "FMI 10 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "CRITICAL",
+    "symptomsAr": [
+      "وميض لمبة التوقف الحمراء STOP",
+      "توقف المحرك تلقائياً لحماية السلامة ومنع الحريق"
+    ],
+    "possibleCausesAr": [
+      "تسريب راجع مرتفع جداً من بخاخ أو أكثر",
+      "فتح صمام الأمان PRV وتفريغ الضغط للراجع",
+      "تسريب خارجي في مواسير الضغط العالي أو وصلات البخاخات داخل الرأس"
+    ],
+    "relatedSensorIds": [
+      "sens_rail_pressure"
+    ],
+    "relatedComponentNamesAr": [
+      "صمام الأمان PRV",
+      "البخاخات",
+      "مواسير الضغط العالي"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "افحص بصرياً وجود تسريب ديزل خارجي حول المسطرة والمواسير.",
+      "افصل لي الراجع لصمام الأمان PRV وتحقق من خروجه أثناء التشغيل (يجب أن يكون جافاً تماماً).",
+      "نفذ اختبار كاسات الراجع للبخاخات."
+    ],
+    "expectedValuesAr": [
+      "راجع صمام PRV عند التشغيل الطبيعي: 0 قطرة"
+    ],
+    "possibleRepairsAr": [
+      "استبدال صمام PRV (صمام يستخدم لمرة واحدة عند تلفه)",
+      "استبدال البخاخات التالفة أو حلقات منع التسرب النحاسية"
+    ],
+    "postRepairVerificationAr": [
+      "تجربة طريق تحت حمل عالٍ والتأكد من عدم عودة الكود 03779."
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "00094"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": "tree_rail_pressure",
+    "sourceRefs": [
+      "SRC_MAN_D20_D26_SPEC",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_00094",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00094",
+      "fmi": 1,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "خلل ضغط تغذية الوقود المنخفض (Fuel Supply Pressure)",
+    "titleEn": "Fuel Delivery / Supply Pressure Low",
+    "descriptionAr": "انخفاض أو عدم استقرار ضغط الوقود في الدائرة المنخفضة بين الخزان/الفلاتر ومضخة الضغط العالي.",
+    "fmiNotesAr": "FMI 1 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "تقطيع المحرك عند التسارع",
+      "ظهور كود 03776 كعطل تابع",
+      "صعوبة التشغيل صباحاً"
+    ],
+    "possibleCausesAr": [
+      "انسداد فلتر الوقود الأولي أو الرئيسي",
+      "دخول هواء من لي السحب أو طرمبة التحضير اليدوية",
+      "ضعف مضخة التغذية التروسية",
+      "عطل حساس ضغط الوقود المنخفض"
+    ],
+    "relatedSensorIds": [
+      "sens_low_fuel_press"
+    ],
+    "relatedComponentNamesAr": [
+      "فلاتر الوقود",
+      "مضخة التغذية المنخفضة",
+      "طرمبة التحضير"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "استبدل فلاتر الوقود ونظف مصفاة الخزان.",
+      "افحص وجود فقاعات هواء في خط الوقود الشفاف.",
+      "قس الضغط بساعة ميكانيكية وقارنه بقراءة الحساس."
+    ],
+    "expectedValuesAr": [
+      "ضغط تغذية طبيعي: 4.5 – 7.5 بار"
+    ],
+    "possibleRepairsAr": [
+      "تبديل الفلاتر",
+      "إحكام وصلات خط السحب",
+      "تبديل مضخة التغذية المنخفضة"
+    ],
+    "postRepairVerificationAr": [
+      "ثبات الضغط المنخفض تحت الحمل الكامل وزوال 00094 و03776."
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": "tree_rail_pressure",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_00100",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00100",
+      "fmi": 1,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "انخفاض أو خلل إشارة ضغط زيت المحرك",
+    "titleEn": "Engine Oil Pressure Fault / Low Pressure",
+    "descriptionAr": "قراءة غير طبيعية أو انخفاض خطير في ضغط زيت المحرك؛ يجب التحقق الميكانيكي فوراً قبل استمرار التشغيل.",
+    "fmiNotesAr": "FMI 1 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "CRITICAL",
+    "symptomsAr": [
+      "إضاءة تحذير ضغط الزيت الأحمر وصوت الجرس",
+      "خطر تلف الكرنك والسبائك إن كان الانخفاض حقيقياً"
+    ],
+    "possibleCausesAr": [
+      "نقص مستوى الزيت أو تلوثه بالديزل",
+      "انسداد فلتر الزيت أو ضعف طرمبة الزيت",
+      "عطل حساس ضغط الزيت أو تسرب زيت داخل فيشة EDC",
+      "انقطاع خط 5V المرجعي"
+    ],
+    "relatedSensorIds": [
+      "sens_oil_pressure"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس ضغط الزيت",
+      "فلتر وطرمبة الزيت",
+      "فيشة EDC"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "أوقف المحرك فوراً وافحص مستوى ولزوجة الزيت بالمقاس اليدوي.",
+      "ركب ساعة ضغط زيت ميكانيكية مستقلة للتحقق من الضغط الحقيقي.",
+      "افحص فيشة حساس الزيت وفيش EDC للتأكد من عدم هجرة الزيت."
+    ],
+    "expectedValuesAr": [
+      "سلو ساخن: 1.5–2.8 بار",
+      "دوران عالٍ: 3.8–5.5 بار"
+    ],
+    "possibleRepairsAr": [
+      "تغيير الزيت والفلتر",
+      "تبديل حساس ضغط الزيت (51.27421-0246 / 0262)",
+      "تنظيف الضفيرة أو إصلاح طرمبة الزيت"
+    ],
+    "postRepairVerificationAr": [
+      "تطابق القراءة الإلكترونية مع الساعة الميكانيكية."
+    ],
+    "relatedFaultCodes": [
+      "03082"
+    ],
+    "sharedCircuitTag": "SENSOR_5V_BUS",
+    "diagnosticTreeId": "tree_oil_pressure",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_03082",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03082",
+      "fmi": 2,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "عدم معقولية حساس ضغط زيت المحرك (Plausibility)",
+    "titleEn": "Oil Pressure Sensor Plausibility Error",
+    "descriptionAr": "الحساس يقرأ ضغطاً غير منطقي (مثل >500 mbar والمحرك متوقف تماماً، أو قراءة ثابتة لا تتغير مع تغير RPM).",
+    "fmiNotesAr": "FMI 2 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "إضاءة لمبة EDC مع بقاء ضغط الزيت الميكانيكي سليماً"
+    ],
+    "possibleCausesAr": [
+      "تلف حساس ضغط الزيت داخلياً (انزياح الصفر)",
+      "هجرة زيت المحرك داخل فيش EDC7C32 مما يسبب قراءات شبحية",
+      "قصر جزئي في الضفيرة أو ضعف أرضي الحساس"
+    ],
+    "relatedSensorIds": [
+      "sens_oil_pressure"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس ضغط الزيت",
+      "فيش EDC7C32"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "افتح الكونتاك والمحرك متوقف وراقب قراءة ضغط الزيت (يجب أن تكون 0.0 بار).",
+      "افحص فيشة الحساس وفيش EDC7C32 من وجود زيت محرك.",
+      "قس جهد الإشارة على الحساس (يجب أن يكون ~0.5V عند الصفر)."
+    ],
+    "expectedValuesAr": [
+      "المحرك متوقف: 0.0 بار (~0.5V)"
+    ],
+    "possibleRepairsAr": [
+      "استبدال حساس ضغط الزيت وتنظيف فيش الضفيرة من الزيت"
+    ],
+    "postRepairVerificationAr": [
+      "قراءة 0.0 بار عند التوقف وتصاعد سلس مع التشغيل."
+    ],
+    "relatedFaultCodes": [
+      "00100"
+    ],
+    "sharedCircuitTag": "SENSOR_5V_BUS",
+    "diagnosticTreeId": "tree_oil_pressure",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_00102",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00102",
+      "fmi": 2,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "خلل ضغط التيربو بعد مبرد الهواء (Boost Pressure)",
+    "titleEn": "Charge Air / Boost Pressure After Intercooler",
+    "descriptionAr": "انحراف ضغط هواء السحب عن المطلوب أو خروج إشارة حساس الضغط (MAP/TMAP) عن النطاق.",
+    "fmiNotesAr": "FMI 2 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "ضعف عزم واضح خاصة في الطلوع",
+      "دخان أسود",
+      "زيادة استهلاك الديزل"
+    ],
+    "possibleCausesAr": [
+      "اتساخ وانسداد حساس TMAP بالزيت والسخام",
+      "تشقق خراطيم الهواء أو ثقب في مبرد Intercooler",
+      "تيبس مشغل التيربو VGT أو تسريب صمام Wastegate",
+      "خلل في تغذية 5V أو ضفيرة الحساس"
+    ],
+    "relatedSensorIds": [
+      "sens_boost_tmap",
+      "sens_vgt_pos"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس TMAP",
+      "مبرد الهواء Intercooler",
+      "التيربو ومشغل VGT"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "فك حساس التيربو ونظف رأسه برفق (دون هواء مضغوط شديد).",
+      "قارن قراءة Boost مع الضغط الجوي والمحرك متوقف.",
+      "اختبر دائرة هواء السحب والإنتركولر بضغط هواء (Smoke/Pressure Test) لاكتشاف التسريب."
+    ],
+    "expectedValuesAr": [
+      "المحرك متوقف: ≈ 1.0 بار مطلق (يطابق الضغط الجوي ±50 mbar)"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح خراطيم الإنتركولر",
+      "تبديل حساس TMAP (51.27421-0180/0216)",
+      "صيانة التيربو/VGT"
+    ],
+    "postRepairVerificationAr": [
+      "تطابق ضغط التيربو الفعلي مع المطلوب أثناء اختبار الطريق."
+    ],
+    "relatedFaultCodes": [
+      "00105",
+      "03088"
+    ],
+    "sharedCircuitTag": "SENSOR_5V_BUS",
+    "diagnosticTreeId": "tree_boost_pressure",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_00105",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00105",
+      "fmi": 3,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "خلل حساس حرارة هواء السحب (Charge Air Temp)",
+    "titleEn": "Charge Air Temperature Sensor Fault",
+    "descriptionAr": "قراءة غير طبيعية أو قطع/قصر في دائرة حرارة هواء السحب المدمجة بحساس TMAP.",
+    "fmiNotesAr": "FMI 3 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "MEDIUM",
+    "symptomsAr": [
+      "ضعف طفيف بالعزم",
+      "إضاءة لمبة EDC الصفراء"
+    ],
+    "possibleCausesAr": [
+      "فصل أو تآكل فيشة حساس TMAP",
+      "تلف مقاومة NTC داخل الحساس",
+      "قطع سلك الطرف 2 في الضفيرة"
+    ],
+    "relatedSensorIds": [
+      "sens_boost_tmap"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس TMAP (الطرف 2)"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "افحص الفيشة والأسلاك عند مشعب السحب.",
+      "قارن حرارة هواء السحب مع حرارة الجو صباحاً قبل التشغيل."
+    ],
+    "expectedValuesAr": [
+      "تطابق حرارة الجو عند المحرك البارد"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح الفيشة أو استبدال حساس TMAP"
+    ],
+    "postRepairVerificationAr": [
+      "عودة القراءة لدرجة حرارة منطقية وزوال الكود."
+    ],
+    "relatedFaultCodes": [
+      "00102"
+    ],
+    "sharedCircuitTag": "SENSOR_5V_BUS",
+    "diagnosticTreeId": "tree_boost_pressure",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_00110",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00110",
+      "fmi": 3,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "خلل حرارة سائل تبريد المحرك (ECT)",
+    "titleEn": "Engine Coolant Temperature Fault",
+    "descriptionAr": "إما ارتفاع حقيقي في حرارة المحرك (FMI 0/16) أو قطع/قصر كهربائي في حساس الحرارة (FMI 3/4).",
+    "fmiNotesAr": "FMI 3 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "عمل المروحة بأقصى سرعة دائماً",
+      "صعوبة التشغيل البارد",
+      "تقييد العزم وتعطل الريتاردر"
+    ],
+    "possibleCausesAr": [
+      "نقص مياه التبريد أو تعليق الثرموستات أو تلف كلتش المروحة",
+      "تلف حساس ECT أو قطع/قصر الضفيرة",
+      "تراكم زيت في فيشة EDC"
+    ],
+    "relatedSensorIds": [
+      "sens_coolant_temp"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس حرارة المياه 51.27421-0190",
+      "الثرموستات",
+      "مروحة التبريد"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "فرق بين ارتفاع الحرارة الفعلي (FMI 0) وقطع/قصر السلك (FMI 3/4).",
+      "قس حرارة المحرك بترمومتر ليزر خارجي.",
+      "افصل الفيشة وقس Pull-up 5V ومقاومة NTC للحساس."
+    ],
+    "expectedValuesAr": [
+      "20°C ≈ 2200–2800Ω (~3.2V)",
+      "80°C ≈ 270–380Ω (~1.1V)"
+    ],
+    "possibleRepairsAr": [
+      "تبديل حساس الحرارة",
+      "إصلاح دائرة التبريد أو الثرموستات"
+    ],
+    "postRepairVerificationAr": [
+      "قراءة حرارة تشغيل مستقرة 82–90°C."
+    ],
+    "relatedFaultCodes": [
+      "00111"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": "tree_coolant_temp",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_00190",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00190",
+      "fmi": 2,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "خلل إشارة سرعة دوران المحرك (حساس الكرنك RPM)",
+    "titleEn": "Engine Speed / Crankshaft Sensor Signal Fault",
+    "descriptionAr": "تقطع أو انعدام أو عدم تزامن إشارة حساس الكرنك (قد يُسجل أحياناً كعطل ثانوي عند انطفاء المحرك المفاجئ بسبب نقص الوقود).",
+    "fmiNotesAr": "FMI 2 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "تأخر التشغيل أو عدم التشغيل",
+      "توقف المحرك المفاجئ",
+      "سقوط مؤشر RPM للصفر"
+    ],
+    "possibleCausesAr": [
+      "تراكم رايش حديد على رأس حساس الكرنك أو اتساع الخلوص",
+      "تلف ملف الحساس أو انقطاع سلكه",
+      "انطفاء مفاجئ بسبب كود وقود 03776"
+    ],
+    "relatedSensorIds": [
+      "sens_crank_rpm",
+      "sens_cam_phase"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس الكرنك",
+      "ترس الحدافة",
+      "حساس الكامات"
+    ],
+    "relatedDiagramIds": [
+      "diag_edc7_power"
+    ],
+    "diagnosticStepsAr": [
+      "تحقق إن كان مصحوباً بـ 03776 (فقد يكون ثانوياً).",
+      "فك الحساس ونظفه وافحص مقاومته (750–1100Ω) وجهد AC أثناء التدوير.",
+      "افحص الإشارة بالأوسيلوسكوب للتأكد من انتظام أسنان الحدافة."
+    ],
+    "expectedValuesAr": [
+      "مقاومة حثية: ~750–1100 Ω",
+      "إشارة جيبية منتظمة أثناء التدوير"
+    ],
+    "possibleRepairsAr": [
+      "تنظيف وضبط خلوص الحساس",
+      "استبدال حساس الكرنك وإصلاح الضفيرة"
+    ],
+    "postRepairVerificationAr": [
+      "تشغيل فوري وقراءة RPM ثابتة دون تقطع."
+    ],
+    "relatedFaultCodes": [
+      "03776"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": "tree_no_start",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_ffr_03063",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "FFR",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03063",
+      "fmi": 9,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "FFR",
+    "titleAr": "انقطاع رسالة CAN للمحرك EEC1 (فقدان اتصال T-CAN)",
+    "titleEn": "CAN Message EEC1 Missing / Timeout (EDC–FFR/ZBR)",
+    "descriptionAr": "توقفت وحدة FFR أو ZBR عن استقبال رسائل سرعة وعزم المحرك EEC1 من وحدة EDC عبر شبكة T-CAN.",
+    "fmiNotesAr": "FMI 9 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "CRITICAL",
+    "symptomsAr": [
+      "عدم تشغيل المحرك (No Crank / No Start)",
+      "ظهور رسالة Limited Functions",
+      "فقدان الاتصال مع EDC على جهاز الفحص"
+    ],
+    "possibleCausesAr": [
+      "انقطاع تغذية EDC (+30 أو KL15 على B36 أو ريليه K171)",
+      "قطع أو قصر في أسلاك T-CAN بين الكابينة والمحرك",
+      "تآكل فيش الشاصي قرب القير",
+      "تلف مقاومة النهاية 120Ω"
+    ],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [
+      "شبكة T-CAN",
+      "وحدة EDC7/17",
+      "وحدة FFR/PTM",
+      "ريليه K171"
+    ],
+    "relatedDiagramIds": [
+      "diag_can_topology",
+      "diag_edc7_power",
+      "diag_ffr_zbr_gateway"
+    ],
+    "diagnosticStepsAr": [
+      "تحقق أولاً من قدرة جهاز الفحص على مخاطبة EDC مباشرة.",
+      "افحص فيوزات وريليه EDC وطرف الكونتاك B36 و+30 (A01/A07/A12/A13).",
+      "افصل البطارية بالكامل وقس مقاومة T-CAN بين CAN-H وCAN-L (يجب أن تكون 60 Ω)."
+    ],
+    "expectedValuesAr": [
+      "مقاومة T-CAN بدون بطارية: 60 Ω ± 5%",
+      "جهد CAN-H ~2.7V / CAN-L ~2.3V مع الكونتاك ON"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح قطع أسلاك T-CAN المجدولة",
+      "تبديل ريليه K171 أو فيوز التغذية",
+      "تنظيف فيش ربط الكابينة بالشاصي"
+    ],
+    "postRepairVerificationAr": [
+      "عودة اتصال جميع الوحدات على T-CAN وزوال 03063."
+    ],
+    "relatedFaultCodes": [
+      "03088",
+      "03004"
+    ],
+    "sharedCircuitTag": "T_CAN_BACKBONE",
+    "diagnosticTreeId": "tree_can_bus",
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_ISO_11898"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_edc_03004",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03004",
+      "fmi": 7,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "انحراف نظام التحكم بصمام EGR / عطل استجابة مشغل",
+    "titleEn": "EGR Control Deviation / Actuator Feedback Fault",
+    "descriptionAr": "انحراف بين الوضعية المطلوبة والفعلية لصمام إعادة تدوير العادم EGR أو خطأ مراقبة داخلية للمشغل.",
+    "fmiNotesAr": "FMI 7 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "MEDIUM",
+    "symptomsAr": [
+      "ضعف عزم أو دخان",
+      "إضاءة لمبة EDC الصفراء"
+    ],
+    "possibleCausesAr": [
+      "تيبس ميكانيكي في صمام EGR بسبب السخام",
+      "انخفاض ضغط الهواء المغذي لأسطوانة EGR الهوائية",
+      "عطل حساس وضعية صمام EGR"
+    ],
+    "relatedSensorIds": [
+      "sens_boost_tmap"
+    ],
+    "relatedComponentNamesAr": [
+      "صمام EGR",
+      "حساس وضعية EGR",
+      "صمام الهواء النسبي"
+    ],
+    "relatedDiagramIds": [
+      "diag_can_topology"
+    ],
+    "diagnosticStepsAr": [
+      "اختبر حركة صمام EGR باستخدام اختبار المشغلات (Actuator Test).",
+      "تحقق من وصول هواء التشغيل ونظافة الصمام."
+    ],
+    "expectedValuesAr": [
+      "حركة سلسة دون تعليق"
+    ],
+    "possibleRepairsAr": [
+      "تنظيف أو استبدال صمام EGR وصمام التحكم الهوائي"
+    ],
+    "postRepairVerificationAr": [
+      "نجاح اختبار المشغل وعدم عودة الكود."
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "03088"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "fc_edc_03088",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03088",
+      "fmi": 2,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "عدم تطابق أو انحراف ضغط التيربو / معقولية شبكة",
+    "titleEn": "Charge Pressure Deviation / Plausibility Fault",
+    "descriptionAr": "انحراف ضغط الشحن الفعلي عن الخريطة المتوقعة من العقل أو تضارب قراءات الحساسات.",
+    "fmiNotesAr": "FMI 2 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "دخول المحرك وضع حماية العزم",
+      "استجابة بطيئة للتيربو"
+    ],
+    "possibleCausesAr": [
+      "تسريب هواء من الإنتركولر أو الخراطيم",
+      "عطل حساس ضغط التيربو TMAP",
+      "عطل مشغل التيربو VGT أو صمام التحكم"
+    ],
+    "relatedSensorIds": [
+      "sens_boost_tmap",
+      "sens_vgt_pos"
+    ],
+    "relatedComponentNamesAr": [
+      "التيربو",
+      "مبرد Intercooler",
+      "حساس TMAP"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "اختبر إحكام دائرة الهواء بالضغط.",
+      "قارن المطلوب مع الفعلي في Live Data أثناء السير."
+    ],
+    "expectedValuesAr": [
+      "فارق ضغط الشحن المطلوب/الفعلي < 150 mbar"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح تسريب الهواء أو صيانة التيربو"
+    ],
+    "postRepairVerificationAr": [
+      "استعادة العزم الكامل وتطابق الضغطين."
+    ],
+    "relatedFaultCodes": [
+      "00102",
+      "00105"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": "tree_boost_pressure",
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "fc_zbr_00171",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "ZBR",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00171",
+      "fmi": 3,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "ZBR",
+    "titleAr": "خلل حساس درجة الحرارة الخارجية (Ambient Temp)",
+    "titleEn": "Ambient Air Temperature Sensor Circuit Fault",
+    "descriptionAr": "قطع أو قصر في دائرة حساس الحرارة الخارجية المتصل بـ ZBR2.",
+    "fmiNotesAr": "FMI 3 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "LOW",
+    "symptomsAr": [
+      "قراءة حرارة شاذة على الشاشة (-40°C)",
+      "تأثر عمل التكييف أو نظام SCR"
+    ],
+    "possibleCausesAr": [
+      "تلف سلك الحساس خلف الصدام الأمامي",
+      "تأكسد الفيشة بالماء والأملاح",
+      "تلف الحساس NTC"
+    ],
+    "relatedSensorIds": [
+      "sens_ambient_temp"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس الحرارة الخارجية",
+      "ZBR2"
+    ],
+    "relatedDiagramIds": [
+      "diag_ffr_zbr_gateway"
+    ],
+    "diagnosticStepsAr": [
+      "افحص الفيشة خلف الصدام الأمامي.",
+      "قس مقاومة NTC بعد فصل الفيشة."
+    ],
+    "expectedValuesAr": [
+      "قراءة مطابقة لحرارة الجو المحيط"
+    ],
+    "possibleRepairsAr": [
+      "تنظيف الفيشة أو تبديل الحساس"
+    ],
+    "postRepairVerificationAr": [
+      "ظهور درجة الحرارة الصحيحة على لوحة العدادات."
+    ],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_ecas_03100",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "ECAS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03100",
+      "fmi": 5,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "ECAS",
+    "titleAr": "خلل دائرة حساس ارتفاع المحور / التعليق الهوائي ECAS",
+    "titleEn": "ECAS Axle Level Sensor Circuit / Calibration Fault",
+    "descriptionAr": "قطع أو قصر في حساس ارتفاع المحور الخلفي/الأمامي أو فقدان مرجع المعايرة في وحدة ECAS.",
+    "fmiNotesAr": "FMI 5 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "MEDIUM",
+    "symptomsAr": [
+      "عدم استواء ارتفاع الشاحنة",
+      "إضاءة تحذير التعليق الهوائي",
+      "رفض التحكم اليدوي بالارتفاع"
+    ],
+    "possibleCausesAr": [
+      "كسر ذراع حساس الارتفاع الميكانيكي",
+      "قطع أو تآكل سلك الحساس أسفل الشاصي",
+      "تلف ملف حساس الارتفاع WABCO"
+    ],
+    "relatedSensorIds": [
+      "sens_ecas_height"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس ارتفاع ECAS",
+      "صمامات الوسائد الهوائية"
+    ],
+    "relatedDiagramIds": [
+      "diag_ebs_ecas"
+    ],
+    "diagnosticStepsAr": [
+      "افحص الذراع الميكانيكي وسلك الحساس عند المحور.",
+      "قس مقاومة الحساس الحثي (100–140Ω) بعد فصل الفيشة.",
+      "أجرِ معايرة ارتفاع ECAS بعد الإصلاح."
+    ],
+    "expectedValuesAr": [
+      "مقاومة ملف حثي WABCO: ~100–140 Ω"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح الذراع أو السلك أو تبديل حساس الارتفاع وإعادة المعايرة"
+    ],
+    "postRepairVerificationAr": [
+      "استجابة سلسة للرفع والخفض واستواء الشاصي."
+    ],
+    "relatedFaultCodes": [
+      "03200"
+    ],
+    "sharedCircuitTag": "ECAS_LEVEL",
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "fc_ebs_03200",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EBS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03200",
+      "fmi": 9,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EBS",
+    "titleAr": "خطأ تبادل بيانات بين نظام الفرامل EBS وECAS/ZBR",
+    "titleEn": "EBS / ECAS Inter-Module Communication Error",
+    "descriptionAr": "تعطل تبادل الإشارات الوظيفية عبر T-CAN بين وحدة الفرامل EBS5 ووحدة التعليق ECAS أو الكمبيوتر المركزي.",
+    "fmiNotesAr": "FMI 9 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "إضاءة تحذير EBS وECAS معاً",
+      "توقف وظائف مساعدة التوازن"
+    ],
+    "possibleCausesAr": [
+      "خلل في شبكة T-CAN",
+      "انقطاع تغذية وحدة ECAS أو EBS",
+      "تآكل فيشة المقطورة ISO 11992 المسببة لتشويش الشبكة"
+    ],
+    "relatedSensorIds": [
+      "sens_abs_wheel",
+      "sens_brake_wear"
+    ],
+    "relatedComponentNamesAr": [
+      "EBS5",
+      "ECAS",
+      "شبكة T-CAN"
+    ],
+    "relatedDiagramIds": [
+      "diag_ebs_ecas",
+      "diag_can_topology"
+    ],
+    "diagnosticStepsAr": [
+      "افصل كابل المقطورة وجرب هل يزول التشويش.",
+      "افحص فيوزات EBS وECAS ومقاومة T-CAN (60Ω بدون بطارية)."
+    ],
+    "expectedValuesAr": [
+      "مقاومة T-CAN: 60 Ω"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح ضفيرة T-CAN أو فيوزات التغذية"
+    ],
+    "postRepairVerificationAr": [
+      "خلو EBS وECAS من الأعطال بعد اختبار قيادة آمن."
+    ],
+    "relatedFaultCodes": [
+      "03100",
+      "03063"
+    ],
+    "sharedCircuitTag": "T_CAN_BACKBONE",
+    "diagnosticTreeId": "tree_can_bus",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "fc_ebs_00789",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EBS",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00789",
+      "fmi": 5,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EBS",
+    "titleAr": "خلل حساس سرعة العجلة الأمامية اليسرى ABS",
+    "titleEn": "Wheel Speed Sensor Axle 1 Left Fault",
+    "descriptionAr": "قطع سلك أو اتساع الخلوص الهوائي أو تلف حساس ABS في العجلة الأمامية اليسرى.",
+    "fmiNotesAr": "FMI 5 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "إضاءة لمبة ABS/EBS",
+      "تعطل مانع الانغلاق والانزلاق"
+    ],
+    "possibleCausesAr": [
+      "قطع السلك نتيجة حركة التوجيه المتكررة",
+      "اتساع الخلوص بين الحساس والترس المسنن",
+      "تلف ملف الحساس"
+    ],
+    "relatedSensorIds": [
+      "sens_abs_wheel"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس ABS محور 1 يسار",
+      "الترس المسنن"
+    ],
+    "relatedDiagramIds": [
+      "diag_ebs_ecas"
+    ],
+    "diagnosticStepsAr": [
+      "افحص السلك بصرياً عند المفصل الأمامي.",
+      "قس مقاومة الحساس (1100–1800Ω) واضبط الخلوص برفق."
+    ],
+    "expectedValuesAr": [
+      "المقاومة: 1100–1800 Ω"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح الضفيرة أو استبدال حساس ABS"
+    ],
+    "postRepairVerificationAr": [
+      "تساوي سرعة العجلات الـ 4 في Live Data وزوال اللمبة."
+    ],
+    "relatedFaultCodes": [
+      "00790"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS",
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "fc_ffr_00091",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "FFR",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00091",
+      "fmi": 2,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "FFR",
+    "titleAr": "خلل إشارة حساس دعسة الوقود (Accelerator Pedal)",
+    "titleEn": "Accelerator Pedal Position Sensor Fault",
+    "descriptionAr": "تضارب أو انقطاع بين قناتي حساس دواسة الوقود المتصل بوحدة FFR أو PTM.",
+    "fmiNotesAr": "FMI 2 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "عدم استجابة دعسة الوقود",
+      "ثبات RPM على وضع طوارئ مرتفع"
+    ],
+    "possibleCausesAr": [
+      "تلف حساس الدواسة الداخلي",
+      "دخول ماء أو تآكل في فيشة الدواسة أسفل الأرضية"
+    ],
+    "relatedSensorIds": [
+      "sens_accel_pedal"
+    ],
+    "relatedComponentNamesAr": [
+      "حساس دعسة الوقود",
+      "FFR / PTM"
+    ],
+    "relatedDiagramIds": [
+      "diag_ffr_zbr_gateway"
+    ],
+    "diagnosticStepsAr": [
+      "راقب القناتين 1 و2 في Live Data أثناء الضغط على الدعسة.",
+      "افحص نظافة الفيشة والأسلاك."
+    ],
+    "expectedValuesAr": [
+      "تطابق القناتين بنسبة 0% إلى 100%"
+    ],
+    "possibleRepairsAr": [
+      "تنظيف الفيشة أو تبديل مجموعة دواسة الوقود"
+    ],
+    "postRepairVerificationAr": [
+      "استجابة سلسة للمحرك مع حركة الدعسة."
+    ],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_scr_04094",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "SCR",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "04094",
+      "fmi": 18,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "SCR",
+    "titleAr": "انخفاض كفاءة معالجة أكاسيد النيتروجين NOx / نظام SCR",
+    "titleEn": "NOx Limits Exceeded — Insufficient SCR Conversion",
+    "descriptionAr": "كفاءة تحويل NOx أقل من الحد القانوني في نظام SCR (يورو 5/6)؛ يؤدي إلى تحذير وتقييد عزم تدريجي.",
+    "fmiNotesAr": "FMI 18 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "ظهور تحذير خلل العادم / AdBlue",
+      "تفعيل تقييد عزم المحرك أو حد السرعة"
+    ],
+    "possibleCausesAr": [
+      "تبلور اليوريا وانسداد بخاخ AdBlue (Dosing Valve)",
+      "سائل AdBlue مغشوش أو منتهي الصلاحية",
+      "ضعف ضغط مضخة Denoxtronic",
+      "تلف حساس NOx الخلفي"
+    ],
+    "relatedSensorIds": [
+      "sens_nox",
+      "sens_adblue_quality",
+      "sens_adblue_level"
+    ],
+    "relatedComponentNamesAr": [
+      "مضخة Denoxtronic",
+      "بخاخ اليوريا",
+      "حساس NOx"
+    ],
+    "relatedDiagramIds": [
+      "diag_scr_denox"
+    ],
+    "diagnosticStepsAr": [
+      "اختبر جودة سائل AdBlue بـ Refractometer (يجب 32.5%).",
+      "فك بخاخ اليوريا ونظف التبلور وأجرِ اختبار الكمية (Dosing Quantity Test).",
+      "تحقق من قراءات حساسات NOx قبل وبعد الدبة."
+    ],
+    "expectedValuesAr": [
+      "تركيز AdBlue: 32.5%",
+      "ضغط المضخة الطبيعي: ~9 بار في Denoxtronic 2.2"
+    ],
+    "possibleRepairsAr": [
+      "تنظيف أو تبديل بخاخ اليوريا",
+      "تبديل فلتر وسائل AdBlue",
+      "تبديل حساس NOx التالف"
+    ],
+    "postRepairVerificationAr": [
+      "نجاح اختبار كفاءة SCR وزوال تقييد العزم بعد دورة قيادة."
+    ],
+    "relatedFaultCodes": [
+      "05246"
+    ],
+    "sharedCircuitTag": "EXHAUST_CAN",
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42",
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "fc_scr_05246",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "SCR",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "05246",
+      "fmi": 0,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "SCR",
+    "titleAr": "تفعيل التقييد التنظيمي للعزم/السرعة بسبب نظام SCR",
+    "titleEn": "Aftertreatment SCR Operator Inducement Severity",
+    "descriptionAr": "كود تبعي يظهر نتيجة استمرار عطل نشط في نظام SCR/NOx/AdBlue دون إصلاح؛ لا يُصلح وحده بل بإصلاح العطل الأساسي.",
+    "fmiNotesAr": "FMI 0 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "CRITICAL",
+    "symptomsAr": [
+      "انخفاض حاد في العزم أو تحديد السرعة على 20 كم/س"
+    ],
+    "possibleCausesAr": [
+      "استمرار كود SPN 04094 أو نقص/تلوث AdBlue أو تلف حساس NOx دون إصلاح"
+    ],
+    "relatedSensorIds": [
+      "sens_nox",
+      "sens_adblue_level",
+      "sens_adblue_quality"
+    ],
+    "relatedComponentNamesAr": [
+      "نظام SCR بالكامل"
+    ],
+    "relatedDiagramIds": [
+      "diag_scr_denox"
+    ],
+    "diagnosticStepsAr": [
+      "عالج جميع الأكواد الأولية في SCR/EDC (مثل 04094 أو حساسات NOx) أولاً.",
+      "أجرِ دورة التحقق القياسية بعد الإصلاح لإلغاء التقييد قانونياً."
+    ],
+    "expectedValuesAr": [
+      "لا توجد أعطال نشطة في SCR/NOx"
+    ],
+    "possibleRepairsAr": [
+      "إصلاح العطل الأولي في منظومة SCR"
+    ],
+    "postRepairVerificationAr": [
+      "زوال التقييد تلقائياً بعد إتمام دورة التحقق."
+    ],
+    "relatedFaultCodes": [
+      "04094"
+    ],
+    "sharedCircuitTag": "EXHAUST_CAN",
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_tcu_03190",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "TCU",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03190",
+      "fmi": 7,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "TCU",
+    "titleAr": "فشل تعشيق الغيار أو عدم استجابة مشغل القير ZF",
+    "titleEn": "Gear Engagement Failure / Shift Actuator Fault",
+    "descriptionAr": "عدم وصول أسطوانة التعشيق للوضعية المستهدفة ضمن الزمن المحدد في قير ZF AS-Tronic / TipMatic.",
+    "fmiNotesAr": "FMI 7 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "القير لا يعشق غياراً محدداً أو يعود للحياد N",
+      "ظهور رمز القير باللون الأحمر"
+    ],
+    "possibleCausesAr": [
+      "انخفاض ضغط الهواء المغذي للقير (<7.5 بار) أو وجود ماء/زيت بالهواء",
+      "تآكل النحاسات أو صمامات الميكاترونيك",
+      "انخفاض جهد البطارية تحت 22V"
+    ],
+    "relatedSensorIds": [
+      "sens_gear_pos",
+      "sens_gearbox_input"
+    ],
+    "relatedComponentNamesAr": [
+      "ميكاترونيك ZF",
+      "خط هواء القير"
+    ],
+    "relatedDiagramIds": [
+      "diag_can_topology"
+    ],
+    "diagnosticStepsAr": [
+      "تحقق من ضغط الهواء عند مدخل القير وتفريغ خزانات الهواء من الماء.",
+      "افحص تغذية 24V والأرضي على فيشة TCU."
+    ],
+    "expectedValuesAr": [
+      "ضغط هواء القير: 8.5 – 10 بار",
+      "جهد التغذية ≥ 24V"
+    ],
+    "possibleRepairsAr": [
+      "تغيير فلتر مجفف الهواء وتنظيف صمام التغذية",
+      "صيانة وحدة الميكاترونيك أو القير"
+    ],
+    "postRepairVerificationAr": [
+      "تعشيق سلس لجميع الغيارات 1–12 والخلف."
+    ],
+    "relatedFaultCodes": [
+      "03192"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "fc_tcu_03192",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "TCU",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03192",
+      "fmi": 13,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "TCU",
+    "titleAr": "عطل مشغل الدبرياج أو فشل تعليم نقطة التلامس",
+    "titleEn": "Clutch Actuator Fault / Clutch Teach-In Required",
+    "descriptionAr": "تجاوز زمن فتح/إغلاق الدبرياج أو فشل معايرة شوط الدبرياج في قير TipMatic / AS-Tronic.",
+    "fmiNotesAr": "FMI 13 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "توقف الشاحنة وعدم تعشيق الغيارات",
+      "نتعة عند الانطلاق",
+      "فشل إجراء Clutch Calibration"
+    ],
+    "possibleCausesAr": [
+      "تآكل شديد في قرص الدبرياج أو تلف بليه الدبرياج والشوكة",
+      "تسريب هواء داخلي في مشغل الدبرياج ConAct",
+      "تلف حساس شوط الدبرياج"
+    ],
+    "relatedSensorIds": [
+      "sens_clutch_pos"
+    ],
+    "relatedComponentNamesAr": [
+      "مشغل الدبرياج",
+      "قرص الدبرياج والبليه"
+    ],
+    "relatedDiagramIds": [
+      "diag_can_topology"
+    ],
+    "diagnosticStepsAr": [
+      "تحقق من ضغط الهواء (≥ 9 بار) قبل محاولة التعليم.",
+      "راقب شوط الدبرياج بالمليمتر في Live Data أثناء التشغيل.",
+      "افحص وجود تسريب هواء من فتحة تصريف مشغل الدبرياج."
+    ],
+    "expectedValuesAr": [
+      "عدم وجود تسريب هواء وتغير سلس في قيمة الشوط"
+    ],
+    "possibleRepairsAr": [
+      "استبدال طقم الدبرياج أو مشغل الدبرياج ثم تنفيذ Clutch Teach-in"
+    ],
+    "postRepairVerificationAr": [
+      "اكتمال معايرة الدبرياج بنجاح وانطلاق ناعم."
+    ],
+    "relatedFaultCodes": [
+      "03190"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_WORKSHOP"
+  },
+  {
+    "id": "fc_edc_00651",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "SAE_J1939_SPN",
+      "code": "00651",
+      "fmi": 5,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "خلل دائرة بخاخ الأسطوانة رقم 1 (Cylinder 1 Injector)",
+    "titleEn": "Injector Cylinder 1 Electrical Circuit Fault",
+    "descriptionAr": "قطع أو قصر كهربائي في ملف بخاخ الأسطوانة رقم 1 أو ضفيرة البخاخات داخل غطاء التكيهات.",
+    "fmiNotesAr": "FMI 5 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
+    "severity": "HIGH",
+    "symptomsAr": [
+      "تقطيع واهتزاز واضح في المحرك (Misfire)",
+      "ضعف عزم ودخان"
+    ],
+    "possibleCausesAr": [
+      "ارتخاء صواميل توصيل البخاخ داخل غطاء الصمامات",
+      "تلف ضفيرة البخاخات الداخلية بسبب الحرارة والزيت",
+      "تلف ملف البخاخ رقم 1"
+    ],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [
+      "بخاخ الأسطوانة 1",
+      "ضفيرة البخاخات الداخلية"
+    ],
+    "relatedDiagramIds": [
+      "diag_edc7_power"
+    ],
+    "diagnosticStepsAr": [
+      "افحص مقاومة وعزل ضفيرة البخاخات من الفيشة الخارجية لرأس المحرك (والبطارية مفصولة!).",
+      "افك غطاء التكيهات وتأكد من شد صواميل البخاخ رقم 1."
+    ],
+    "expectedValuesAr": [
+      "مقاومة ملف البخاخ السليم منخفضة جداً (< 2 Ω) مع عزل تام عن جسم المحرك (> MΩ)"
+    ],
+    "possibleRepairsAr": [
+      "شد وصلات البخاخ أو تبديل ضفيرة البخاخات الداخلية أو البخاخ"
+    ],
+    "postRepairVerificationAr": [
+      "عمل متزن لجميع الأسطوانات الست وتساوي تصحيح الكمية في Live Data."
+    ],
+    "relatedFaultCodes": [
+      "03776"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_SAE_J1939_73",
+      "SRC_BOSCH_EDC7C32"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "fc_obd_p0087",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "TGA/TGX/TGS",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "OBD_P_CODE",
+      "code": "P0087",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "انخفاض ضغط مسطرة الوقود عن الحد الأدنى (OBD P0087)",
+    "titleEn": "Fuel Rail/System Pressure - Too Low",
+    "descriptionAr": "المكافئ المعياري OBD-II لحالة انخفاض ضغط مسطرة الوقود في أنظمة Euro 5/6 (راجع كود MAN 03776).",
+    "fmiNotesAr": "يدعم جميع قيم FMI المرتبطة بهذا الـ SPN",
+    "severity": "CRITICAL",
+    "symptomsAr": [
+      "ضعف عزم أو توقف المحرك",
+      "صعوبة التشغيل"
+    ],
+    "possibleCausesAr": [
+      "نفس أسباب SPN 03776: فلاتر، هواء، صمام PRV، راجع بخاخات، مضخة CP3"
+    ],
+    "relatedSensorIds": [
+      "sens_rail_pressure",
+      "sens_low_fuel_press"
+    ],
+    "relatedComponentNamesAr": [
+      "دائرة الوقود Common Rail"
+    ],
+    "relatedDiagramIds": [
+      "diag_cr_5v_sensors"
+    ],
+    "diagnosticStepsAr": [
+      "اتبع شجرة تشخيص ضغط المسطرة بالكامل بدءاً من الفلاتر وضغط التغذية المنخفض."
+    ],
+    "expectedValuesAr": [
+      "ضغط سلو: 320–480 بار"
+    ],
+    "possibleRepairsAr": [
+      "علاج تسريب الراجع أو فلاتر الوقود"
+    ],
+    "postRepairVerificationAr": [
+      "ثبات ضغط المسطرة تحت الحمل."
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094"
+    ],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": "tree_rail_pressure",
+    "sourceRefs": [
+      "SRC_SAE_J1939_73"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MAN PinSpec Schema",
+  "type": "object",
+  "required": [
+    "id",
+    "verificationStatus",
+    "sourceRefs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "moduleVariantId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "connectorId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pinNumber": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verificationStatus": {
+      "type": "string",
+      "enum": [
+        "VERIFIED_OEM",
+        "VERIFIED_SUPPLIER",
+        "VERIFIED_WORKSHOP",
+        "REFERENCE_ONLY",
+        "UNVERIFIED",
+        "CONFLICTING",
+        "MISSING"
+      ]
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

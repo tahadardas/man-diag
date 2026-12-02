@@ -1,0 +1,1558 @@
+[
+  {
+    "id": "ecu_edc7c32",
+    "code": "EDC7C32",
+    "officialNameAr": "وحدة التحكم الإلكتروني بمحرك الديزل Bosch EDC7C32",
+    "officialNameEn": "Electronic Diesel Control (Bosch EDC7C32)",
+    "officialNameDe": "Elektronische Dieselregelung (EDC7C32)",
+    "roleAr": "إدارة نظام الحقن عالي الضغط Common Rail، توقيت البخاخات، وحدة MProp، ضغط التيربو، صمام EGR، وقراءة حساسات المحرك والتواصل مع FFR/PTM عبر T-CAN.",
+    "manufacturer": "Robert Bosch GmbH",
+    "manOemPartNumbers": [
+      "51.25803-7xxx (تتعدد حسب البرمجة وقدرة المحرك)"
+    ],
+    "supplierPartNumbers": [
+      "0 281 020 067"
+    ],
+    "hardwareVersion": "MPC562 / EEPROM 95640",
+    "softwareVersion": "يعتمد على طراز المحرك ومعيار الانبعاثات (Euro 4 / Euro 5)",
+    "truckLocationAr": "مثبتة مباشرة على الجانب الأيسر لكتلة المحرك (مع عزل اهتزاز وتبريد بالوقود في بعض النسخ)",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d0836",
+      "eng_d0834"
+    ],
+    "connectorIds": [
+      "conn_edc7_a",
+      "conn_edc7_b",
+      "conn_edc7_c"
+    ],
+    "protocols": [
+      "SAE J1939 (T-CAN)",
+      "K-Line (KWP2000)",
+      "Exhaust CAN"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 (+Ubat): A01, A07, A12, A13 (موثق Bosch)",
+      "Terminal 15 (Ignition Wake-up): B36 (موثق Bosch)"
+    ],
+    "groundLinesAr": [
+      "Terminal 31 (GND): A03, A09, A14, A15 (موثق Bosch)"
+    ],
+    "canLinesAr": [
+      "T-CAN (التواصل مع FFR / PTM)",
+      "Exhaust Aftertreatment CAN High: B25 (موثق)"
+    ],
+    "connectedSensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_coolant_temp",
+      "sens_oil_pressure",
+      "sens_crank_rpm",
+      "sens_cam_phase",
+      "sens_low_fuel_press",
+      "sens_fuel_temp"
+    ],
+    "connectedActuatorsAr": [
+      "بخاخات Common Rail (6)",
+      "وحدة معايرة الضغط MProp",
+      "مشغل EGR",
+      "كلتش المروحة",
+      "صمام EVB"
+    ],
+    "fusesAndRelaysAr": [
+      "ريليه التغذية الرئيسي K171",
+      "فيوزات تغذية EDC الرئيسية باللوحة المركزية"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00094",
+      "00100",
+      "00102",
+      "00105",
+      "00110",
+      "00190",
+      "03004",
+      "03063",
+      "03082",
+      "03088"
+    ],
+    "commonFaultsAr": [
+      "تسرب زيت المحرك عبر الضفيرة إلى داخل الفيشة مسبباً أعطال حساسات متعددة",
+      "هبوط جهد التغذية أو ضعف الأرضي في ضفيرة الشاصي",
+      "لا تصنف الوحدة تالفة داخلياً بناءً على قياس واحد"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 1,
+        "titleAr": "الفحص البصري وفحص تسرب زيت المحرك داخل الفيش",
+        "categoryAr": "فحص بصري",
+        "measurementLocationAr": "فيش وحدة EDC7C32 المثبتة على جانب المحرك الأيسر",
+        "requiredConnector": "Connector A & Connector B",
+        "pinNumber": "جميع المداخل",
+        "blackProbeLocationAr": "لا يستخدم الأفوميتر في هذه الخطوة",
+        "redProbeLocationAr": "لا يستخدم الأفوميتر في هذه الخطوة",
+        "multimeterModeAr": "فحص بصري فقط (بدون أفوميتر)",
+        "ignitionStateAr": "الكونتاك مغلق OFF ومفتاح البطارية مفصول",
+        "engineStateAr": "المحرك متوقف تماماً",
+        "connectorStateAr": "مفصول (بعد فصل البطارية)",
+        "expectedValueAr": "فيش جافة، نظيفة، خالية من زيت المحرك أو الأكسدة أو اعوجاج المسامير",
+        "passResultAr": "المسامير سليمة ولا يوجد زيت محرك مهاجر عبر الضفيرة",
+        "failResultAr": "وجود زيت محرك داخل الفيشة يسبب قراءات وهمية للحساسات وأكواد SPN 03082 / 00100 / 00110",
+        "nextCheckAr": "نظف الفيش بمنظف إلكترونيات متخصص وافحص الحساس المسرب للزيت، ثم انتقل للخطوة 2",
+        "safetyWarningsAr": [
+          "افصل مفتاح البطارية الرئيسي وانتظر 2 دقيقة قبل فصل فيش EDC لحفظ الذاكرة وحماية المعالج."
+        ],
+        "isPoweredResistanceProhibited": false,
+        "verificationStatus": "VERIFIED_WORKSHOP"
+      },
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 3,
+        "titleAr": "فحص التغذية الدائمة Terminal 30 (A01 / A07 / A12 / A13)",
+        "categoryAr": "تغذية Terminal 30",
+        "measurementLocationAr": "فيشة EDC7C32 — Connector A",
+        "requiredConnector": "Connector A",
+        "pinNumber": "A01, A07, A12, A13",
+        "blackProbeLocationAr": "نقطة الأرضي الموثقة Terminal 31 (أو A03)",
+        "redProbeLocationAr": "الطرف A01 ثم A07 ثم A12 ثم A13 (عبر وصلة Back-probe آمنة)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل (أو مفصول للتحقق من الجهد بدون حمل ثم تحت الحمل)",
+        "expectedValueAr": "24.0 – 28.4 V (فارق ≤ 0.5V عن جهد البطارية)",
+        "passResultAr": "تغذية 24V مستقرة على جميع أطراف التغذية الأربعة",
+        "failResultAr": "فقدان الجهد أو هبوطه يشير لتلف ريليه التغذية أو تآكل السلك في ضفيرة الشاصي",
+        "nextCheckAr": "فحص إشارة الكونتاك Terminal 15 على الطرف B36",
+        "safetyWarningsAr": [
+          "لا تحقن 24V أو 12V خارجياً في أي طرف مجهول!",
+          "لا تستخدم لمبة فحص تقليدية على أطراف الإشارة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 4,
+        "titleAr": "فحص إشارة الكونتاك Terminal 15 (الطرف B36)",
+        "categoryAr": "تغذية Terminal 15",
+        "measurementLocationAr": "فيشة EDC7C32 — Connector B",
+        "requiredConnector": "Connector B",
+        "pinNumber": "B36",
+        "blackProbeLocationAr": "الأرضي Terminal 31",
+        "redProbeLocationAr": "الطرف B36",
+        "multimeterModeAr": "DC Voltage (فولت مستمر)",
+        "ignitionStateAr": "اختبار في حالتي OFF ثم ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل (Back-probing)",
+        "expectedValueAr": "0 V مع OFF | 24.0 – 28.4 V مع ON",
+        "passResultAr": "إشارة إيقاظ الكونتاك تصل بانتظام إلى وحدة EDC",
+        "failResultAr": "بقاء الجهد 0V عند فتح الكونتاك يمنع إيقاظ EDC واتصال جهاز التشخيص",
+        "nextCheckAr": "فحص هبوط الجهد على أطراف الأرضي Terminal 31 (A03, A09, A14, A15)",
+        "safetyWarningsAr": [
+          "تجنب توسيع فتحات المسمار بمجس سميك لتفادي ضعف التلامس لاحقاً."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 5,
+        "titleAr": "فحص هبوط الجهد على الأرضي Terminal 31 (A03 / A09 / A14 / A15)",
+        "categoryAr": "الأرضي وهبوط الجهد",
+        "measurementLocationAr": "فيشة EDC7C32 — Connector A",
+        "requiredConnector": "Connector A",
+        "pinNumber": "A03, A09, A14, A15",
+        "blackProbeLocationAr": "القطب السالب للبطارية مباشرة (B-)",
+        "redProbeLocationAr": "الطرف A03 ثم A09 ثم A14 ثم A15",
+        "multimeterModeAr": "DC Millivolts / DC Voltage (هبوط جهد)",
+        "ignitionStateAr": "الكونتاك مفتوح ON (والدائرة تحت الحمل)",
+        "engineStateAr": "المحرك متوقف أو يعمل",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "≤ 0.2 V (200 mV كحد أقصى)",
+        "passResultAr": "مسار الأرضي سليم ومقاومته منخفضة جداً",
+        "failResultAr": "هبوط جهد > 0.2V يدل على تآكل نقطة الأرضي 31000 أو تلف ضفيرة السالب",
+        "nextCheckAr": "فحص مقاومة وجهد شبكة CAN",
+        "safetyWarningsAr": [
+          "يُمنع قياس المقاومة (Ω) في دائرة مزودة بالطاقة! استخدم اختبار هبوط الجهد."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": "تنبيه: ضغط نظام Common Rail خطير جداً (حتى 1800 بار)؛ افصل البطارية قبل فك أي فيشة ECU.",
+    "diagramIds": [
+      "diag_edc7_power",
+      "diag_cr_5v_sensors",
+      "diag_can_topology"
+    ],
+    "similarAliasesNoteAr": "لا تخلط بين EDC7C32 (في D20/D26) وEDC7C3 الأقدم (في D2876) أو EDC17CV42 (Euro 6).",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC7C32",
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ecu_edc17cv42",
+    "code": "EDC17CV42",
+    "officialNameAr": "وحدة التحكم الإلكتروني بالمحرك Bosch EDC17CV42 (يورو 6)",
+    "officialNameEn": "Electronic Diesel Control (Bosch EDC17CV42)",
+    "officialNameDe": "Elektronische Dieselregelung (EDC17CV42)",
+    "roleAr": "إدارة محركات Euro 6 (D2066/D2676/D1556/D3876) بمعالج TriCore TC1797، تشمل التحكم بالحقن متعدد المراحل، التيربو المتغير VGT، EGR، DPF، والتنسيق مع نظام SCR/AdBlue.",
+    "manufacturer": "Robert Bosch GmbH",
+    "manOemPartNumbers": [
+      "غير موثق لرقم محدد — يختلف حسب طراز Euro 6 (راجع ملصق الوحدة)"
+    ],
+    "supplierPartNumbers": [
+      "0 281 020 xxx (عائلة EDC17CV42)"
+    ],
+    "hardwareVersion": "Infineon TriCore TC1797",
+    "softwareVersion": "Euro 6 / 6c / 6d / 6e",
+    "truckLocationAr": "على جانب المحرك (مبردة أو معزولة حرارياً حسب الجيل)",
+    "compatibleTruckGenerations": [
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876",
+      "eng_d0836"
+    ],
+    "connectorIds": [
+      "conn_edc17_veh",
+      "conn_edc17_eng"
+    ],
+    "protocols": [
+      "SAE J1939",
+      "ISO 14229 UDS",
+      "ISO 15765 CAN"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 (+24V)",
+      "Terminal 15 (Ignition Wake-up) — ترقيم الأطراف يتطلب حزمة MAN Portal"
+    ],
+    "groundLinesAr": [
+      "Terminal 31 (أرضي متعدد الأطراف)"
+    ],
+    "canLinesAr": [
+      "Powertrain CAN (PTM)",
+      "Aftertreatment CAN (SCR / NOx / DPF)"
+    ],
+    "connectedSensorIds": [
+      "sens_rail_pressure",
+      "sens_boost_tmap",
+      "sens_vgt_pos",
+      "sens_nox",
+      "sens_egt",
+      "sens_dpf_diff"
+    ],
+    "connectedActuatorsAr": [
+      "بخاخات Euro 6",
+      "مشغل VGT الإلكتروني",
+      "صمام الخنق وEGR",
+      "فرامل EVBec"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوزات وريليه EDC باللوحة المركزية"
+    ],
+    "relatedFaultCodes": [
+      "03776",
+      "03779",
+      "00102",
+      "03004",
+      "04094",
+      "05246"
+    ],
+    "commonFaultsAr": [
+      "أعطال مشغل VGT",
+      "أعطال حساسات حرارة العادم والضغط التفاضلي DPF",
+      "التقييد التلقائي للعزم عند أعطال SCR"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 1,
+        "titleAr": "الفحص البصري وفحص تسرب زيت المحرك داخل الفيش",
+        "categoryAr": "فحص بصري",
+        "measurementLocationAr": "فيش وحدة EDC7C32 المثبتة على جانب المحرك الأيسر",
+        "requiredConnector": "Connector A & Connector B",
+        "pinNumber": "جميع المداخل",
+        "blackProbeLocationAr": "لا يستخدم الأفوميتر في هذه الخطوة",
+        "redProbeLocationAr": "لا يستخدم الأفوميتر في هذه الخطوة",
+        "multimeterModeAr": "فحص بصري فقط (بدون أفوميتر)",
+        "ignitionStateAr": "الكونتاك مغلق OFF ومفتاح البطارية مفصول",
+        "engineStateAr": "المحرك متوقف تماماً",
+        "connectorStateAr": "مفصول (بعد فصل البطارية)",
+        "expectedValueAr": "فيش جافة، نظيفة، خالية من زيت المحرك أو الأكسدة أو اعوجاج المسامير",
+        "passResultAr": "المسامير سليمة ولا يوجد زيت محرك مهاجر عبر الضفيرة",
+        "failResultAr": "وجود زيت محرك داخل الفيشة يسبب قراءات وهمية للحساسات وأكواد SPN 03082 / 00100 / 00110",
+        "nextCheckAr": "نظف الفيش بمنظف إلكترونيات متخصص وافحص الحساس المسرب للزيت، ثم انتقل للخطوة 2",
+        "safetyWarningsAr": [
+          "افصل مفتاح البطارية الرئيسي وانتظر 2 دقيقة قبل فصل فيش EDC لحفظ الذاكرة وحماية المعالج."
+        ],
+        "isPoweredResistanceProhibited": false,
+        "verificationStatus": "VERIFIED_WORKSHOP"
+      },
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": "تخضع وحدات Euro 6 لأنظمة OBD التنظيمية؛ لا تقم بأي تعديل أو تعطيل لأنظمة الانبعاثات.",
+    "diagramIds": [
+      "diag_can_topology",
+      "diag_scr_denox"
+    ],
+    "similarAliasesNoteAr": "تختلف فيش وأطراف EDC17CV42 كلياً عن EDC7C32.",
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42",
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ecu_ffr",
+    "code": "FFR",
+    "officialNameAr": "كمبيوتر قيادة المركبة FFR (جيل TGA وبدايات TGX/TGS)",
+    "officialNameEn": "Vehicle Management Computer (FFR)",
+    "officialNameDe": "Fahrzeugführungsrechner (FFR)",
+    "roleAr": "العقل المنسق الرئيسي لمجموعة الحركة في TGA: يقرأ دعسة الوقود، الدبرياج، مفاتيح الغيارات والريتاردر، ويعمل كبوابة (Gateway) بين وحدة المحرك EDC والكمبيوتر المركزي ZBR2.",
+    "manufacturer": "MAN / Continental / Siemens VDO",
+    "manOemPartNumbers": [
+      "81.25805-7xxx (تحقق من ملصق الوحدة)"
+    ],
+    "supplierPartNumbers": [
+      "غير موثق في الحزمة الأساسية"
+    ],
+    "hardwareVersion": "TGA / TG1",
+    "softwareVersion": null,
+    "truckLocationAr": "أسفل لوحة القيادة (التابلوه) في جهة الراكب الأمامي داخل صندوق الوحدات",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5",
+      "eng_d2866",
+      "eng_d2876"
+    ],
+    "connectorIds": [
+      "conn_ffr_x1",
+      "conn_ffr_x2"
+    ],
+    "protocols": [
+      "T-CAN (Engine/Gearbox)",
+      "M-CAN / I-CAN (ZBR2/Cluster)",
+      "K-Line"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 عبر فيوز F371 (في TGA)",
+      "Terminal 15 إشارة الكونتاك"
+    ],
+    "groundLinesAr": [
+      "Terminal 31 — خط الأرضي المركزي 31000"
+    ],
+    "canLinesAr": [
+      "T-CAN إلى EDC7 وTCU وEBS",
+      "M-CAN إلى ZBR2 ولوحة العدادات"
+    ],
+    "connectedSensorIds": [
+      "sens_accel_pedal",
+      "sens_clutch_pos",
+      "sens_gear_pos",
+      "sens_gearbox_output"
+    ],
+    "connectedActuatorsAr": [
+      "إدارة إشارة التشغيل Starter",
+      "أوامر العزم إلى EDC",
+      "التحكم بـ PTO وفرامل المحرك"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوز F371 (تغذية FFR الدائمة في TGA)",
+      "فيوز الكونتاك Terminal 15"
+    ],
+    "relatedFaultCodes": [
+      "03063",
+      "03088",
+      "00091",
+      "00598"
+    ],
+    "commonFaultsAr": [
+      "فقدان اتصال T-CAN مع EDC (SPN 03063)",
+      "تلف فيوز F371",
+      "أعطال حساس دعسة الوقود وحساس شوط الدبرياج"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": null,
+    "diagramIds": [
+      "diag_can_topology",
+      "diag_ffr_zbr_gateway"
+    ],
+    "similarAliasesNoteAr": "تم استبدال FFR لاحقاً بوحدة PTM في الموديلات الأحدث من TGS/TGX.",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS",
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "ecu_ptm",
+    "code": "PTM",
+    "officialNameAr": "مدير مجموعة الحركة PTM (بديل FFR في TGS/TGX الأحدث)",
+    "officialNameEn": "Powertrain Manager (PTM)",
+    "officialNameDe": "Power Train Manager (PTM)",
+    "roleAr": "خليفة وحدة FFR في شاحنات TGS/TGX (يورو 5 المتأخر ويورو 6): يدير دعسة الوقود، ذراع الغيارات، شبكات T-CAN وLIN لعمود القيادة، والتكامل مع EDC17 وZBR2.",
+    "manufacturer": "MAN / Continental",
+    "manOemPartNumbers": [
+      "81.25805-xxxx (تحقق من رقم VIN)"
+    ],
+    "supplierPartNumbers": [],
+    "hardwareVersion": "TG2 / Euro 5-6",
+    "softwareVersion": null,
+    "truckLocationAr": "خلف لوحة القيادة في جهة الراكب داخل حجرة الإلكترونيات",
+    "compatibleTruckGenerations": [
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "connectorIds": [
+      "conn_ptm_x1"
+    ],
+    "protocols": [
+      "T-CAN",
+      "I-CAN",
+      "LIN (Steering Column Switches)",
+      "UDS"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 (+24V)",
+      "Terminal 15 (Ignition)"
+    ],
+    "groundLinesAr": [
+      "Terminal 31 (خط 31000)"
+    ],
+    "canLinesAr": [
+      "T-CAN (EDC/TCU/EBS)",
+      "I-CAN (Cluster/ZBR2)",
+      "LIN Bus"
+    ],
+    "connectedSensorIds": [
+      "sens_accel_pedal",
+      "sens_clutch_pos"
+    ],
+    "connectedActuatorsAr": [
+      "تحكم مجموعة الحركة",
+      "التنسيق مع مثبت السرعة ومحدد السرعة"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوزات تغذية PTM في اللوحة المركزية"
+    ],
+    "relatedFaultCodes": [
+      "03063",
+      "03088",
+      "00091"
+    ],
+    "commonFaultsAr": [
+      "انقطاع اتصال LIN مع مفاتيح المقود",
+      "أعطال T-CAN مع EDC17/TCU"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": null,
+    "diagramIds": [
+      "diag_can_topology",
+      "diag_ffr_zbr_gateway"
+    ],
+    "similarAliasesNoteAr": "PTM غير متوافق طرفياً مع FFR رغم تشابه الوظيفة.",
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "ecu_zbr2",
+    "code": "ZBR2",
+    "officialNameAr": "الكمبيوتر المركزي للمركبة ZBR2 (الرمز A302)",
+    "officialNameEn": "Central On-Board Computer 2 (ZBR2 / A302)",
+    "officialNameDe": "Zentraler Bordcomputer 2 (ZBR2)",
+    "roleAr": "المجمع الكهربائي المركزي (A302): يدير الإنارة الخارجية والداخلية، المساحات، مراقبة مستويات السوائل (مياه التبريد، الوقود)، ضغط الهواء، وبث حالات Terminal 15/50 على شبكة T-CAN.",
+    "manufacturer": "MAN / Continental / Hella",
+    "manOemPartNumbers": [
+      "81.25806-7xxx (تحقق من الملصق)"
+    ],
+    "supplierPartNumbers": [],
+    "hardwareVersion": "A302 / ZBR2",
+    "softwareVersion": null,
+    "truckLocationAr": "خلف لوحة الفيوزات والريليهات المركزية في الكابينة (جهة الراكب)",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL"
+    ],
+    "compatibleEngineIds": [],
+    "connectorIds": [
+      "conn_zbr2_main"
+    ],
+    "protocols": [
+      "T-CAN",
+      "I-CAN",
+      "K-Line"
+    ],
+    "powerSupplyLinesAr": [
+      "تغذيات متعددة Terminal 30 لتغذية دوائر الإنارة والمستهلكات"
+    ],
+    "groundLinesAr": [
+      "Terminal 31 — موزع 31000"
+    ],
+    "canLinesAr": [
+      "T-CAN (تبادل حالات الطاقة والإنذارات مع FFR/PTM/Cluster)"
+    ],
+    "connectedSensorIds": [
+      "sens_air_pressure",
+      "sens_coolant_level",
+      "sens_ambient_temp"
+    ],
+    "connectedActuatorsAr": [
+      "المصابيح الأمامية والخلفية",
+      "المساحات",
+      "أبواق الإنذار والريليهات المركزية"
+    ],
+    "fusesAndRelaysAr": [
+      "مجموعة فيوزات ZBR2 باللوحة المركزية"
+    ],
+    "relatedFaultCodes": [
+      "00171",
+      "03063",
+      "00108"
+    ],
+    "commonFaultsAr": [
+      "ظهور رسالة Limited Functions عند انقطاع CAN أو هبوط الجهد",
+      "قصر في دوائر الإنارة أو مقبس المقطورة",
+      "قراءات خاطئة لحساس الحرارة الخارجية SPN 00171"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": null,
+    "diagramIds": [
+      "diag_can_topology",
+      "diag_ffr_zbr_gateway"
+    ],
+    "similarAliasesNoteAr": "تنبيه مهم: الاسم الرسمي هو ZBR / ZBR2 وليس ZPR.",
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "ecu_ebs5",
+    "code": "EBS5",
+    "officialNameAr": "وحدة نظام الفرامل الإلكتروني EBS5 / ABS",
+    "officialNameEn": "Electronic Braking System (WABCO / Knorr EBS5)",
+    "officialNameDe": "Elektronisches Bremssystem (EBS)",
+    "roleAr": "التحكم الإلكتروني بضغط الفرامل لكل محور، مانع الانغلاق ABS، مانع الانزلاق ASR، توزيع قوة الكبح للمقطورة، ومراقبة تآكل الأقمشة.",
+    "manufacturer": "WABCO (ZF) / Knorr-Bremse",
+    "manOemPartNumbers": [
+      "81.25808-xxxx (حسب التجهيز 4x2 / 6x4)"
+    ],
+    "supplierPartNumbers": [
+      "446 135 xxx 0 (WABCO مرجعي)"
+    ],
+    "hardwareVersion": "EBS5",
+    "softwareVersion": null,
+    "truckLocationAr": "داخل الكابينة في حجرة الوحدات الإلكترونية",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [],
+    "connectorIds": [
+      "conn_ebs5_x1"
+    ],
+    "protocols": [
+      "T-CAN",
+      "Brake CAN (Axle Modulators)",
+      "ISO 11992 Trailer CAN"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 (تغذية صمامات المحاور)",
+      "Terminal 15 (تغذية المعالج)"
+    ],
+    "groundLinesAr": [
+      "Terminal 31 (أرضي مخصص للسلامة)"
+    ],
+    "canLinesAr": [
+      "T-CAN",
+      "Brake CAN (المعدّلات المحورية)",
+      "ISO 11992 (المقطورة)"
+    ],
+    "connectedSensorIds": [
+      "sens_abs_wheel",
+      "sens_brake_wear",
+      "sens_air_pressure"
+    ],
+    "connectedActuatorsAr": [
+      "معدّلات المحاور Axle Modulators",
+      "صمام التحكم بالمقطورة",
+      "صمامات ABS"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوزات EBS المستقلة (دائرة 1 ودائرة 2)"
+    ],
+    "relatedFaultCodes": [
+      "03200",
+      "00789",
+      "00790"
+    ],
+    "commonFaultsAr": [
+      "اتساع الخلوص الهوائي أو تلف سلك حساس ABS عند المحور",
+      "انقطاع اتصال Brake CAN مع معدّل المحور الخلفي",
+      "أعطال ISO 11992 من مقبس المقطورة"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": "تحذير سلامة حرج (نظام الفرامل): يُمنع تجربة القيادة قبل التحقق من سلامة ضغط الهواء وخلو نظام EBS من الأعطال الحمراء؛ يُمنع حقن أي جهد خارجي.",
+    "diagramIds": [
+      "diag_ebs_ecas",
+      "diag_can_topology"
+    ],
+    "similarAliasesNoteAr": "يشمل وظائف ABS وASR؛ في بعض الشاحنات الأقدم توجد وحدة ABS مستقلة.",
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ecu_ecas",
+    "code": "ECAS",
+    "officialNameAr": "وحدة التحكم بالتعليق الهوائي ECAS",
+    "officialNameEn": "Electronically Controlled Air Suspension (ECAS)",
+    "officialNameDe": "Elektronisch geregelte Luftfederung (ECAS)",
+    "roleAr": "ضبط ارتفاع الشاحنة وموازنة الوسائد الهوائية (البوالين) ومراقبة ضغط المحاور وحمل المحور.",
+    "manufacturer": "WABCO (ZF)",
+    "manOemPartNumbers": [
+      "81.25811-xxxx"
+    ],
+    "supplierPartNumbers": [
+      "446 055 xxx 0 (WABCO مرجعي)"
+    ],
+    "hardwareVersion": "ECAS2 / CAN2",
+    "softwareVersion": null,
+    "truckLocationAr": "داخل حجرة الوحدات الإلكترونية بالكابينة",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "NTG"
+    ],
+    "compatibleEngineIds": [],
+    "connectorIds": [
+      "conn_ecas_x1"
+    ],
+    "protocols": [
+      "T-CAN",
+      "K-Line"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30",
+      "Terminal 15"
+    ],
+    "groundLinesAr": [
+      "Terminal 31"
+    ],
+    "canLinesAr": [
+      "T-CAN (اتصال مع EBS وZBR2)"
+    ],
+    "connectedSensorIds": [
+      "sens_ecas_height",
+      "sens_airbag_press"
+    ],
+    "connectedActuatorsAr": [
+      "كتلة صمامات التعليق الهوائي Solenoid Valve Block"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوز ECAS في اللوحة المركزية"
+    ],
+    "relatedFaultCodes": [
+      "03100",
+      "03200"
+    ],
+    "commonFaultsAr": [
+      "كسر ذراع حساس الارتفاع الخلفي أو تلف سلكه (SPN 03100)",
+      "فقدان المعايرة بعد تغيير الوسائد الهوائية"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "safetySystemWarningAr": "تحذير سلامة: لا تعمل أسفل الشاحنة أثناء اختبار تفريغ أو رفع التعليق الهوائي دون دعامات ميكانيكية آمنة.",
+    "diagramIds": [
+      "diag_ebs_ecas"
+    ],
+    "similarAliasesNoteAr": null,
+    "sourceRefs": [
+      "SRC_WABCO_EBS_ECAS"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ecu_tcu",
+    "code": "TCU / GS",
+    "officialNameAr": "وحدة التحكم بالقير الأوتوماتيكي ZF AS-Tronic / TipMatic",
+    "officialNameEn": "Transmission Control Unit (ZF AS-Tronic / TraXon TCU)",
+    "officialNameDe": "Getriebesteuerung (GS / TCU)",
+    "roleAr": "إدارة تعشيق الغيارات الأوتوماتيكي، مشغل الدبرياج الهوائي/الهيدروليكي، مراقبة سرعة دخل وخرج القير، وتعليم نقطة التلامس (Clutch Calibration).",
+    "manufacturer": "ZF Friedrichshafen AG",
+    "manOemPartNumbers": [
+      "81.25809-xxxx"
+    ],
+    "supplierPartNumbers": [
+      "ZF AS-Tronic Actuator / TraXon Mechatronic"
+    ],
+    "hardwareVersion": "AS-Tronic / TraXon",
+    "softwareVersion": null,
+    "truckLocationAr": "مثبتة أعلى جسم القير مباشرة (ميكاترونيك مدمج)",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e4",
+      "eng_d2676_e5",
+      "eng_d2676_e6"
+    ],
+    "connectorIds": [
+      "conn_tcu_x1"
+    ],
+    "protocols": [
+      "T-CAN (Drivetrain CAN)",
+      "J1939"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 (24V مباشر)",
+      "Terminal 15"
+    ],
+    "groundLinesAr": [
+      "Terminal 31"
+    ],
+    "canLinesAr": [
+      "T-CAN مع FFR/PTM وEDC"
+    ],
+    "connectedSensorIds": [
+      "sens_gearbox_input",
+      "sens_gearbox_output",
+      "sens_gear_pos",
+      "sens_clutch_pos"
+    ],
+    "connectedActuatorsAr": [
+      "صمامات التعشيق الهوائية",
+      "مشغل الدبرياج ConAct / Clutch Actuator",
+      "صمام Range & Splitter"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوز تغذية القير TCU"
+    ],
+    "relatedFaultCodes": [
+      "03063",
+      "03190",
+      "03192"
+    ],
+    "commonFaultsAr": [
+      "انخفاض ضغط الهواء في دائرة القير يمنع التعشيق",
+      "فشل تعليم الدبرياج بسبب تآكل القرص أو تلف حساس الشوط",
+      "تلف ضفيرة التغذية الممتدة فوق القير بسبب الحرارة والاهتزاز"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": "تأكد من تثبيت العجلات وفرامل التوقف قبل إجراء أي فحص أو معايرة للقير.",
+    "diagramIds": [
+      "diag_can_topology"
+    ],
+    "similarAliasesNoteAr": "تُسمى أحياناً GS (Getriebesteuerung) في قوائم MAN-cats.",
+    "sourceRefs": [
+      "SRC_MAN_PORTAL",
+      "SRC_MAN_WORKSHOP_REF"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ecu_scr",
+    "code": "SCR / DCU",
+    "officialNameAr": "وحدة معالجة العادم وحقن اليوريا SCR / Bosch Denoxtronic 2.2",
+    "officialNameEn": "SCR / Exhaust Aftertreatment Control Unit (Denoxtronic)",
+    "officialNameDe": "Abgasnachbehandlung Steuergerät (SCR / DCU)",
+    "roleAr": "إدارة مضخة AdBlue، بخاخ اليوريا، سخانات الخزان والمواسير، قراءة حساسات NOx ومستوى وجودة اليوريا لتقليل أكاسيد النيتروجين.",
+    "manufacturer": "Robert Bosch GmbH (Denoxtronic)",
+    "manOemPartNumbers": [
+      "81.15403-xxxx (مضخة/وحدة حسب الجيل)"
+    ],
+    "supplierPartNumbers": [
+      "Bosch Denoxtronic 2.2 / DCU17"
+    ],
+    "hardwareVersion": "Denoxtronic 2.2",
+    "softwareVersion": null,
+    "truckLocationAr": "على الشاصي بجوار خزان AdBlue أو مدمجة مع وحدة العادم",
+    "compatibleTruckGenerations": [
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [
+      "eng_d2066_e5",
+      "eng_d2676_e5",
+      "eng_d2676_e6",
+      "eng_d1556",
+      "eng_d3876"
+    ],
+    "connectorIds": [
+      "conn_scr_x1"
+    ],
+    "protocols": [
+      "Aftertreatment CAN (J1939 — متصل بـ EDC B25)"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30 (لتشغيل دورة التنظيف بعد إطفاء المحرك)",
+      "Terminal 15"
+    ],
+    "groundLinesAr": [
+      "Terminal 31"
+    ],
+    "canLinesAr": [
+      "Exhaust CAN إلى EDC وحساسات NOx"
+    ],
+    "connectedSensorIds": [
+      "sens_nox",
+      "sens_egt",
+      "sens_dpf_diff",
+      "sens_adblue_level",
+      "sens_adblue_quality",
+      "sens_adblue_temp"
+    ],
+    "connectedActuatorsAr": [
+      "مضخة AdBlue",
+      "صمام العكس",
+      "بخاخ اليوريا Dosing Module",
+      "صمام تسخين الخزان"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوزات وحدة SCR وسخانات AdBlue"
+    ],
+    "relatedFaultCodes": [
+      "04094",
+      "05246",
+      "03063"
+    ],
+    "commonFaultsAr": [
+      "تبلور اليوريا وانسداد بخاخ الدوزينج",
+      "تلف حساس NOx الخلفي أو الأمامي",
+      "فصل مفتاح البطارية فور إطفاء المحرك قبل انتهاء دورة تفريغ المضخة (يسبب تلفها بالصقيع/التبلور)"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      },
+      {
+        "stepNumber": 6,
+        "titleAr": "فحص شبكة CAN (مقاومة النهايات ISO 11898)",
+        "categoryAr": "شبكة CAN",
+        "measurementLocationAr": "خطوط CAN High و CAN Low (مثل B25 / T-CAN)",
+        "requiredConnector": "Connector B / مقبس الفحص",
+        "pinNumber": "B25 (CAN-H العادم) وخطوط T-CAN",
+        "blackProbeLocationAr": "خط CAN Low",
+        "redProbeLocationAr": "خط CAN High",
+        "multimeterModeAr": "Resistance (Ω) — بعد فصل البطارية بالكامل",
+        "ignitionStateAr": "الكونتاك OFF ومفتاح البطارية مفصول تماماً",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل بالشبكة (لقياس 60Ω) أو مفصول لعزل الفرع (120Ω)",
+        "expectedValueAr": "60 Ω ± 5% للشبكة السليمة (مقاومتان 120Ω على التوازي)",
+        "passResultAr": "قراءة ~60 Ω تؤكد سلامة الاستمرارية ومقاومتي النهاية",
+        "failResultAr": "120 Ω تعني قطع أحد الفرعين أو فقدان مقاومة نهاية؛ 0 Ω تعني قصر بين CAN-H وCAN-L",
+        "nextCheckAr": "التحقق من الاتصال عبر جهاز التشخيص أو فحص الإشارة بالأوسيلوسكوب",
+        "safetyWarningsAr": [
+          "لا تقس المقاومة أبداً قبل فصل البطارية وتفريغ الجهد!",
+          "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_OEM"
+      }
+    ],
+    "safetySystemWarningAr": "تنبيه: انتظر 3 دقائق بعد إطفاء المحرك قبل فصل البطارية لإتمام دورة تفريغ AdBlue؛ يُحظر تعطيل أنظمة الانبعاثات.",
+    "diagramIds": [
+      "diag_scr_denox"
+    ],
+    "similarAliasesNoteAr": null,
+    "sourceRefs": [
+      "SRC_BOSCH_EDC17CV42",
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_SUPPLIER"
+  },
+  {
+    "id": "ecu_icuc",
+    "code": "INST / ICUC",
+    "officialNameAr": "لوحة العدادات والقيادة Instrument Cluster",
+    "officialNameEn": "Instrument Cluster (INST / ICUC)",
+    "officialNameDe": "Kombiinstrument (INST)",
+    "roleAr": "عرض التحذيرات وأكواد الأعطال المباشرة على شاشة السائق، قراءة التاكوجراف، وعرض ضغوط الهواء والزيت والحرارة.",
+    "manufacturer": "VDO / Continental",
+    "manOemPartNumbers": [
+      "81.27202-xxxx"
+    ],
+    "supplierPartNumbers": [
+      "Continental VDO"
+    ],
+    "hardwareVersion": null,
+    "softwareVersion": null,
+    "truckLocationAr": "أمام السائق في لوحة القيادة",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [],
+    "connectorIds": [],
+    "protocols": [
+      "I-CAN (Instrumentation CAN)",
+      "T-CAN via ZBR2/FFR"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30",
+      "Terminal 15"
+    ],
+    "groundLinesAr": [
+      "Terminal 31"
+    ],
+    "canLinesAr": [
+      "I-CAN"
+    ],
+    "connectedSensorIds": [],
+    "connectedActuatorsAr": [
+      "مؤشرات التحذير الحمراء والصفراء والشاشة المركزية"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوز لوحة العدادات"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "commonFaultsAr": [
+      "انقطاع I-CAN يسبب توقف المؤشرات وظهور رسائل خطأ اتصال"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "safetySystemWarningAr": null,
+    "diagramIds": [
+      "diag_can_topology"
+    ],
+    "similarAliasesNoteAr": null,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "VERIFIED_OEM"
+  },
+  {
+    "id": "ecu_retarder",
+    "code": "RETARDER",
+    "officialNameAr": "وحدة التحكم بالريتاردر (ZF Intarder / PriTarder)",
+    "officialNameEn": "Retarder Control Unit (ZF Intarder / Voith PriTarder)",
+    "officialNameDe": "Retarder-Steuergerät",
+    "roleAr": "إدارة الفرملة الهيدروديناميكية المستمرة وتنسيقها مع EBS وحرارة سائل التبريد.",
+    "manufacturer": "ZF / Voith",
+    "manOemPartNumbers": [
+      "81.25809-xxxx"
+    ],
+    "supplierPartNumbers": [],
+    "hardwareVersion": null,
+    "softwareVersion": null,
+    "truckLocationAr": "داخل الكابينة أو بجوار القير حسب الجيل",
+    "compatibleTruckGenerations": [
+      "TGA",
+      "TGX",
+      "TGS",
+      "NTG"
+    ],
+    "compatibleEngineIds": [],
+    "connectorIds": [],
+    "protocols": [
+      "T-CAN"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30",
+      "Terminal 15"
+    ],
+    "groundLinesAr": [
+      "Terminal 31"
+    ],
+    "canLinesAr": [
+      "T-CAN"
+    ],
+    "connectedSensorIds": [
+      "sens_coolant_temp"
+    ],
+    "connectedActuatorsAr": [
+      "صمام تناسبي للريتاردر"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوز الريتاردر"
+    ],
+    "relatedFaultCodes": [
+      "03063"
+    ],
+    "commonFaultsAr": [
+      "توقف الريتاردر تلقائياً عند ارتفاع حرارة المياه أو عطل حساس الحرارة"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "safetySystemWarningAr": null,
+    "diagramIds": [
+      "diag_can_topology"
+    ],
+    "similarAliasesNoteAr": null,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "ecu_door",
+    "code": "TBM / DOOR / HVAC / ADAS",
+    "officialNameAr": "وحدات الأبواب والإنارة والتكييف والمقطورة وأنظمة ADAS",
+    "officialNameEn": "Body, Door, Climate (HVAC), Trailer & ADAS Modules",
+    "officialNameDe": "Türsteuergerät / Klimasteuerung / ADAS",
+    "roleAr": "تغطي وحدات الراحة والسلامة المساعدة: وحدة باب السائق والراكب (K-CAN)، وحدة التكييف (HVAC)، وحدة المقطورة (TRM)، ووحدات الرادار والكاميرا (EBA / LGS / ACC).",
+    "manufacturer": "MAN / Continental / Hella / Valeo",
+    "manOemPartNumbers": [
+      "تختلف حسب التجهيز الاختياري (راجع webMANTIS)"
+    ],
+    "supplierPartNumbers": [],
+    "hardwareVersion": null,
+    "softwareVersion": null,
+    "truckLocationAr": "داخل الأبواب / خلف لوحة التكييف / خلف الصدام الأمامي والزجاج الأمامي لرادار وكاميرا ADAS",
+    "compatibleTruckGenerations": [
+      "TGX",
+      "TGS",
+      "TGM",
+      "TGL",
+      "NTG"
+    ],
+    "compatibleEngineIds": [],
+    "connectorIds": [],
+    "protocols": [
+      "K-CAN (Comfort CAN)",
+      "LIN",
+      "ADAS Private CAN"
+    ],
+    "powerSupplyLinesAr": [
+      "Terminal 30",
+      "Terminal 15"
+    ],
+    "groundLinesAr": [
+      "Terminal 31"
+    ],
+    "canLinesAr": [
+      "K-CAN",
+      "LIN"
+    ],
+    "connectedSensorIds": [
+      "sens_ambient_temp"
+    ],
+    "connectedActuatorsAr": [
+      "محركات النوافذ والمرايا",
+      "ضاغط وصمامات التكييف",
+      "رادار EBA"
+    ],
+    "fusesAndRelaysAr": [
+      "فيوزات الراحة وADAS"
+    ],
+    "relatedFaultCodes": [],
+    "commonFaultsAr": [
+      "قطع أسلاك مفصل الباب",
+      "توقف رادار EBA بسبب انحراف الحامل أو تراكم الأوساخ"
+    ],
+    "testSteps": [
+      {
+        "stepNumber": 2,
+        "titleAr": "فحص الفيوزات وريليه التغذية الرئيسي لـ EDC",
+        "categoryAr": "الفيوزات والريليهات",
+        "measurementLocationAr": "لوحة الفيوزات والريليهات المركزية داخل الكابينة",
+        "requiredConnector": "لوحة التوزيع المركزية",
+        "pinNumber": "فيوزات EDC وريليه K171",
+        "blackProbeLocationAr": "نقطة الأرضي Terminal 31 (جسم الكابينة / خط 31000)",
+        "redProbeLocationAr": "طرفا اختبار الفيوز (الدخل والخرج)",
+        "multimeterModeAr": "DC Voltage (فولت مستمر 40V)",
+        "ignitionStateAr": "الكونتاك مفتوح ON",
+        "engineStateAr": "المحرك متوقف",
+        "connectorStateAr": "متصل",
+        "expectedValueAr": "24.0 – 28.4 V على كلا طرفي الفيوز",
+        "passResultAr": "جهد متساوٍ 24V على طرفي الفيوز وعمل ريليه EDC بشكل سليم",
+        "failResultAr": "وجود 24V على طرف و0V على الآخر يعني تلف الفيوز؛ تحقق من سبب القصر قبل استبداله",
+        "nextCheckAr": "الانتقال لقياس التغذية الدائمة Terminal 30 على فيشة Connector A",
+        "safetyWarningsAr": [
+          "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
+        ],
+        "isPoweredResistanceProhibited": true,
+        "verificationStatus": "VERIFIED_SUPPLIER"
+      }
+    ],
+    "safetySystemWarningAr": "تتطلب أنظمة ADAS (رادار الفرامل الطارئة EBA وكاميرا المسار) معايرة دقيقة بعد أي صدمة أو فك.",
+    "diagramIds": [
+      "diag_can_topology"
+    ],
+    "similarAliasesNoteAr": null,
+    "sourceRefs": [
+      "SRC_MAN_PORTAL"
+    ],
+    "verificationStatus": "REFERENCE_ONLY"
+  }
+]
