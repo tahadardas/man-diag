@@ -1,27 +1,4 @@
-# تقرير الاختبارات النهائي — FINAL_TEST_REPORT
-
-تم تنفيذ اختبارات الوحدة واختبارات Robolectric المحلية عبر الأمر `gradle :app:testDebugUnitTest` إضافة إلى بناء التطبيق عبر `compile_applet`، وجاءت جميع النتائج ناجحة بنسبة **100% (11/11 اختبار، 0 فشل، 0 أخطاء)**.
-
-## 1. ملخص المجموعات المختبرة (النتائج الفعلية المقاسة)
-| مجموعة الاختبار | عدد الاختبارات | ناجح | فشل | الزمن الفعلي (ثانية) |
-|---|---:|---:|---:|---:|
-| `com.example.ManCoreUnitTest` (Pure JVM) | 8 | 8 | 0 | 0.796s |
-| `com.example.ManDiagnosticProTest` (Robolectric SDK 36) | 1 | 1 | 0 | 0.986s |
-| `com.example.ExampleRobolectricTest` (Robolectric SDK 36) | 1 | 1 | 0 | 10.047s (يتضمن تهيئة بيئة Robolectric الأولى) |
-| `com.example.ExampleUnitTest` (Pure JVM) | 1 | 1 | 0 | 0.001s |
-| **الإجمالي** | **11** | **11** | **0** | **20s (إجمالي مهمة Gradle)** |
-
-## 2. تفاصيل الحالات المتحقّق منها
-1. **تكامل وتغطية قاعدة المعرفة المدمجة (`0.055s`)**: تحميل `man_kb_bundle.json` دون إنترنت واجتياز `KnowledgeBaseValidator` مع التحقق من التغطية (≥10 شاحنات، ≥12 محركاً، ≥10 عقول، ≥30 حساساً، ≥20 كود عطل، ≥25 عرضاً، ≥6 مخططات).
-2. **رفض أخطاء Pinout والقواعد غير الآمنة (`0.027s`)**: التحقق من رفض مطابقة فيشة مع وحدة تحكم غير مطابقة، ورفض أي قاعدة تحليل تحتوي على شيفرة تنفيذية (`eval`, `Runtime.getRuntime`).
-3. **الحماية الأمنية ضد Zip Slip (`0.015s`)**: حظر مسارات `../` و`/etc/passwd` وملفات `.dex` و`.jar`.
-4. **محلل الأكواد المجمع (`0.400s`)**: تطبيع الأرقام العربية (`٠٣٧٧٦` ← `03776`)، حفظ الأصفار البادئة، مطابقة SPN عند اختلاف FMI، الحفاظ على الكود غير المعروف (`99999`)، ومعالجة 100 كود دفعة واحدة في أقل من ثانية.
-5. **محرك التشخيص الحتمي + CBR (`0.079s`)**: ربط أكواد ضغط الوقود العالي (`00094 + 03776 + 03779`)، حفظ الكود غير المعروف (`EBS 88888`)، توليد خطة فحص بالأقل تكلفة أولاً، ومطابقة خبرة الورشة الميدانية.
-6. **محرك البحث الشامل (`0.173s`)**: أولوية المطابقة التامة لكود `03776`، واقتراح `ZBR` عند كتابة `ZPR` دون استبدال صامت أو مطابقة خاطئة.
-7. **عكس اتجاه الفيشة وتتبع المخطط الكهربائي (`0.022s`)**: التحقق من عكس الأعمدة بين `MATING_FACE` و`WIRE_SIDE` وتتبع الدوائر عبر `WiringGraphTracer`.
-8. **الحاسبات الهندسية الست (`0.019s`)**: التحقق العددي من أوم، هبوط الجهد، التردد/PWM، تحويل الضغط، منحنى NTC الموثق (ورفض القيم خارج المدى)، وتحويل ضغط 0.5–4.5V.
-9. **تكامل Android/Room/Assets/Backup (`0.982s`)**: تحميل قاعدة المعرفة من `assets`، حفظ شاحنة `MAN TGX 18.440` في Room، وتوليد نسخة احتياطية JSON صالحة والتحقق من محتواها، والتحقق من اسم التطبيق `MAN Diagnostic Pro`.
-
-## 3. حالة البناء النهائي
-- بناء APK عبر `compile_applet`: **نجاح كامل**.
-- لا توجد أي استدعاءات سحابية أو Firebase أو صلاحيات تخزين واسعة.
+# Final test report
+Run: JVM Gradle harness over the pure-Kotlin core, `gradle cleanTest test` — 75 tests, 0 failures, 0 errors (ManCoreUnitTest 8, EngineSafetyTest 20, FaultMatchingTest 10, FaultParserTest 12, PackImportTest 12, SessionAndRegressionTest 12, PerformanceBenchmarkTest 1).
+KB: `tools/knowledge_pipeline/validate_provenance.py` exit 0; coverage report regenerated.
+NOT run: `assembleDebug`, Android unit tests that need the SDK, Robolectric, instrumented tests, offline/airplane-mode test, any UI test.

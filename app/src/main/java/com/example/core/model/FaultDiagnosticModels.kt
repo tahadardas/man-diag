@@ -43,6 +43,16 @@ data class FmiDefinition(
 )
 
 @Serializable
+enum class CoverageStatus { CODE_DEFINITION_ONLY, PARTIAL_PROCEDURE, DIAGNOSTIC_PLAN, FULLY_DOCUMENTED }
+
+/** Provenance of ONE technical fact inside a record (a verified code title says nothing about its resistance values). */
+@Serializable
+data class FieldSource(
+    val sourceRefs: List<String> = emptyList(),
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
+)
+
+@Serializable
 data class FaultCodeEntry(
     val id: String,
     val key: FaultCodeKey,
@@ -65,7 +75,18 @@ data class FaultCodeEntry(
     val sharedCircuitTag: String? = null, // Only populated when backed by a verified wiring diagram
     val diagnosticTreeId: String? = null,
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_OEM
+    /** New data is UNVERIFIED until a verifiable source backs it. */
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED,
+    val titleDe: String? = null,
+    val coverageStatus: CoverageStatus = CoverageStatus.CODE_DEFINITION_ONLY,
+    val warningLamp: String? = null,
+    val monitoringStrategyAr: String? = null,
+    val faultEffectsAr: List<String> = emptyList(),
+    val genericFmiMeaningAr: String? = null,
+    val manufacturerSpecificFmiMeaningAr: String? = null,
+    val hardwareApplicability: String = "ALL",
+    /** Per-field provenance keyed by field name (e.g. "title", "fmi", "expectedValues"). */
+    val fieldSources: Map<String, FieldSource> = emptyMap()
 )
 
 @Serializable
@@ -91,7 +112,11 @@ data class BatchFaultRow(
     val rawCode: String = "",
     val fmi: Int? = null,
     val occurrenceCount: Int = 1,
-    val status: FaultStatus = FaultStatus.ACTIVE,
+    val status: FaultStatus = FaultStatus.UNKNOWN,
+    val moduleVariant: String? = null,
+    val codeSystem: FaultCodeSystem? = null,
+    val canonicalCode: String = "",
+    val matchQuality: FaultMatchQuality? = null,
     val autoDescriptionAr: String = "",
     val severity: FaultSeverity? = null,
     val matchedFaultId: String? = null,
@@ -107,7 +132,12 @@ data class DiagnosticRuleCondition(
     val minMatchingCodes: Int = 1,
     val requiredFmis: List<Int> = emptyList(),
     val requiresVerifiedSharedCircuit: Boolean = false,
-    val sharedCircuitId: String? = null
+    val sharedCircuitId: String? = null,
+    /** Linked conditions (preferred). When empty, legacy fields above are converted by the engine. */
+    val requiredConditions: List<RequiredFaultCondition> = emptyList(),
+    val matchMode: RuleMatchMode = RuleMatchMode.ANY,
+    /** Measurement specs whose documented FAIL outcome upgrades this rule to STRONG_EVIDENCE. */
+    val confirmingMeasurementSpecIds: List<String> = emptyList()
 )
 
 /**

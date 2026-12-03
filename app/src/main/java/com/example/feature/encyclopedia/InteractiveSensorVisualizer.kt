@@ -74,13 +74,30 @@ import com.example.ui.theme.StatusSuccess
 import com.example.ui.theme.StatusWarning
 import com.example.ui.theme.TechnicalTeal
 
+/**
+ * Maps a known illustrative asset id to a drawable. Unknown ids return null: we never show a
+ * default pressure-sensor picture for an arbitrary part (that would look like a matching photo).
+ * The bundled drawables are generic illustrations, NOT photos of the exact part number.
+ */
 @DrawableRes
-fun sensorDrawableRes(assetId: String?): Int = when (assetId) {
+fun sensorDrawableRes(assetId: String?): Int? = when (assetId) {
     "img_sensor_temp" -> R.drawable.img_sensor_temp
     "img_sensor_speed" -> R.drawable.img_sensor_speed
     "img_sensor_exhaust_nox" -> R.drawable.img_sensor_exhaust_nox
     "img_sensor_chassis_pedal" -> R.drawable.img_sensor_chassis_pedal
-    else -> R.drawable.img_sensor_pressure
+    "img_sensor_pressure" -> R.drawable.img_sensor_pressure
+    else -> null
+}
+
+@Composable
+private fun MissingSensorImagePlaceholder(modifier: Modifier = Modifier) {
+    Box(modifier = modifier.background(Color(0xFF0E1B2A)), contentAlignment = Alignment.Center) {
+        Text(
+            text = "لا توجد صورة موثقة لهذه القطعة",
+            color = Color(0xFF94A3B8),
+            style = MaterialTheme.typography.labelSmall
+        )
+    }
 }
 
 private enum class OperatingTestMode(val labelAr: String) {
@@ -105,12 +122,16 @@ fun SensorThumbnailImage(
             .clip(RoundedCornerShape(12.dp))
             .background(Color(0xFF0E1B2A))
     ) {
-        Image(
-            painter = painterResource(id = resId),
-            contentDescription = sensor.nameAr,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        if (resId != null) {
+            Image(
+                painter = painterResource(id = resId),
+                contentDescription = "${sensor.nameAr} (صورة توضيحية عامة)",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            MissingSensorImagePlaceholder(Modifier.fillMaxSize())
+        }
         val pinBadge = if (sensor.pins.isNotEmpty()) "${sensor.pins.size}P" else "${sensor.connectorPinCount ?: 0}P"
         Surface(
             color = Color(0xCC0B1728),
@@ -211,12 +232,17 @@ fun InteractiveSensorWorkbench(
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color(0xFF0E1B2A))
             ) {
-                Image(
-                    painter = painterResource(id = sensorDrawableRes(sensor.assetId)),
-                    contentDescription = sensor.nameAr,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
+                val workbenchRes = sensorDrawableRes(sensor.assetId)
+                if (workbenchRes != null) {
+                    Image(
+                        painter = painterResource(id = workbenchRes),
+                        contentDescription = "${sensor.nameAr} (صورة توضيحية عامة)",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    MissingSensorImagePlaceholder(Modifier.fillMaxSize())
+                }
                 // Subtle bottom gradient scrim for interactive pin pills
                 Box(
                     modifier = Modifier

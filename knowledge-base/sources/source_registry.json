@@ -1,0 +1,72 @@
+{
+  "SRC_MAN_SD812A": {
+    "title": "MAN SD 812a en (2006) Fault Messages",
+    "url": "https://www.truckspares365.co.uk/hub/wp-content/uploads/2022/08/MAN-Fault-Messages-PDF-Manual.pdf",
+    "documentNumber": "81.99596-4772",
+    "revision": "2006",
+    "totalPages": 203,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  },
+  "SRC_MAN_SD812C": {
+    "title": "MAN SD 812c en-online (04.2013)",
+    "url": "https://pdfcoffee.com/2013-fault-codes-pdf-free.html",
+    "documentNumber": null,
+    "revision": "04.2013",
+    "totalPages": 286,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  },
+  "SRC_MAN_T18_EDC7": {
+    "title": "MAN T18 EDC7 Common Rail",
+    "url": "https://pdfcoffee.com/man-t18-edc7-comon-rail-81992986842-eng-pdf-pdf-free.html",
+    "documentNumber": "81.99298-6842",
+    "revision": "6",
+    "totalPages": null,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  },
+  "SRC_MAN_EDC17": {
+    "title": "MAN EDC17 training",
+    "url": "https://www.scribd.com/document/811895942/MAN-EDC17",
+    "documentNumber": null,
+    "revision": null,
+    "totalPages": null,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  },
+  "SRC_MAN_FFR_LIST": {
+    "title": "MAN FFR fault codes list",
+    "url": "https://truckmanualshub.com/man-ffr-fault-codes-list/",
+    "documentNumber": null,
+    "revision": null,
+    "totalPages": null,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  },
+  "SRC_MAN_ZBR_LIST": {
+    "title": "MAN ZBR fault codes",
+    "url": "https://www.truck-manuals.net/man-fault-codes/man-fault-codes-zbr/",
+    "documentNumber": null,
+    "revision": null,
+    "totalPages": null,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  },
+  "SRC_MAN_RMI": {
+    "title": "MAN public RMI portal",
+    "url": "https://public.man.eu/portal/asp/en",
+    "documentNumber": null,
+    "revision": null,
+    "totalPages": null,
+    "license": "unknown",
+    "access": "not_accessed",
+    "notes": ""
+  }
+}

@@ -1,0 +1,2 @@
+# Data conflicts
+Resolved in `tools/kb_corrections.py`: FFR 03063 (now EDC2 timeout, was other meaning), 03200/03201 split per module, EDC 03779 (T18 p305), EDC 03929 (EGR Lambda monitoring, T18 p358). These follow the project brief and are UNVERIFIED until the cited pages are checked against the documents. Legacy FMI values were moved from keys to notes. No automated conflict detector exists yet (`detect_conflicts.py` not written).

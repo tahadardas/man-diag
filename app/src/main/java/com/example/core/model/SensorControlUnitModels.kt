@@ -167,5 +167,5 @@ data class ControlUnitVariant(
     val diagramIds: List<String> = emptyList(),
     val similarAliasesNoteAr: String? = null,
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_OEM
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )

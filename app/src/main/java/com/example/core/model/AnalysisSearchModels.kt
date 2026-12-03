@@ -17,7 +17,9 @@ data class DiagnosticHypothesis(
     val lowCostChecksFirstAr: List<String>,
     val requiredMeasurementsAr: List<String>,
     val reasoningTraceAr: List<String>,
-    val sourceRefs: List<String> = emptyList()
+    val sourceRefs: List<String> = emptyList(),
+    /** Independent axes: how dangerous the fault is vs how sure we are about the cause. */
+    val safetyPriority: SafetyPriority = SafetyPriority.NORMAL
 )
 
 @Serializable
@@ -29,7 +31,10 @@ data class CbrSimilarCase(
     val rootCauseFound: String,
     val repairApplied: String,
     val truckFamily: String,
-    val engineCode: String
+    val engineCode: String,
+    /** Workshop experience is a lead, never confirmed evidence for this vehicle. */
+    val confirmedEvidence: Boolean = false,
+    val matchNotesAr: List<String> = emptyList()
 )
 
 @Serializable
@@ -44,7 +49,9 @@ data class DiagnosticAnalysisResult(
     val missingMeasurementsToRequestAr: List<String>,
     val safetyAdvisoriesAr: List<String>,
     val similarWorkshopCases: List<CbrSimilarCase> = emptyList(),
-    val executionTimeMs: Long = 0L
+    val executionTimeMs: Long = 0L,
+    val historicalFaultsAr: List<String> = emptyList(),
+    val matchWarningsAr: List<String> = emptyList()
 )
 
 enum class SearchResultType {

@@ -158,7 +158,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "T-CAN",
         "toPinLabel": "Star",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -175,7 +175,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "ZBR2",
         "toPinLabel": "Star",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -192,7 +192,7 @@
         "circuitGroupId": "I_CAN",
         "fromPinLabel": "ZBR2",
         "toPinLabel": "INST",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_MAN_PORTAL"
         ]
@@ -209,7 +209,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "Star",
         "toPinLabel": "EDC",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -226,7 +226,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "Star",
         "toPinLabel": "TCU",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -243,7 +243,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "Star",
         "toPinLabel": "EBS5",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -260,7 +260,7 @@
         "circuitGroupId": "EXHAUST_CAN",
         "fromPinLabel": "B25 (CAN-H)",
         "toPinLabel": "SCR DCU",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -271,7 +271,7 @@
       "SRC_ISO_11898",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_edc7_power",
@@ -367,7 +367,7 @@
         "circuitGroupId": "EDC_TERM_30",
         "fromPinLabel": "B+",
         "toPinLabel": "30",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -384,7 +384,7 @@
         "circuitGroupId": "EDC_TERM_30",
         "fromPinLabel": "87",
         "toPinLabel": "A01, A07, A12, A13",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -401,7 +401,7 @@
         "circuitGroupId": "EDC_TERM_15",
         "fromPinLabel": "15",
         "toPinLabel": "B36",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -418,7 +418,7 @@
         "circuitGroupId": "EDC_TERM_31",
         "fromPinLabel": "GND",
         "toPinLabel": "A03, A09, A14, A15",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -427,7 +427,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_cr_5v_sensors",
@@ -508,7 +508,7 @@
         "circuitGroupId": "SENSOR_5V_BUS",
         "fromPinLabel": "EDC 5V",
         "toPinLabel": "Rail Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -525,7 +525,7 @@
         "circuitGroupId": "SENSOR_5V_BUS",
         "fromPinLabel": "EDC 5V",
         "toPinLabel": "Boost Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -542,7 +542,7 @@
         "circuitGroupId": "SENSOR_5V_BUS",
         "fromPinLabel": "EDC 5V",
         "toPinLabel": "Oil Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -551,7 +551,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_ffr_zbr_gateway",
@@ -632,7 +632,7 @@
         "circuitGroupId": "FFR_POWER",
         "fromPinLabel": "F371",
         "toPinLabel": "T30",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -666,7 +666,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "FFR",
         "toPinLabel": "ZBR2",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -754,7 +754,7 @@
         "circuitGroupId": "ABS_SENSORS",
         "fromPinLabel": "EBS",
         "toPinLabel": "Wheel Sensors",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -771,7 +771,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "EBS",
         "toPinLabel": "ECAS",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -788,7 +788,7 @@
         "circuitGroupId": "ECAS_LEVEL",
         "fromPinLabel": "ECAS",
         "toPinLabel": "Height Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -797,7 +797,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_scr_denox",
@@ -882,7 +882,7 @@
         "circuitGroupId": "EXHAUST_CAN",
         "fromPinLabel": "B25",
         "toPinLabel": "DCU",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -899,7 +899,7 @@
         "circuitGroupId": "EXHAUST_CAN",
         "fromPinLabel": "CAN",
         "toPinLabel": "NOx",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC17CV42"
         ]
@@ -926,7 +926,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_edc7_pinout_sensors",
@@ -1058,7 +1058,7 @@
         "circuitGroupId": "EDC_POWER",
         "fromPinLabel": "K171/87",
         "toPinLabel": "A01,A07,A12,A13",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -1075,7 +1075,7 @@
         "circuitGroupId": "EDC_KL15",
         "fromPinLabel": "KL15",
         "toPinLabel": "B36",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -1092,7 +1092,7 @@
         "circuitGroupId": "EDC_GND",
         "fromPinLabel": "31000",
         "toPinLabel": "A03,A09,A14,A15",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -1169,7 +1169,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_ffr_edc_interconnect",
@@ -1274,7 +1274,7 @@
         "circuitGroupId": "FFR_PWR",
         "fromPinLabel": "F371",
         "toPinLabel": "X1/1",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -1466,7 +1466,7 @@
         "circuitGroupId": "T_CAN",
         "fromPinLabel": "X1/4,5",
         "toPinLabel": "T1/4,T1/5",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]

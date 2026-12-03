@@ -7,20 +7,33 @@ import com.example.core.model.BatchFaultRow
 import com.example.core.model.CbrSimilarCase
 import com.example.core.model.DiagnosticAnalysisResult
 import com.example.core.model.DiagnosticHypothesis
+import com.example.core.model.DiagnosticMeasurement
 import com.example.core.model.DiagnosticRule
 import com.example.core.model.EvidenceConfidence
 import com.example.core.model.FaultCodeEntry
+import com.example.core.model.FaultCodeSystem
+import com.example.core.model.FaultIdentity
+import com.example.core.model.FaultLookupContext
+import com.example.core.model.FaultMatchQuality
 import com.example.core.model.FaultSeverity
 import com.example.core.model.FaultStatus
+import com.example.core.model.MeasurementOutcome
+import com.example.core.model.MeasurementSpec
+import com.example.core.model.RequiredFaultCondition
+import com.example.core.model.RuleMatchMode
+import com.example.core.model.SafetyPriority
 import com.example.core.model.SensorSpec
 import com.example.core.model.WiringDiagram
 import com.example.core.model.WorkshopKnowledgeEntry
+import com.example.core.wiring.SharedCircuitStatus
 import com.example.core.wiring.WiringGraphTracer
+import com.example.core.wiring.WiringVehicleContext
 
 /**
- * Section 17 & 30: Production Offline Kotlin Rule-Based Diagnostic Engine.
- * Executes deterministic 12-step fault correlation with ZERO AI/LLM calls,
- * ZERO fabricated probability percentages, and strict diagram verification for shared circuits.
+ * Deterministic offline rule engine. No AI/LLM calls, no fabricated probabilities.
+ * Decisions are made on [FaultIdentity] (module + system + canonical code + FMI), never on bare code numbers.
+ * Stored faults never trigger current-fault rules. Evidence strength comes only from structured
+ * measurements tied to documented specifications, never from free-text notes.
  */
 class RuleBasedDiagnosticProvider(
     private val faultCatalog: () -> List<FaultCodeEntry>,
@@ -28,11 +41,24 @@ class RuleBasedDiagnosticProvider(
     private val sensorsCatalog: () -> List<SensorSpec>,
     private val diagramsCatalog: () -> List<WiringDiagram>,
     private val workshopCasesCatalog: () -> List<WorkshopKnowledgeEntry>,
+    private val measurementSpecsCatalog: () -> List<MeasurementSpec> = { emptyList() },
+    private val verifiableSourceIds: () -> Set<String>? = { null },
     private val wiringTracer: WiringGraphTracer = WiringGraphTracer()
 ) : DiagnosticAssistantProvider {
 
-    override val providerName: String = "MAN Rule-Based Deterministic Engine v1.0"
+    override val providerName: String = "MAN Rule-Based Deterministic Engine v2.0"
     override val isOfflineDeterministic: Boolean = true
+
+    private data class Evaluated(
+        val row: BatchFaultRow,
+        val family: String,
+        val variant: String?,
+        val identity: FaultIdentity,
+        val entry: FaultCodeEntry?,
+        val quality: FaultMatchQuality,
+        val warnings: List<String>,
+        val allowed: Boolean
+    )
 
     override fun analyze(context: DiagnosticContext): DiagnosticAnalysisResult {
         val startNs = System.nanoTime()
@@ -41,295 +67,401 @@ class RuleBasedDiagnosticProvider(
         val sensors = sensorsCatalog()
         val diagrams = diagramsCatalog()
         val workshopCases = workshopCasesCatalog()
+        val specs = measurementSpecsCatalog().associateBy { it.id }
+        val index = FaultCatalogIndex(catalog)
 
-        // Step 1: Vehicle / Engine / Module Context
         val vehicleSummary = buildString {
             append(context.truckFamily ?: "غير محدد")
             context.engineCode?.takeIf { it.isNotBlank() }?.let { append(" | محرك: $it") }
             context.ecuVariantCode?.takeIf { it.isNotBlank() }?.let { append(" | وحدة: $it") }
         }
+        val engineId = context.engineVariantId ?: context.engineCode?.takeIf { it.isNotBlank() }
+        val ctxEcu = ModuleAliasRegistry.resolve(context.ecuVariantCode)
 
-        // Step 2: Match codes strictly by module + code + FMI (preserve unknowns!)
-        val matchedEntries = mutableListOf<Pair<BatchFaultRow, FaultCodeEntry>>()
+        // Step 2: strict context-aware matching
+        val evaluated = mutableListOf<Evaluated>()
         val unknownRows = mutableListOf<BatchFaultRow>()
-        val seenKeys = mutableSetOf<String>()
+        val matchWarnings = linkedSetOf<String>()
+        val seen = mutableSetOf<FaultIdentity>()
         var duplicates = 0
 
         for (row in context.faults) {
-            val codeNorm = TextNormalizer.normalizeFaultCodePreserveLeadingZeros(row.rawCode)
-            if (codeNorm.isBlank()) continue
-            val dedup = "${row.moduleCode.uppercase()}|$codeNorm|${row.fmi ?: -1}"
-            if (!seenKeys.add(dedup)) {
-                duplicates++
-            }
-            val match = FaultCodeParser.findBestCatalogMatch(catalog, row.moduleCode, codeNorm, row.fmi)
-            if (match != null) {
-                matchedEntries.add(row to match)
-            } else {
-                unknownRows.add(row.copy(isUnknown = true))
+            val canon = FaultMatcher.canonicalCode(row.rawCode)
+            if (canon.isBlank()) continue
+            val rowRef = ModuleAliasRegistry.resolveOrPreserve(row.moduleVariant ?: row.moduleCode)
+            val variant = rowRef.variant ?: ctxEcu?.takeIf { it.family == rowRef.family }?.variant
+            val lookup = FaultLookupContext(
+                manufacturer = context.manufacturer,
+                vehicleGenerationId = context.truckGeneration,
+                engineVariantId = engineId,
+                moduleFamilyCode = rowRef.family,
+                moduleVariantId = variant,
+                hardwarePartNumber = context.hardwarePartNumber,
+                softwareVersion = context.softwareVersion,
+                codeSystem = row.codeSystem,
+                vehicleVin = context.vehicleVin
+            )
+            val match = FaultMatcher.match(index, lookup, row.rawCode, row.fmi)
+            val identity = FaultIdentity(
+                moduleVariantId = variant ?: rowRef.family,
+                codeSystem = match.exactMatch?.key?.codeSystem ?: row.codeSystem ?: FaultCodeSystem.MAN_MANUFACTURER,
+                canonicalCode = canon,
+                fmi = row.fmi
+            )
+            if (!seen.add(identity)) duplicates++
+            match.warnings.forEach { matchWarnings.add("${rowRef.family} ${row.rawCode}: $it") }
+            val ev = Evaluated(row, rowRef.family, variant, identity, match.exactMatch, match.quality, match.warnings, match.diagnosticAllowed)
+            evaluated.add(ev)
+            if (match.quality == FaultMatchQuality.NOT_FOUND || match.quality == FaultMatchQuality.CONTEXT_MISMATCH ||
+                match.quality == FaultMatchQuality.AMBIGUOUS
+            ) {
+                unknownRows.add(row.copy(isUnknown = true, matchQuality = match.quality))
             }
         }
 
-        val activeCodeSet = matchedEntries.map { it.second.key.code }.toSet()
-        val activeModuleSet = matchedEntries.map { it.second.issuingModuleCode.uppercase() }.toSet()
-        val activeFmiSet = matchedEntries.mapNotNull { it.first.fmi }.toSet()
+        val usable = evaluated.filter { it.allowed && it.entry != null }
+        // Step: active / stored / intermittent / unknown-status separation
+        val currentSet = usable.filter { it.row.status != FaultStatus.STORED }
+        val storedSet = usable.filter { it.row.status == FaultStatus.STORED }
 
-        // Step 3 & 4: Extract linked sensors/components & verify shared circuit from actual diagrams
-        val linkedSensorIds = matchedEntries.flatMap { it.second.relatedSensorIds }.toSet()
-        val verifiedSharedCircuit = wiringTracer.findVerifiedSharedCircuit(diagrams, linkedSensorIds)
+        val currentFamilies = currentSet.map { it.family }.toSet()
+        val currentIds = currentSet.map { it.identity }.toSet()
+
+        val linkedSensorIds = currentSet.flatMap { it.entry!!.relatedSensorIds }.toSet()
+        val wiringCtx = WiringVehicleContext(engineId = engineId, generationId = context.truckGeneration, moduleVariantId = ctxEcu?.variant)
+        val sharedFinding = wiringTracer.findSharedCircuit(diagrams, linkedSensorIds, wiringCtx, verifiableSourceIds())
+        val verifiedShared = sharedFinding?.takeIf { it.status == SharedCircuitStatus.VERIFIED_SHARED_CIRCUIT }
 
         val hypotheses = mutableListOf<DiagnosticHypothesis>()
+        val coveredIdentities = mutableSetOf<FaultIdentity>()
         val safetyAdvisories = linkedSetOf<String>()
         val missingMeasurements = linkedSetOf<String>()
 
-        // Safety checks for braking / high-pressure / steering systems
-        if (activeModuleSet.any { it in setOf("EBS", "ABS") }) {
+        if (currentFamilies.any { it in setOf("EBS", "ABS", "ESP") }) {
             safetyAdvisories.add("تنبيه سلامة (EBS/ABS): أنظمة الفرامل حرجة للسلامة؛ يُمنع حقن جهد خارجي أو فصل الحساسات أثناء تشغيل الكونتاك دون تطبيق إجراءات MAN المعتمدة.")
         }
-        if (activeCodeSet.any { it in setOf("03776", "03779", "00094") }) {
+        if (currentSet.any { it.family == "EDC" && it.identity.canonicalCode in setOf("3776", "3779", "94") }) {
             safetyAdvisories.add("تحذير ضغط عالٍ (Common Rail): ضغط مسطرة الوقود يصل إلى 1600-1800 بار؛ لا تفك أي مواسير ضغط عالٍ والمحرك يعمل أو قبل هبوط الضغط بالكامل.")
         }
         if (unknownRows.isNotEmpty()) {
-            safetyAdvisories.add("يوجد ${unknownRows.size} كود غير مسجل في قاعدة المعرفة الحالية — لم يتم توليد أي تفسير تخميني لها.")
+            safetyAdvisories.add("يوجد ${unknownRows.size} كود غير مسجل أو غير محسوم المطابقة في قاعدة المعرفة — لم يتم توليد أي تفسير تخميني لها.")
+        }
+        evaluated.filter { it.quality == FaultMatchQuality.FMI_MISMATCH }.forEach {
+            safetyAdvisories.add("${it.family} ${it.row.rawCode}: FMI المقروء (${it.row.fmi}) لا يطابق التعريف الموثق — لم تُفعّل إجراءات تشخيصية خاصة بـ FMI آخر.")
         }
 
-        // Step 5 & 6: Evaluate Declarative Diagnostic Rules (Primary vs Secondary Consequence)
+        // Step 5/6: declarative rules on linked conditions
         for (rule in rules) {
-            val cond = rule.condition
-            val matchingRuleCodes = cond.requiredFaultCodes.filter { req ->
-                activeCodeSet.any { it.equals(req, ignoreCase = true) || it.toIntOrNull() == req.toIntOrNull() }
+            val conds = conditionsOf(rule)
+            val pool = currentSet.filter { it.row.status in (conds.firstOrNull()?.first?.acceptedStatuses ?: DEFAULT_STATUSES) }
+            val satisfied = conds.map { (c, fams) ->
+                c to pool.filter { satisfies(it, c, fams) }
             }
-            if (matchingRuleCodes.size < cond.minMatchingCodes) continue
+            val metCount = satisfied.count { it.second.isNotEmpty() }
+            val needed = if (rule.condition.matchMode == RuleMatchMode.ALL) conds.size
+            else rule.condition.minMatchingCodes.coerceAtLeast(1)
+            if (conds.isEmpty() || metCount < needed) continue
 
-            if (cond.requiredModuleCodes.isNotEmpty() &&
-                cond.requiredModuleCodes.none { reqMod -> activeModuleSet.any { it.equals(reqMod, ignoreCase = true) } }
-            ) {
-                continue
-            }
-
-            if (cond.requiredFmis.isNotEmpty() && activeFmiSet.isNotEmpty() &&
-                cond.requiredFmis.none { it in activeFmiSet }
-            ) {
-                continue
-            }
-
-            // CRITICAL GUARDRAIL (Section 17): Never claim shared supply/ground unless proven by diagram!
-            if (cond.requiresVerifiedSharedCircuit) {
-                val proven = verifiedSharedCircuit != null &&
-                    (cond.sharedCircuitId == null || verifiedSharedCircuit.second == cond.sharedCircuitId)
+            if (rule.condition.requiresVerifiedSharedCircuit) {
+                val proven = verifiedShared != null &&
+                    (rule.condition.sharedCircuitId == null || verifiedShared.circuitGroupId == rule.condition.sharedCircuitId)
                 if (!proven) continue
             }
 
-            // Step 9 & 10: Re-evaluate confidence dynamically based on technician's entered measurements
-            val adjustedConfidence = adjustConfidenceFromMeasurements(
-                base = rule.confidence,
-                category = rule.category,
-                recordedMeasurements = context.recordedMeasurements,
-                matchingCount = matchingRuleCodes.size,
-                hasActiveFault = matchedEntries.any { it.first.status == FaultStatus.ACTIVE && it.second.key.code in matchingRuleCodes }
-            )
-
+            val contributing = satisfied.flatMap { it.second }.distinctBy { it.identity }
+            val matchingCodes = contributing.map { it.row.rawCode }.distinct()
+            val (confidence, measurementTrace) = adjustConfidence(rule, contributing, context.structuredMeasurements, specs)
             val trace = mutableListOf(
-                "تطابق ${matchingRuleCodes.size} كود مع القاعدة (${rule.ruleId}): ${matchingRuleCodes.joinToString(", ")}",
+                "تطابق ${contributing.size} عطل مرتبط بالقاعدة (${rule.ruleId}): ${contributing.joinToString(", ") { "${it.family} ${it.row.rawCode}" + (it.row.fmi?.let { f -> "/FMI$f" } ?: "") }}",
                 "فئة التحليل: ${rule.category}"
             )
-            if (cond.requiresVerifiedSharedCircuit && verifiedSharedCircuit != null) {
-                trace.add("تم إثبات وجود دائرة مشتركة (${verifiedSharedCircuit.second}) من المخطط الموثق: ${verifiedSharedCircuit.first.titleAr}")
+            if (rule.condition.requiresVerifiedSharedCircuit && verifiedShared != null) {
+                trace.add("تم إثبات دائرة مشتركة (${verifiedShared.circuitGroupId}) على مستوى الأطراف من المخطط الموثق: ${verifiedShared.diagram.titleAr}")
             }
-            if (context.recordedMeasurements.isNotEmpty()) {
-                trace.add("تم تحديث الترتيب اعتماداً على ${context.recordedMeasurements.size} قياس ميداني مدخل.")
-            }
-
-            val secondaryFound = rule.secondaryConsequenceCodes.filter { sec ->
-                activeCodeSet.any { it.equals(sec, ignoreCase = true) || it.toIntOrNull() == sec.toIntOrNull() }
+            trace.addAll(measurementTrace)
+            val secondaryFound = rule.secondaryConsequenceCodes.mapNotNull { sec ->
+                val canon = FaultMatcher.canonicalCode(sec)
+                currentSet.firstOrNull { it.identity.canonicalCode == canon && it !in contributing }
             }
             if (secondaryFound.isNotEmpty()) {
-                trace.add("أكواد تابعة محتملة ناتجة عن العطل الأولي: ${secondaryFound.joinToString(", ")}")
+                trace.add("أكواد تابعة محتملة: ${secondaryFound.joinToString(", ") { it.row.rawCode }}")
             }
-
+            val priority = contributing.map { SafetyClassifier.classify(it.entry!!) }.minByOrNull { it.ordinal } ?: SafetyPriority.NORMAL
             hypotheses.add(
                 DiagnosticHypothesis(
                     id = "hyp_${rule.ruleId}",
                     titleAr = rule.titleAr,
                     category = rule.category,
-                    confidence = adjustedConfidence,
+                    confidence = confidence,
                     severity = rule.severity,
                     rootCauseExplanationAr = rule.explanationAr,
-                    primaryCodes = matchingRuleCodes,
-                    secondaryCodes = secondaryFound,
+                    primaryCodes = matchingCodes,
+                    secondaryCodes = secondaryFound.map { it.row.rawCode },
                     matchedRuleId = rule.ruleId,
-                    verifiedSharedCircuitId = if (cond.requiresVerifiedSharedCircuit) verifiedSharedCircuit?.second else null,
+                    verifiedSharedCircuitId = if (rule.condition.requiresVerifiedSharedCircuit) verifiedShared?.circuitGroupId else null,
                     lowCostChecksFirstAr = rule.lowCostChecksFirstAr,
                     requiredMeasurementsAr = rule.requiredMeasurementsAr,
                     reasoningTraceAr = trace,
-                    sourceRefs = rule.sourceRefs
+                    sourceRefs = rule.sourceRefs,
+                    safetyPriority = priority
                 )
             )
+            coveredIdentities.addAll(contributing.map { it.identity })
+            coveredIdentities.addAll(secondaryFound.map { it.identity })
             missingMeasurements.addAll(rule.requiredMeasurementsAr)
         }
 
-        // Dynamic verified shared-circuit hypothesis if multiple sensors fail AND diagram proves shared bus/supply
-        if (linkedSensorIds.size >= 2 && verifiedSharedCircuit != null &&
-            hypotheses.none { it.verifiedSharedCircuitId == verifiedSharedCircuit.second }
-        ) {
-            val (diagram, groupId) = verifiedSharedCircuit
-            val sensorNames = sensors.filter { it.id in linkedSensorIds }.map { it.nameAr }
+        // Shared-circuit hypotheses: verified vs reference-only are different claims.
+        if (sharedFinding != null && linkedSensorIds.size >= 2 && hypotheses.none { it.verifiedSharedCircuitId == sharedFinding.circuitGroupId }) {
+            val names = sensors.filter { it.id in sharedFinding.connectedEntityIds }.map { it.nameAr }
+            val verified = sharedFinding.status == SharedCircuitStatus.VERIFIED_SHARED_CIRCUIT
             hypotheses.add(
                 DiagnosticHypothesis(
-                    id = "hyp_shared_${diagram.id}_$groupId",
-                    titleAr = "احتمال خلل في دائرة مشتركة مثبتة بالمخطط ($groupId)",
-                    category = "SHARED_CIRCUIT",
-                    confidence = EvidenceConfidence.SUPPORTED_HYPOTHESIS,
+                    id = "hyp_shared_${sharedFinding.diagram.id}_${sharedFinding.circuitGroupId}",
+                    titleAr = if (verified) "احتمال خلل في دائرة مشتركة مثبتة بالمخطط (${sharedFinding.circuitGroupId})"
+                    else "فرضية دائرة مرجعية مشتركة (${sharedFinding.circuitGroupId}) — غير مثبتة",
+                    category = if (verified) "SHARED_CIRCUIT" else "REFERENCE_CIRCUIT_HYPOTHESIS",
+                    confidence = if (verified) EvidenceConfidence.SUPPORTED_HYPOTHESIS else EvidenceConfidence.NEEDS_VERIFICATION,
                     severity = FaultSeverity.HIGH,
-                    rootCauseExplanationAr = "تتشارك المكونات (${sensorNames.joinToString("، ")}) المسار ($groupId) في المخطط (${diagram.titleAr}). تحقق من التغذية أو الأرضي أو نقطة التوزيع قبل استبدال الحساسات.",
-                    primaryCodes = activeCodeSet.toList(),
+                    rootCauseExplanationAr = (if (verified) "تتشارك المكونات " else "قد تتشارك المكونات ") +
+                        "(${names.joinToString("، ")}) المسار (${sharedFinding.circuitGroupId}) في المخطط (${sharedFinding.diagram.titleAr}). " +
+                        if (verified) "تحقق من التغذية أو الأرضي أو نقطة التوزيع قبل استبدال الحساسات."
+                        else "المخطط مرجعي فقط — تحقق من المخطط الأصلي للمركبة قبل افتراض اشتراك الدائرة.",
+                    primaryCodes = currentSet.map { it.row.rawCode }.distinct(),
                     secondaryCodes = emptyList(),
-                    verifiedSharedCircuitId = groupId,
+                    verifiedSharedCircuitId = if (verified) sharedFinding.circuitGroupId else null,
                     lowCostChecksFirstAr = listOf(
-                        "فحص الفيوز والريليه المغذي للدائرة ($groupId)",
-                        "فحص الفيشة المشتركة والتأكد من عدم وجود تآكل أو تسرب زيت محرك داخل الفيشة",
+                        "فحص الفيوز والريليه المغذي للدائرة (${sharedFinding.circuitGroupId})",
+                        "فحص الفيشة المشتركة والتأكد من عدم وجود تآكل أو تسرب زيت داخل الفيشة",
                         "قياس هبوط الجهد على خط التغذية والأرضي تحت الحمل"
                     ),
                     requiredMeasurementsAr = listOf(
                         "جهد التغذية عند الفيشة المشتركة مع الكونتاك ON",
-                        "هبوط الجهد على خط الأرضي Terminal 31 (< 0.2V)"
+                        "هبوط الجهد على خط الأرضي (المرجع بحسب المخطط الأصلي)"
                     ),
                     reasoningTraceAr = listOf(
-                        "تم التحقق برمجياً من الرسم البياني للمخطط (${diagram.titleAr}) وإثبات الاشتراك الفعلي في المجموعة ($groupId)."
+                        if (verified) "تحقق برمجي على مستوى الأطراف من وجود شبكة مشتركة موثقة المصدر."
+                        else "REFERENCE_CIRCUIT_HYPOTHESIS: ${sharedFinding.reasonsAr.joinToString(" ")}"
                     ),
-                    sourceRefs = diagram.sourceRefs
+                    sourceRefs = sharedFinding.diagram.sourceRefs
                 )
             )
         }
 
-        // Step 6b: Individual fault fallback hypotheses for matched codes not covered by multi-code rules
-        val coveredCodes = hypotheses.flatMap { it.primaryCodes + it.secondaryCodes }.toSet()
-        for ((row, entry) in matchedEntries) {
-            if (entry.key.code in coveredCodes) continue
-            val conf = if (row.status == FaultStatus.ACTIVE) {
-                EvidenceConfidence.SUPPORTED_HYPOTHESIS
-            } else {
-                EvidenceConfidence.NEEDS_VERIFICATION
-            }
-            hypotheses.add(
-                DiagnosticHypothesis(
-                    id = "hyp_single_${entry.id}",
-                    titleAr = "${entry.issuingModuleCode} ${entry.key.code}: ${entry.titleAr}",
-                    category = entry.issuingModuleCode,
-                    confidence = conf,
-                    severity = entry.severity,
-                    rootCauseExplanationAr = entry.descriptionAr,
-                    primaryCodes = listOf(entry.key.code),
-                    secondaryCodes = emptyList(),
-                    lowCostChecksFirstAr = entry.diagnosticStepsAr.take(3),
-                    requiredMeasurementsAr = entry.expectedValuesAr,
-                    reasoningTraceAr = listOf(
-                        "مطابقة مباشرة للكود ${entry.key.code} على وحدة ${entry.issuingModuleCode} بحالة (${row.status.labelAr()}).",
-                        "درجة التوثيق: ${entry.verificationStatus.labelAr()}"
-                    ),
-                    sourceRefs = entry.sourceRefs
-                )
-            )
+        // Step 6b: single-fault hypotheses for uncovered identities
+        for (ev in currentSet) {
+            if (ev.identity in coveredIdentities) continue
+            val entry = ev.entry!!
+            val conf = if (ev.row.status == FaultStatus.ACTIVE && ev.quality != FaultMatchQuality.FAMILY_REFERENCE_ONLY)
+                EvidenceConfidence.SUPPORTED_HYPOTHESIS else EvidenceConfidence.NEEDS_VERIFICATION
+            hypotheses.add(singleHypothesis(ev, conf, "حالة العطل: ${ev.row.status.labelAr()}"))
             missingMeasurements.addAll(entry.expectedValuesAr)
         }
+        val historical = mutableListOf<String>()
+        for (ev in storedSet) {
+            val entry = ev.entry!!
+            historical.add("${ev.family} ${ev.row.rawCode}: ${entry.titleAr}")
+            hypotheses.add(
+                singleHypothesis(ev, EvidenceConfidence.NEEDS_VERIFICATION, "عطل مخزن (تاريخي) — لا يُعامل كعطل حالي ولم يُفعّل قواعد الأعطال الحالية.")
+                    .copy(category = "HISTORICAL")
+            )
+        }
 
-        // Step 7: Rank hypotheses strictly by EvidenceConfidence then Severity (no fake percentages!)
-        val rankedHypotheses = hypotheses.sortedWith(
-            compareBy<DiagnosticHypothesis> { it.confidence.ordinal }
+        // Step 7: rank — safety priority first, then evidence strength, then severity
+        val ranked = hypotheses.sortedWith(
+            compareBy<DiagnosticHypothesis> { it.safetyPriority.ordinal }
+                .thenBy { it.confidence.ordinal }
                 .thenBy { it.severity.ordinal }
                 .thenByDescending { it.primaryCodes.size }
         )
 
-        // Step 8 & 11: Build practical lowest-cost-first action plan
         val actionPlan = linkedSetOf<String>()
-        if (matchedEntries.size > 1) {
-            actionPlan.add("1. افحص الأعطال النشطة (Active) وأكواد التغذية والاتصال CAN قبل مسح الذاكرة أو تبديل أي قطعة.")
+        ranked.filter { it.safetyPriority == SafetyPriority.CRITICAL_SAFETY }.take(2).forEach { h ->
+            actionPlan.add("⚠ أولوية سلامة: ${h.titleAr} — عالج هذا البند أو اعزل الخطر قبل أي فحص آخر.")
         }
-        rankedHypotheses.take(4).forEach { hyp ->
-            hyp.lowCostChecksFirstAr.forEach { step -> actionPlan.add(step) }
+        if (currentSet.size > 1) {
+            actionPlan.add("افحص الأعطال الحالية وأكواد التغذية والاتصال CAN قبل مسح الذاكرة أو تبديل أي قطعة.")
         }
+        ranked.filter { it.category != "HISTORICAL" }.take(4).forEach { h -> h.lowCostChecksFirstAr.forEach { actionPlan.add(it) } }
         if (actionPlan.isEmpty() && unknownRows.isNotEmpty()) {
-            actionPlan.add("الكود المدخل غير موجود في القاعدة الحالية — استورد حزمة بيانات MAN-cats الرسمية أو أضف ملاحظة خبرة ورشة.")
+            actionPlan.add("الكود المدخل غير موجود في القاعدة الحالية — استورد حزمة بيانات رسمية أو أضف ملاحظة خبرة ورشة.")
         }
 
-        // Case-Based Reasoning (CBR) offline lookup against Workshop Knowledge Base
-        val similarCases = findSimilarWorkshopCases(
-            workshopCases = workshopCases,
-            codes = activeCodeSet + unknownRows.map { it.rawCode },
-            symptoms = context.symptoms
-        )
-
+        val similarCases = findSimilarWorkshopCases(workshopCases, evaluated, engineId, context.symptoms)
         val elapsedMs = (System.nanoTime() - startNs) / 1_000_000L
 
         return DiagnosticAnalysisResult(
             vehicleContextSummaryAr = vehicleSummary,
             totalCodesAnalyzed = context.faults.count { it.rawCode.isNotBlank() },
-            matchedKnownCodesCount = matchedEntries.size,
+            matchedKnownCodesCount = usable.size,
             unknownCodes = unknownRows,
             duplicateCodesCount = duplicates,
-            hypotheses = rankedHypotheses,
+            hypotheses = ranked,
             prioritizedActionPlanAr = actionPlan.toList(),
             missingMeasurementsToRequestAr = missingMeasurements.take(6).toList(),
             safetyAdvisoriesAr = safetyAdvisories.toList(),
             similarWorkshopCases = similarCases,
-            executionTimeMs = elapsedMs
+            executionTimeMs = elapsedMs,
+            historicalFaultsAr = historical,
+            matchWarningsAr = matchWarnings.toList()
         )
     }
 
-    private fun adjustConfidenceFromMeasurements(
-        base: EvidenceConfidence,
-        category: String,
-        recordedMeasurements: Map<String, String>,
-        matchingCount: Int,
-        hasActiveFault: Boolean
-    ): EvidenceConfidence {
-        if (recordedMeasurements.isEmpty()) {
-            return if (!hasActiveFault && base == EvidenceConfidence.STRONG_EVIDENCE) {
-                EvidenceConfidence.SUPPORTED_HYPOTHESIS
-            } else {
-                base
-            }
+    private fun singleHypothesis(ev: Evaluated, conf: EvidenceConfidence, statusNote: String): DiagnosticHypothesis {
+        val entry = ev.entry!!
+        return DiagnosticHypothesis(
+            id = "hyp_single_${entry.id}_${ev.row.rowId}",
+            titleAr = "${ev.family} ${ev.row.rawCode}: ${entry.titleAr}",
+            category = ev.family,
+            confidence = conf,
+            severity = entry.severity,
+            rootCauseExplanationAr = entry.descriptionAr,
+            primaryCodes = listOf(ev.row.rawCode),
+            secondaryCodes = emptyList(),
+            lowCostChecksFirstAr = entry.diagnosticStepsAr.take(3),
+            requiredMeasurementsAr = entry.expectedValuesAr,
+            reasoningTraceAr = listOf(
+                "مطابقة ${ev.quality.labelAr()} للكود ${ev.row.rawCode} على ${ev.family}. $statusNote",
+                "درجة التوثيق: ${entry.verificationStatus.labelAr()}"
+            ) + ev.warnings,
+            sourceRefs = entry.sourceRefs,
+            safetyPriority = SafetyClassifier.classify(entry)
+        )
+    }
+
+    // ---- rule conditions -------------------------------------------------------------
+
+    private val DEFAULT_STATUSES = setOf(FaultStatus.ACTIVE, FaultStatus.INTERMITTENT, FaultStatus.UNKNOWN)
+
+    private fun conditionsOf(rule: DiagnosticRule): List<Pair<RequiredFaultCondition, Set<String>>> {
+        val c = rule.condition
+        if (c.requiredConditions.isNotEmpty()) {
+            return c.requiredConditions.map { it to emptySet() }
         }
-        val flatText = recordedMeasurements.values.joinToString(" ").lowercase()
-        return when {
-            category == "CAN" && (flatText.contains("open") || flatText.contains("120") || flatText.contains("0 ohm") || flatText.contains("مقطوع")) ->
-                EvidenceConfidence.STRONG_EVIDENCE
-            category == "POWER" && (flatText.contains("0v") || flatText.contains("18v") || flatText.contains("هبوط")) ->
-                EvidenceConfidence.STRONG_EVIDENCE
-            category == "FUEL_HP" && (flatText.contains("leak") || flatText.contains("تسريب") || flatText.contains("راجع")) ->
-                EvidenceConfidence.STRONG_EVIDENCE
-            matchingCount >= 2 && hasActiveFault -> base
-            else -> base
+        val families = c.requiredModuleCodes.map { ModuleAliasRegistry.resolveOrPreserve(it).family }.toSet()
+        val fmis = c.requiredFmis.toSet()
+        return c.requiredFaultCodes.map { code ->
+            RequiredFaultCondition(
+                canonicalCode = FaultMatcher.canonicalCode(code),
+                acceptedFmis = fmis
+            ) to families
         }
     }
 
+    private fun satisfies(ev: Evaluated, c: RequiredFaultCondition, families: Set<String>): Boolean {
+        val id = ev.identity
+        if (c.canonicalCode != id.canonicalCode) return false
+        if (families.isNotEmpty() && ev.family !in families) return false
+        if (c.moduleFamily != null && !c.moduleFamily.equals(ev.family, true)) return false
+        if (c.moduleVariantId != null && ev.variant != null && !c.moduleVariantId.equals(ev.variant, true)) return false
+        if (c.codeSystem != null && c.codeSystem != id.codeSystem) return false
+        // FMI is checked against THIS fault only.
+        if (c.acceptedFmis.isNotEmpty() && (id.fmi == null || id.fmi !in c.acceptedFmis)) return false
+        return ev.row.status in c.acceptedStatuses
+    }
+
+    // ---- evidence strength ---------------------------------------------------------------
+
+    private fun adjustConfidence(
+        rule: DiagnosticRule,
+        contributing: List<Evaluated>,
+        measurements: List<DiagnosticMeasurement>,
+        specs: Map<String, MeasurementSpec>
+    ): Pair<EvidenceConfidence, List<String>> {
+        val trace = mutableListOf<String>()
+        var level = rule.confidence.ordinal
+        // Codes alone never reach STRONG_EVIDENCE.
+        if (level == EvidenceConfidence.STRONG_EVIDENCE.ordinal) level = EvidenceConfidence.SUPPORTED_HYPOTHESIS.ordinal
+        if (contributing.any { it.quality == FaultMatchQuality.FAMILY_REFERENCE_ONLY }) {
+            level = maxOf(level, EvidenceConfidence.SUPPORTED_HYPOTHESIS.ordinal)
+        }
+        if (contributing.any { it.row.status != FaultStatus.ACTIVE }) {
+            level = maxOf(level, EvidenceConfidence.NEEDS_VERIFICATION.ordinal)
+            trace.add("حالة بعض الأعطال غير مؤكدة كنشطة — تم خفض درجة الثقة.")
+        }
+        var confirmed = false
+        for (specId in rule.condition.confirmingMeasurementSpecIds) {
+            val spec = specs[specId]
+            val m = measurements.filter { it.specificationId == specId }.maxByOrNull { it.recordedAtMillis } ?: continue
+            if (spec == null || !spec.verificationStatus.isSafeForPinMeasurement()) {
+                trace.add("قياس على مواصفة غير موثقة ($specId) — لم يُستخدم كدليل قوي.")
+                continue
+            }
+            when (effectiveOutcome(m, spec)) {
+                MeasurementOutcome.FAIL -> if (m.conditionId != null) {
+                    confirmed = true
+                    trace.add("قياس موثق فاشل (${spec.titleAr}) بشروط مسجلة.")
+                } else trace.add("قياس فاشل بدون شروط قياس مسجلة — لا يُعد دليلاً قوياً.")
+                MeasurementOutcome.PASS -> {
+                    level = maxOf(level, EvidenceConfidence.NEEDS_VERIFICATION.ordinal)
+                    trace.add("قياس موثق ناجح (${spec.titleAr}) يضعف هذه الفرضية.")
+                }
+                else -> trace.add("قياس غير حاسم (${spec.titleAr}).")
+            }
+        }
+        if (confirmed && contributing.all { it.row.status == FaultStatus.ACTIVE }) level = EvidenceConfidence.STRONG_EVIDENCE.ordinal
+        return EvidenceConfidence.values()[level] to trace
+    }
+
+    /** Numeric value vs documented range wins over the stated outcome; contradictions are inconclusive. */
+    internal fun effectiveOutcome(m: DiagnosticMeasurement, spec: MeasurementSpec): MeasurementOutcome {
+        val v = m.numericValue
+        val unitOk = m.unit == null || m.unit.equals(spec.unit, true)
+        if (v != null && unitOk && (spec.minExpected != null || spec.maxExpected != null)) {
+            val inRange = (spec.minExpected == null || v >= spec.minExpected) && (spec.maxExpected == null || v <= spec.maxExpected)
+            val computed = if (inRange) MeasurementOutcome.PASS else MeasurementOutcome.FAIL
+            if ((m.outcome == MeasurementOutcome.PASS || m.outcome == MeasurementOutcome.FAIL) && m.outcome != computed) {
+                return MeasurementOutcome.INCONCLUSIVE
+            }
+            return computed
+        }
+        if (!unitOk) return MeasurementOutcome.INCONCLUSIVE
+        return m.outcome
+    }
+
+    // ---- case based reasoning ---------------------------------------------------------------
+
     private fun findSimilarWorkshopCases(
         workshopCases: List<WorkshopKnowledgeEntry>,
-        codes: Set<String>,
+        evaluated: List<Evaluated>,
+        engineId: String?,
         symptoms: List<String>
     ): List<CbrSimilarCase> {
         if (workshopCases.isEmpty()) return emptyList()
-        val normCodes = codes.map { TextNormalizer.normalizeFaultCodePreserveLeadingZeros(it) }.toSet()
         val normSymptoms = symptoms.map { TextNormalizer.normalizeForSearch(it) }.filter { it.isNotBlank() }
-
         return workshopCases.mapNotNull { entry ->
-            val entryCodes = entry.faultCodes.map { TextNormalizer.normalizeFaultCodePreserveLeadingZeros(it) }
-            val matched = entryCodes.filter { it in normCodes }
+            if (!engineId.isNullOrBlank() && entry.engineCode.isNotBlank() && !entry.engineCode.equals(engineId, true)) return@mapNotNull null
+            val entryFamily = entry.moduleCode.takeIf { it.isNotBlank() }?.let { ModuleAliasRegistry.resolveOrPreserve(it).family }
+            val notes = mutableListOf<String>()
+            val matched = mutableListOf<String>()
+            var score = 0
+            for (raw in entry.faultCodes) {
+                val m = Regex("""^\s*([A-Za-z0-9]+)\s*[-/]\s*(\d{1,2})\s*$""").matchEntire(raw)
+                val code = FaultMatcher.canonicalCode(m?.groupValues?.get(1) ?: raw)
+                val entryFmi = m?.groupValues?.get(2)?.toIntOrNull()
+                val hit = evaluated.firstOrNull { ev ->
+                    ev.identity.canonicalCode == code &&
+                        entryFamily != null && ev.family == entryFamily &&
+                        (entryFmi == null || ev.row.fmi == null || ev.row.fmi == entryFmi)
+                }
+                if (hit != null) {
+                    matched.add(raw); score += 3
+                    if (entryFmi != null && hit.row.fmi == entryFmi) score += 1
+                }
+            }
             val symptomHits = entry.symptoms.count { s ->
                 val ns = TextNormalizer.normalizeForSearch(s)
                 normSymptoms.any { ns.contains(it) || it.contains(ns) }
             }
-            val score = matched.size * 3 + symptomHits
+            score += symptomHits
+            if (entryFamily == null) notes.add("الحالة بلا وحدة محددة — لم تُطابق الأكواد.")
+            if (engineId.isNullOrBlank()) notes.add("محرك المركبة غير محدد — المطابقة غير مؤكدة.")
             if (score > 0) {
                 CbrSimilarCase(
-                    workshopEntryId = entry.id,
-                    title = entry.title,
-                    overlapScore = score,
-                    matchedCodes = matched,
-                    rootCauseFound = entry.rootCauseFound,
-                    repairApplied = entry.repairApplied,
-                    truckFamily = entry.truckFamily,
-                    engineCode = entry.engineCode
+                    workshopEntryId = entry.id, title = entry.title, overlapScore = score, matchedCodes = matched,
+                    rootCauseFound = entry.rootCauseFound, repairApplied = entry.repairApplied,
+                    truckFamily = entry.truckFamily, engineCode = entry.engineCode,
+                    confirmedEvidence = false, matchNotesAr = notes + "خبرة ورشة — دليل إرشادي وليس تأكيداً لهذه المركبة."
                 )
             } else null
         }.sortedByDescending { it.overlapScore }.take(5)
