@@ -1,5 +1,9 @@
 package com.example.feature.controlunits
 
+import com.example.core.model.SourceReference
+import com.example.core.validation.GateContext
+import com.example.core.validation.SafetyDecision
+import com.example.core.validation.TechnicalSafetyGate
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -100,6 +104,8 @@ fun PinoutAndEcuScreen(
             kb.connectors.filter { it.moduleVariantId == selectedUnit.id || it.id in selectedUnit.connectorIds }
         }
         ControlUnitDetailScreen(
+            sources = kb.sources,
+            hardwarePartNumber = viewModel.getSelectedTruck()?.ecuPartNumber,
             unit = selectedUnit,
             connectors = unitConnectors,
             defaultTab = if (openPinoutDirectly && unitConnectors.isNotEmpty()) EcuDetailTab.PINOUT else EcuDetailTab.PINOUT.takeIf { unitConnectors.isNotEmpty() } ?: EcuDetailTab.OVERVIEW,
@@ -172,6 +178,8 @@ private enum class EcuDetailTab(val labelAr: String) {
 
 @Composable
 private fun ControlUnitDetailScreen(
+    sources: List<SourceReference>,
+    hardwarePartNumber: String?,
     unit: ControlUnitVariant,
     connectors: List<ConnectorSpec>,
     defaultTab: EcuDetailTab = EcuDetailTab.PINOUT,
@@ -340,7 +348,15 @@ private fun ControlUnitDetailScreen(
                     }
 
                     item {
-                        PinDetailInspectorCard(pin = selectedPin)
+                        PinDetailInspectorCard(
+                            pin = selectedPin,
+                            decision = selectedPin?.let {
+                                TechnicalSafetyGate.evaluatePin(
+                                    it, activeConnector, unit, sources,
+                                    GateContext(unit.id, hardwarePartNumber)
+                                )
+                            }
+                        )
                     }
 
                     item {
@@ -387,7 +403,7 @@ private fun ControlUnitDetailScreen(
                                                     )
                                                     if (!pin.expectedVoltageAr.isNullOrBlank()) {
                                                         Text(
-                                                            pin.expectedVoltageAr,
+                                                            "قيمة مرجعية: ${pin.expectedVoltageAr}",
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                                         )
@@ -601,7 +617,7 @@ private fun pinColor(pin: PinSpec): Color {
 }
 
 @Composable
-private fun PinDetailInspectorCard(pin: PinSpec?) {
+private fun PinDetailInspectorCard(pin: PinSpec?, decision: SafetyDecision?) {
     Card(
         modifier = Modifier.fillMaxWidth().testTag("pin_inspector_card"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -618,22 +634,30 @@ private fun PinDetailInspectorCard(pin: PinSpec?) {
                     CodePill("بن رقم ${pin.pinNumber ?: "غير موثق"}", pinColor(pin))
                     VerificationBadge(pin.verificationStatus)
                 }
-                if (!pin.verificationStatus.isSafeForPinMeasurement()) {
+                val approved = decision?.allowed == true
+                if (!approved) {
                     SafetyWarningBanner(
-                        text = "طرف مرجعي أو غير موثق برقم الشاصي — تحقق من مخطط MAN الرسمي لرقم VIN قبل القياس أو الحقن الكهربائي.",
-                        isCritical = pin.verificationStatus == VerificationStatus.MISSING
+                        text = SafetyDecision.REFERENCE_NOTICE_AR + "\n• " + decision?.missingAr.orEmpty().joinToString("\n• "),
+                        isCritical = pin.verificationStatus == VerificationStatus.MISSING ||
+                            pin.verificationStatus == VerificationStatus.CONFLICTING
                     )
                 }
                 KeyValueRow("وظيفة البن", pin.functionAr)
                 KeyValueRow("الوظيفة (EN)", pin.functionEn)
                 KeyValueRow("نوع الإشارة / الاتجاه", "${pin.signalType ?: "غير موثق"} • ${pin.direction?.labelAr() ?: "غير موثق"}")
-                KeyValueRow("القيمة والجهد المتوقع", pin.expectedVoltageAr)
-                KeyValueRow("شرط القياس ونقطة المرجع", "${pin.measurementConditionAr ?: "غير موثق"} | ${pin.referencePointAr ?: "أرضي البطارية"}")
                 KeyValueRow("رقم/لون السلك", "${pin.wireNumber ?: "غير موثق"} / ${pin.wireColor ?: "راجع رقم السلك"}")
                 KeyValueRow("الفيوز / الريليه", pin.fuseOrRelay)
-                if (pin.multimeterCheckStepsAr.isNotEmpty()) {
-                    Text("خطوات الفحص بالأفوميتر:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-                    pin.multimeterCheckStepsAr.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodySmall) }
+                if (approved) {
+                    KeyValueRow("القيمة والجهد المتوقع", pin.expectedVoltageAr)
+                    KeyValueRow("نقطة القياس المرجعية", pin.referencePointAr)
+                    KeyValueRow("الكونتاك / المحرك / الفيشة", "${pin.ignitionStateAr} | ${pin.engineStateAr} | ${pin.connectorStateAr}")
+                    KeyValueRow("شرط القياس", pin.measurementConditionAr)
+                    if (pin.multimeterCheckStepsAr.isNotEmpty()) {
+                        Text("خطوات الفحص بالأفوميتر:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                        pin.multimeterCheckStepsAr.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodySmall) }
+                    }
+                } else {
+                    KeyValueRow("قيمة مرجعية (ليست تعليمات قياس)", pin.expectedVoltageAr)
                 }
             }
         }
@@ -662,6 +686,9 @@ private fun EcuTestStepCard(
             }
             if (step.isPoweredResistanceProhibited) {
                 SafetyWarningBanner("ممنوع وضع الأوم (Ω) هنا أثناء توصيل الكهرباء!", isCritical = true)
+            }
+            if (!step.verificationStatus.isSafeForPinMeasurement()) {
+                SafetyWarningBanner(SafetyDecision.REFERENCE_NOTICE_AR + " طابق مخطط المركبة قبل لمس أي طرف.", isCritical = false)
             }
             KeyValueRow("مكان القياس", step.measurementLocationAr)
             KeyValueRow("المجس الأسود (COM)", step.blackProbeLocationAr)

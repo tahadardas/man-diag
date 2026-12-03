@@ -391,6 +391,14 @@ private fun SensorDetailCard(sensor: SensorSpec, onBack: () -> Unit) {
         }
 
         item { DetailListCard("أعراض تلف الحساس", sensor.failureSymptomsAr) }
+        if (!sensor.verificationStatus.isSafeForPinMeasurement()) {
+            item {
+                SafetyWarningBanner(
+                    text = "إجراءات الفحص والقيم أدناه مرجعية عامة وغير معتمدة لرقم قطعة محدد. لا تحقن جهداً خارجياً، ولا تقس المقاومة على دائرة مزودة بالطاقة.",
+                    isCritical = false
+                )
+            }
+        }
         item { DetailListCard("خطوات الفحص بالأفوميتر (Multimeter)", sensor.multimeterTestProcedureAr) }
         item { DetailListCard("خطوات الفحص بالأوسيلوسكوب (Oscilloscope)", sensor.oscilloscopeTestProcedureAr) }
         item { DetailListCard("فحص الضفيرة (Harness Verification)", sensor.harnessVerificationAr) }
