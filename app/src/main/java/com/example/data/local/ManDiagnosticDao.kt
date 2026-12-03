@@ -42,6 +42,21 @@ interface ManDiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSession(session: DiagnosticSessionEntity)
 
+    @Query("SELECT * FROM diagnostic_sessions WHERE id = :id")
+    suspend fun getSession(id: String): DiagnosticSessionEntity?
+
+    @Query("SELECT * FROM diagnostic_sessions WHERE isDraft = 1 AND truckRecordId IS :truckId AND guidedTreeId IS NULL ORDER BY sessionDateMillis DESC LIMIT 1")
+    suspend fun getLatestDraftForTruck(truckId: String?): DiagnosticSessionEntity?
+
+    /** Optimistic concurrency: a finished session or a newer revision is never overwritten. */
+    @Transaction
+    suspend fun saveSessionIfNewer(session: DiagnosticSessionEntity): Boolean {
+        val stored = getSession(session.id)
+        if (stored != null && (!stored.isDraft || stored.revision >= session.revision)) return false
+        upsertSession(session)
+        return true
+    }
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSessions(sessions: List<DiagnosticSessionEntity>)
 

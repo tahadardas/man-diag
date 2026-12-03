@@ -1,5 +1,6 @@
 package com.example.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Fts4
 import androidx.room.Index
@@ -58,7 +59,12 @@ data class DiagnosticSessionEntity(
     val guidedTreeId: String?,
     val guidedCurrentNodeId: String?,
     val guidedVisitedNodesJson: String,
-    val isDraft: Boolean
+    val isDraft: Boolean,
+    @ColumnInfo(defaultValue = "DRAFT") val lifecycle: String = "DRAFT",
+    @ColumnInfo(defaultValue = "0") val revision: Long = 0,
+    @ColumnInfo(defaultValue = "") val notes: String = "",
+    @ColumnInfo(defaultValue = "") val selectedEcu: String = "",
+    @ColumnInfo(defaultValue = "[]") val structuredMeasurementsJson: String = "[]"
 )
 
 @Entity(

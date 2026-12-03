@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.core.model.SearchResultItem
 import com.example.core.model.SearchResultType
@@ -96,6 +98,8 @@ fun ManDiagnosticProApp(
             viewModel.clearStatusBanner()
         }
     }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.flushSession() }
 
     var currentTabName by rememberSaveable { mutableStateOf(MainTab.HOME.name) }
     val currentTab = MainTab.valueOf(currentTabName)

@@ -29,10 +29,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.Job
+import com.example.core.session.DiagnosticSessionCoordinator
+import com.example.core.model.SessionLifecycle
 import java.io.File
 import java.util.UUID
 
-@OptIn(FlowPreview::class)
+@OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 class ManAppViewModel(application: Application) : AndroidViewModel(application) {
 
     val repository = ManDiagnosticRepository(application.applicationContext)
@@ -72,18 +80,23 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
     private val _searchResponse = MutableStateFlow<GlobalSearchResponse?>(null)
     val searchResponse: StateFlow<GlobalSearchResponse?> = _searchResponse.asStateFlow()
 
-    // Batch Fault Entry Table State (Section 16)
-    private val _batchRows = MutableStateFlow<List<BatchFaultRow>>(emptyList())
-    val batchRows: StateFlow<List<BatchFaultRow>> = _batchRows.asStateFlow()
+    // Working diagnostic session: rows, measurements and truck binding live in the coordinator.
+    private val coordinator = DiagnosticSessionCoordinator(repository, viewModelScope)
 
-    private val _activeSessionId = MutableStateFlow<String>(UUID.randomUUID().toString())
-    val activeSessionId: StateFlow<String> = _activeSessionId.asStateFlow()
+    private fun <T> sessionState(select: (DiagnosticSessionRecord) -> T): StateFlow<T> =
+        coordinator.session.map(select).stateIn(viewModelScope, SharingStarted.Eagerly, select(coordinator.session.value))
+
+    val batchRows: StateFlow<List<BatchFaultRow>> = sessionState { it.faultsBefore }
+    val activeSessionId: StateFlow<String> = sessionState { it.id }
+    val recordedMeasurements: StateFlow<Map<String, String>> =
+        sessionState { s -> s.measurements.associate { it.stepTitle to it.measuredValue } }
+    val activeSession: StateFlow<DiagnosticSessionRecord> = coordinator.session
 
     private val _analysisResult = MutableStateFlow<DiagnosticAnalysisResult?>(null)
     val analysisResult: StateFlow<DiagnosticAnalysisResult?> = _analysisResult.asStateFlow()
+    private var analysisJob: Job? = null
 
-    private val _recordedMeasurements = MutableStateFlow<Map<String, String>>(emptyMap())
-    val recordedMeasurements: StateFlow<Map<String, String>> = _recordedMeasurements.asStateFlow()
+    private val rows: List<BatchFaultRow> get() = coordinator.session.value.faultsBefore
 
     private val _ocrReviewResult = MutableStateFlow<OcrExtractionResult?>(null)
     val ocrReviewResult: StateFlow<OcrExtractionResult?> = _ocrReviewResult.asStateFlow()
@@ -97,29 +110,31 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
     init {
         viewModelScope.launch {
             repository.initializeOfflineKnowledgeBase()
-            // Restore latest draft session if exists
-            repository.getLatestDraftSession()?.let { draft ->
-                _activeSessionId.value = draft.id
-                if (draft.faultsBefore.isNotEmpty()) {
-                    _batchRows.value = draft.faultsBefore
+            combine(repository.preferencesFlow, repository.workshopTrucksFlow) { prefs, trucks ->
+                trucks.firstOrNull { it.id == prefs.selectedTruckRecordId } ?: trucks.firstOrNull()
+            }.distinctUntilChangedBy { it?.id }.collect { truck ->
+                val previous = coordinator.session.value.id
+                coordinator.switchTruck(truck?.id, truck?.let { "${it.truckModelName} (${it.plateNumber})" } ?: "جلسة سريعة")
+                if (coordinator.session.value.id != previous) {
+                    analysisJob?.cancel()
+                    _analysisResult.value = null
+                    _isBusy.value = false
                 }
-            }
-            if (_batchRows.value.isEmpty()) {
-                addEmptyBatchRow()
+                if (rows.isEmpty()) addEmptyBatchRow()
             }
         }
 
         viewModelScope.launch {
             _searchQuery
                 .debounce(160L)
-                .collect { q ->
-                    if (q.isBlank()) {
-                        _searchResponse.value = null
-                    } else {
-                        _searchResponse.value = repository.searchGlobal(q)
-                    }
-                }
+                .mapLatest { q -> if (q.isBlank()) null else repository.searchGlobal(q) }
+                .collect { _searchResponse.value = it }
         }
+    }
+
+    /** Called when the app leaves the foreground so that nothing waits on the debounce timer. */
+    fun flushSession() {
+        viewModelScope.launch { coordinator.flush() }
     }
 
     fun clearStatusBanner() {
@@ -155,8 +170,12 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         return workshopTrucks.value.firstOrNull { it.id == id } ?: workshopTrucks.value.firstOrNull()
     }
 
+    /** The truck the working session belongs to, which analysis and reports must use. */
+    private fun sessionTruck(): WorkshopTruckRecord? =
+        coordinator.session.value.truckRecordId?.let { id -> workshopTrucks.value.firstOrNull { it.id == id } }
+
     fun lookupContext(): FaultLookupContext {
-        val truck = getSelectedTruck()
+        val truck = sessionTruck()
         return FaultLookupContext(
             truckFamilyId = truck?.truckModelId,
             vehicleGenerationId = truck?.truckModelName,
@@ -169,12 +188,10 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
 
     // Batch Fault Table Operations
     fun addEmptyBatchRow(moduleCode: String = "EDC") {
-        val current = _batchRows.value
+        val current = rows
         val nextSerial = (current.maxOfOrNull { it.serial } ?: 0) + 1
-        _batchRows.value = current + BatchFaultRow(
-            rowId = UUID.randomUUID().toString(),
-            serial = nextSerial,
-            moduleCode = moduleCode
+        coordinator.setRows(
+            current + BatchFaultRow(rowId = UUID.randomUUID().toString(), serial = nextSerial, moduleCode = moduleCode)
         )
     }
 
@@ -189,7 +206,7 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         notes: String? = null
     ) {
         val index = repository.faultIndex()
-        val updated = _batchRows.value.map { row ->
+        val updated = rows.map { row ->
             if (row.rowId != rowId) row
             else {
                 val newMod = moduleCode ?: row.moduleCode
@@ -208,29 +225,34 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
                 else edited.withMatch(index.lookup(newCode, newFmi, lookupContext().forRow(newMod, edited.codeSystem)))
             }
         }
-        _batchRows.value = recomputeDuplicates(updated)
-        autoSaveDraftSession()
+        coordinator.setRows(recomputeDuplicates(updated))
     }
 
     fun removeBatchRow(rowId: String) {
-        val filtered = _batchRows.value.filterNot { it.rowId == rowId }
-            .mapIndexed { idx, r -> r.copy(serial = idx + 1) }
-        _batchRows.value = recomputeDuplicates(filtered)
-        if (_batchRows.value.isEmpty()) addEmptyBatchRow()
-        autoSaveDraftSession()
+        val filtered = rows.filterNot { it.rowId == rowId }.mapIndexed { idx, r -> r.copy(serial = idx + 1) }
+        coordinator.setRows(recomputeDuplicates(filtered))
+        if (rows.isEmpty()) addEmptyBatchRow()
     }
 
     fun clearBatchTable() {
-        _activeSessionId.value = UUID.randomUUID().toString()
-        _batchRows.value = emptyList()
+        analysisJob?.cancel()
         _analysisResult.value = null
-        _recordedMeasurements.value = emptyMap()
-        addEmptyBatchRow()
+        _isBusy.value = false
+        viewModelScope.launch {
+            coordinator.startNew()
+            addEmptyBatchRow()
+        }
+    }
+
+    /** Records the current codes as the post-repair reading of this session. */
+    fun saveFaultsAfterRepair() {
+        coordinator.edit { it.copy(faultsAfter = it.faultsBefore.filter { r -> r.rawCode.isNotBlank() }) }
+        _statusBanner.value = "تم حفظ قراءة ما بعد الإصلاح ضمن الجلسة الحالية."
     }
 
     fun pasteBulkFaultText(rawText: String, defaultModule: String = "EDC") {
         val catalog = knowledgeBase.value.faultCodes
-        val existing = _batchRows.value.filter { it.rawCode.isNotBlank() }
+        val existing = rows.filter { it.rawCode.isNotBlank() }
         val parsed = FaultCodeParser.parseTextToBatchRows(
             rawText = rawText,
             faultCatalog = catalog,
@@ -242,8 +264,7 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
             _statusBanner.value = "لم يتم اكتشاف أكواد صالحة في النص الملصوق."
             return
         }
-        _batchRows.value = recomputeDuplicates(existing + parsed)
-        autoSaveDraftSession()
+        coordinator.setRows(recomputeDuplicates(existing + parsed))
         _statusBanner.value = "تم استخراج ${parsed.size} كود بنجاح (مع الحفاظ على الأكواد غير المعروفة وكشف التكرار)."
     }
 
@@ -260,11 +281,10 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun approveOcrCandidates(approvedRows: List<BatchFaultRow>) {
-        val existing = _batchRows.value.filter { it.rawCode.isNotBlank() }
+        val existing = rows.filter { it.rawCode.isNotBlank() }
         val reindexed = (existing + approvedRows).mapIndexed { idx, row -> row.copy(serial = idx + 1) }
-        _batchRows.value = recomputeDuplicates(reindexed)
+        coordinator.setRows(recomputeDuplicates(reindexed))
         _ocrReviewResult.value = null
-        autoSaveDraftSession()
         _statusBanner.value = "تم اعتماد ${approvedRows.size} كود بعد المراجعة اليدوية."
     }
 
@@ -273,28 +293,32 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun recordMeasurementAndReanalyze(key: String, value: String) {
-        val next = _recordedMeasurements.value.toMutableMap()
-        next[key] = value
-        _recordedMeasurements.value = next
+        coordinator.edit { s ->
+            s.copy(measurements = s.measurements.filterNot { it.stepTitle == key } + MeasurementLogRecord(key, value, "", "مسجل"))
+        }
         runMultiFaultAnalysis()
     }
 
     fun runMultiFaultAnalysis(symptoms: List<String> = emptyList()) {
-        viewModelScope.launch {
+        if (symptoms.isNotEmpty()) coordinator.edit { it.copy(symptomsText = symptoms.joinToString("\u000A")) }
+        analysisJob?.cancel()
+        analysisJob = viewModelScope.launch {
             _isBusy.value = true
-            val truck = getSelectedTruck()
-            val validRows = _batchRows.value.filter { it.rawCode.isNotBlank() }
+            val snapshot = coordinator.session.value
+            val truck = sessionTruck()
             val ctx = DiagnosticContext(
-                truckFamily = truck?.truckModelName ?: "MAN TGX / TGS / TGA",
+                truckFamily = truck?.truckModelName,
                 engineCode = truck?.engineCode,
                 ecuVariantCode = truck?.ecuPartNumber?.takeIf { it.uppercase().startsWith("EDC") },
                 lookup = lookupContext(),
-                faults = validRows,
-                symptoms = symptoms,
-                recordedMeasurements = _recordedMeasurements.value
+                faults = snapshot.faultsBefore.filter { it.rawCode.isNotBlank() },
+                symptoms = snapshot.symptomsText.lines().filter { it.isNotBlank() },
+                measurements = snapshot.structuredMeasurements,
+                recordedMeasurements = snapshot.measurements.associate { it.stepTitle to it.measuredValue }
             )
-            _analysisResult.value = repository.analyzeFaults(ctx)
-            autoSaveDraftSession()
+            val result = repository.analyzeFaults(ctx)
+            // A result for a session that has since changed or moved to another truck is dropped.
+            if (coordinator.isCurrent(snapshot)) _analysisResult.value = result
             _isBusy.value = false
         }
     }
@@ -304,31 +328,9 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         return rows.map { row ->
             if (row.rawCode.isBlank()) row.copy(isDuplicate = false)
             else {
-                val key = "${row.moduleCode.uppercase()}|${row.rawCode.trim().uppercase()}|${row.fmi ?: -1}"
+                val key = "${row.moduleCode.uppercase()}|${row.codeSystem}|${FaultCatalogIndex.canonicalCode(row.rawCode)}|${row.fmi ?: -1}"
                 row.copy(isDuplicate = !seen.add(key))
             }
-        }
-    }
-
-    private fun autoSaveDraftSession() {
-        val rows = _batchRows.value.filter { it.rawCode.isNotBlank() }
-        if (rows.isEmpty()) return
-        val truck = getSelectedTruck()
-        viewModelScope.launch {
-            repository.saveSession(
-                DiagnosticSessionRecord(
-                    id = _activeSessionId.value,
-                    truckRecordId = truck?.id,
-                    truckLabel = truck?.let { "${it.truckModelName} (${it.plateNumber})" } ?: "جلسة سريعة",
-                    sessionDateMillis = System.currentTimeMillis(),
-                    faultsBefore = rows,
-                    measurements = _recordedMeasurements.value.map { (k, v) ->
-                        MeasurementLogRecord(k, v, "", "مسجل")
-                    },
-                    technicianName = preferences.value.technicianName,
-                    isDraft = true
-                )
-            )
         }
     }
 
@@ -338,28 +340,24 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         outcome: String,
         costOptional: Double?
     ) {
-        val rows = _batchRows.value.filter { it.rawCode.isNotBlank() }
-        val truck = getSelectedTruck()
         viewModelScope.launch {
-            repository.saveSession(
-                DiagnosticSessionRecord(
-                    id = _activeSessionId.value,
-                    truckRecordId = truck?.id,
-                    truckLabel = truck?.let { "${it.truckModelName} (${it.plateNumber})" } ?: "شاحنة غير مسجلة",
-                    sessionDateMillis = System.currentTimeMillis(),
-                    faultsBefore = rows,
+            val saved = coordinator.commit { s ->
+                s.copy(
+                    faultsBefore = s.faultsBefore.filter { it.rawCode.isNotBlank() },
                     symptomsText = symptomsText,
-                    measurements = _recordedMeasurements.value.map { (k, v) ->
-                        MeasurementLogRecord(k, v, "", "مسجل")
-                    },
-                    replacedParts = replacedPartsText.split(",", "،", "\n").map { it.trim() }.filter { it.isNotBlank() },
+                    replacedParts = replacedPartsText.split(",", "،", "\u000A").map { it.trim() }.filter { it.isNotBlank() },
                     repairCostOptional = costOptional,
                     technicianName = preferences.value.technicianName,
-                    repairOutcome = outcome.ifBlank { "تم الفحص" },
-                    isDraft = false
+                    repairOutcome = outcome.ifBlank { "تم الفحص" }
                 )
-            )
-            _statusBanner.value = "تم حفظ جلسة التشخيص نهائياً في سجل الورشة."
+            }
+            if (saved != null) {
+                _analysisResult.value = null
+                addEmptyBatchRow()
+                _statusBanner.value = "تم حفظ جلسة التشخيص نهائياً في سجل الورشة."
+            } else {
+                _statusBanner.value = "تعذر اعتماد الجلسة؛ لم يتم حذف أي بيانات."
+            }
         }
     }
 
@@ -372,25 +370,28 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         conclusion: String?
     ) {
         val truck = getSelectedTruck()
+        val faults = rows.filter { it.rawCode.isNotBlank() }
         viewModelScope.launch {
-            repository.saveSession(
-                DiagnosticSessionRecord(
-                    id = "guided_${treeId}_${truck?.id ?: "gen"}",
-                    truckRecordId = truck?.id,
-                    truckLabel = truck?.let { "${it.truckModelName} (${it.plateNumber})" } ?: "تشخيص تفاعلي",
-                    sessionDateMillis = System.currentTimeMillis(),
-                    faultsBefore = _batchRows.value.filter { it.rawCode.isNotBlank() },
-                    symptomsText = treeTitle,
-                    measurements = measurements,
-                    inspectionStepsDone = visitedNodeIds,
-                    technicianName = preferences.value.technicianName,
-                    repairOutcome = conclusion ?: "قيد الاستكمال (محفوظ)",
-                    guidedTreeId = treeId,
-                    guidedCurrentNodeId = currentNodeId,
-                    guidedVisitedNodeIds = visitedNodeIds,
-                    isDraft = conclusion == null
-                )
+            val record = DiagnosticSessionRecord(
+                id = "guided_${treeId}_${truck?.id ?: "gen"}",
+                truckRecordId = truck?.id,
+                truckLabel = truck?.let { "${it.truckModelName} (${it.plateNumber})" } ?: "تشخيص تفاعلي",
+                sessionDateMillis = System.currentTimeMillis(),
+                faultsBefore = faults,
+                symptomsText = treeTitle,
+                measurements = measurements,
+                inspectionStepsDone = visitedNodeIds,
+                technicianName = preferences.value.technicianName,
+                repairOutcome = conclusion ?: "قيد الاستكمال (محفوظ)",
+                guidedTreeId = treeId,
+                guidedCurrentNodeId = currentNodeId,
+                guidedVisitedNodeIds = visitedNodeIds,
+                isDraft = conclusion == null,
+                lifecycle = if (conclusion == null) SessionLifecycle.DRAFT else SessionLifecycle.COMMITTED,
+                revision = System.currentTimeMillis()
             )
+            // A finished guided run keeps its record; a later run is stored beside it.
+            if (!repository.saveIfNewer(record)) repository.saveIfNewer(record.copy(id = "${record.id}_${record.revision}"))
             _statusBanner.value = "تم حفظ مرحلة التشخيص التفاعلي بنجاح ويمكن استئنافها لاحقاً."
         }
     }
@@ -468,11 +469,11 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
     fun exportPdfReport(onFileReady: (File) -> Unit) {
         viewModelScope.launch {
             _isBusy.value = true
-            val truck = getSelectedTruck()
+            val truck = sessionTruck()
             val label = truck?.let { "${it.truckModelName} | ${it.plateNumber} | ${it.engineCode}" } ?: "MAN Truck"
             repository.reportExporter.generatePdfReport(
                 truckLabel = label,
-                rows = _batchRows.value.filter { it.rawCode.isNotBlank() },
+                rows = this@ManAppViewModel.rows.filter { it.rawCode.isNotBlank() },
                 analysis = _analysisResult.value,
                 technicianName = preferences.value.technicianName
             ).onSuccess { file ->
@@ -487,16 +488,7 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
 
     fun exportJsonReport(onFileReady: (File) -> Unit) {
         viewModelScope.launch {
-            val truck = getSelectedTruck()
-            val session = DiagnosticSessionRecord(
-                id = _activeSessionId.value,
-                truckRecordId = truck?.id,
-                truckLabel = truck?.let { "${it.truckModelName} (${it.plateNumber})" } ?: "MAN Diagnostic",
-                sessionDateMillis = System.currentTimeMillis(),
-                faultsBefore = _batchRows.value.filter { it.rawCode.isNotBlank() },
-                technicianName = preferences.value.technicianName,
-                isDraft = false
-            )
+            val session = coordinator.session.value
             val jsonStr = repository.reportExporter.exportSessionToJsonString(session)
             repository.reportExporter.writeJsonToCacheFile("MAN_Session_${System.currentTimeMillis()}.json", jsonStr)
                 .onSuccess { onFileReady(it) }

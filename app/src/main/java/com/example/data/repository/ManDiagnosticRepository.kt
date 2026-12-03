@@ -13,6 +13,9 @@ import com.example.core.model.BatchFaultRow
 import com.example.core.model.DataCoverageSummary
 import com.example.core.model.DiagnosticAnalysisResult
 import com.example.core.model.DiagnosticSessionRecord
+import com.example.core.model.DiagnosticMeasurement
+import com.example.core.model.SessionLifecycle
+import com.example.core.session.SessionStore
 import com.example.core.model.FullBackupArchive
 import com.example.core.model.KnowledgeBaseBundle
 import com.example.core.model.KnowledgePackCoverage
@@ -50,7 +53,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 
-class ManDiagnosticRepository(private val context: Context) {
+class ManDiagnosticRepository(private val context: Context) : SessionStore {
 
     private val database = ManDiagnosticDatabase.getInstance(context)
     private val dao = database.dao()
@@ -237,6 +240,14 @@ class ManDiagnosticRepository(private val context: Context) {
         dao.getLatestDraftSession()?.toDomain()
     }
 
+    override suspend fun latestDraft(truckId: String?): DiagnosticSessionRecord? = withContext(Dispatchers.IO) {
+        dao.getLatestDraftForTruck(truckId)?.toDomain()
+    }
+
+    override suspend fun saveIfNewer(record: DiagnosticSessionRecord): Boolean = withContext(Dispatchers.IO) {
+        dao.saveSessionIfNewer(record.toEntity())
+    }
+
     suspend fun deleteSession(id: String) = withContext(Dispatchers.IO) {
         dao.deleteSession(id)
     }
@@ -357,7 +368,12 @@ class ManDiagnosticRepository(private val context: Context) {
         guidedTreeId = guidedTreeId,
         guidedCurrentNodeId = guidedCurrentNodeId,
         guidedVisitedNodesJson = json.encodeToString(guidedVisitedNodeIds),
-        isDraft = isDraft
+        isDraft = isDraft,
+        lifecycle = lifecycle.name,
+        revision = revision,
+        notes = notes,
+        selectedEcu = selectedEcu,
+        structuredMeasurementsJson = json.encodeToString(structuredMeasurements)
     )
 
     private fun DiagnosticSessionEntity.toDomain() = DiagnosticSessionRecord(
@@ -378,7 +394,12 @@ class ManDiagnosticRepository(private val context: Context) {
         guidedTreeId = guidedTreeId,
         guidedCurrentNodeId = guidedCurrentNodeId,
         guidedVisitedNodeIds = runCatching { json.decodeFromString<List<String>>(guidedVisitedNodesJson) }.getOrDefault(emptyList()),
-        isDraft = isDraft
+        isDraft = isDraft,
+        lifecycle = runCatching { SessionLifecycle.valueOf(lifecycle) }.getOrDefault(SessionLifecycle.DRAFT),
+        revision = revision,
+        notes = notes,
+        selectedEcu = selectedEcu,
+        structuredMeasurements = runCatching { json.decodeFromString<List<DiagnosticMeasurement>>(structuredMeasurementsJson) }.getOrDefault(emptyList())
     )
 
     private fun WorkshopKnowledgeEntry.toEntity() = WorkshopKnowledgeEntity(

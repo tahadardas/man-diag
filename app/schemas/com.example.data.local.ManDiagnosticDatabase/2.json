@@ -1,0 +1,664 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "7549ad2f53b8eed47d091d00482c12ae",
+    "entities": [
+      {
+        "tableName": "workshop_trucks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `vin` TEXT NOT NULL, `plateNumber` TEXT NOT NULL, `internalFleetNumber` TEXT NOT NULL, `truckModelId` TEXT NOT NULL, `truckModelName` TEXT NOT NULL, `productionYear` INTEGER NOT NULL, `engineCode` TEXT NOT NULL, `gearboxType` TEXT NOT NULL, `emissionStandard` TEXT NOT NULL, `ecuPartNumber` TEXT NOT NULL, `odometerKm` INTEGER NOT NULL, `operatingHours` INTEGER NOT NULL, `photoUrisJson` TEXT NOT NULL, `notes` TEXT NOT NULL, `createdAtMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vin",
+            "columnName": "vin",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "plateNumber",
+            "columnName": "plateNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "internalFleetNumber",
+            "columnName": "internalFleetNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "truckModelId",
+            "columnName": "truckModelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "truckModelName",
+            "columnName": "truckModelName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "productionYear",
+            "columnName": "productionYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineCode",
+            "columnName": "engineCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gearboxType",
+            "columnName": "gearboxType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "emissionStandard",
+            "columnName": "emissionStandard",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ecuPartNumber",
+            "columnName": "ecuPartNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "odometerKm",
+            "columnName": "odometerKm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operatingHours",
+            "columnName": "operatingHours",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrisJson",
+            "columnName": "photoUrisJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_workshop_trucks_vin",
+            "unique": false,
+            "columnNames": [
+              "vin"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workshop_trucks_vin` ON `${TABLE_NAME}` (`vin`)"
+          },
+          {
+            "name": "index_workshop_trucks_plateNumber",
+            "unique": false,
+            "columnNames": [
+              "plateNumber"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workshop_trucks_plateNumber` ON `${TABLE_NAME}` (`plateNumber`)"
+          },
+          {
+            "name": "index_workshop_trucks_truckModelId",
+            "unique": false,
+            "columnNames": [
+              "truckModelId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workshop_trucks_truckModelId` ON `${TABLE_NAME}` (`truckModelId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "diagnostic_sessions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `truckRecordId` TEXT, `truckLabel` TEXT NOT NULL, `sessionDateMillis` INTEGER NOT NULL, `faultsBeforeJson` TEXT NOT NULL, `faultsAfterJson` TEXT NOT NULL, `symptomsText` TEXT NOT NULL, `measurementsJson` TEXT NOT NULL, `photoUrisJson` TEXT NOT NULL, `inspectionStepsJson` TEXT NOT NULL, `replacedPartsJson` TEXT NOT NULL, `repairCostOptional` REAL, `technicianName` TEXT NOT NULL, `repairOutcome` TEXT NOT NULL, `guidedTreeId` TEXT, `guidedCurrentNodeId` TEXT, `guidedVisitedNodesJson` TEXT NOT NULL, `isDraft` INTEGER NOT NULL, `lifecycle` TEXT NOT NULL DEFAULT 'DRAFT', `revision` INTEGER NOT NULL DEFAULT 0, `notes` TEXT NOT NULL DEFAULT '', `selectedEcu` TEXT NOT NULL DEFAULT '', `structuredMeasurementsJson` TEXT NOT NULL DEFAULT '[]', PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "truckRecordId",
+            "columnName": "truckRecordId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "truckLabel",
+            "columnName": "truckLabel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionDateMillis",
+            "columnName": "sessionDateMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "faultsBeforeJson",
+            "columnName": "faultsBeforeJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "faultsAfterJson",
+            "columnName": "faultsAfterJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "symptomsText",
+            "columnName": "symptomsText",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "measurementsJson",
+            "columnName": "measurementsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUrisJson",
+            "columnName": "photoUrisJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inspectionStepsJson",
+            "columnName": "inspectionStepsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "replacedPartsJson",
+            "columnName": "replacedPartsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "repairCostOptional",
+            "columnName": "repairCostOptional",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "technicianName",
+            "columnName": "technicianName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "repairOutcome",
+            "columnName": "repairOutcome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "guidedTreeId",
+            "columnName": "guidedTreeId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "guidedCurrentNodeId",
+            "columnName": "guidedCurrentNodeId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "guidedVisitedNodesJson",
+            "columnName": "guidedVisitedNodesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDraft",
+            "columnName": "isDraft",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lifecycle",
+            "columnName": "lifecycle",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'DRAFT'"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "selectedEcu",
+            "columnName": "selectedEcu",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "structuredMeasurementsJson",
+            "columnName": "structuredMeasurementsJson",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'[]'"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_diagnostic_sessions_truckRecordId",
+            "unique": false,
+            "columnNames": [
+              "truckRecordId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_diagnostic_sessions_truckRecordId` ON `${TABLE_NAME}` (`truckRecordId`)"
+          },
+          {
+            "name": "index_diagnostic_sessions_sessionDateMillis",
+            "unique": false,
+            "columnNames": [
+              "sessionDateMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_diagnostic_sessions_sessionDateMillis` ON `${TABLE_NAME}` (`sessionDateMillis`)"
+          },
+          {
+            "name": "index_diagnostic_sessions_isDraft",
+            "unique": false,
+            "columnNames": [
+              "isDraft"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_diagnostic_sessions_isDraft` ON `${TABLE_NAME}` (`isDraft`)"
+          }
+        ]
+      },
+      {
+        "tableName": "workshop_knowledge",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `category` TEXT NOT NULL, `title` TEXT NOT NULL, `truckFamily` TEXT NOT NULL, `engineCode` TEXT NOT NULL, `moduleCode` TEXT NOT NULL, `faultCodesJson` TEXT NOT NULL, `symptomsJson` TEXT NOT NULL, `fieldMeasurements` TEXT NOT NULL, `rootCauseFound` TEXT NOT NULL, `repairApplied` TEXT NOT NULL, `photoUri` TEXT, `technicianName` TEXT NOT NULL, `createdAtMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "truckFamily",
+            "columnName": "truckFamily",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineCode",
+            "columnName": "engineCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "moduleCode",
+            "columnName": "moduleCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "faultCodesJson",
+            "columnName": "faultCodesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "symptomsJson",
+            "columnName": "symptomsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fieldMeasurements",
+            "columnName": "fieldMeasurements",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rootCauseFound",
+            "columnName": "rootCauseFound",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "repairApplied",
+            "columnName": "repairApplied",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUri",
+            "columnName": "photoUri",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "technicianName",
+            "columnName": "technicianName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_workshop_knowledge_category",
+            "unique": false,
+            "columnNames": [
+              "category"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workshop_knowledge_category` ON `${TABLE_NAME}` (`category`)"
+          },
+          {
+            "name": "index_workshop_knowledge_truckFamily",
+            "unique": false,
+            "columnNames": [
+              "truckFamily"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workshop_knowledge_truckFamily` ON `${TABLE_NAME}` (`truckFamily`)"
+          },
+          {
+            "name": "index_workshop_knowledge_moduleCode",
+            "unique": false,
+            "columnNames": [
+              "moduleCode"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workshop_knowledge_moduleCode` ON `${TABLE_NAME}` (`moduleCode`)"
+          }
+        ]
+      },
+      {
+        "tableName": "technical_documents",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `documentType` TEXT NOT NULL, `localPath` TEXT NOT NULL, `pageCount` INTEGER NOT NULL, `truckFamilyTag` TEXT NOT NULL, `moduleTag` TEXT NOT NULL, `importedAtMillis` INTEGER NOT NULL, `sha256` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "documentType",
+            "columnName": "documentType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localPath",
+            "columnName": "localPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pageCount",
+            "columnName": "pageCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "truckFamilyTag",
+            "columnName": "truckFamilyTag",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "moduleTag",
+            "columnName": "moduleTag",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importedAtMillis",
+            "columnName": "importedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_technical_documents_documentType",
+            "unique": false,
+            "columnNames": [
+              "documentType"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_technical_documents_documentType` ON `${TABLE_NAME}` (`documentType`)"
+          },
+          {
+            "name": "index_technical_documents_importedAtMillis",
+            "unique": false,
+            "columnNames": [
+              "importedAtMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_technical_documents_importedAtMillis` ON `${TABLE_NAME}` (`importedAtMillis`)"
+          }
+        ]
+      },
+      {
+        "tableName": "installed_knowledge_packs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`packId` TEXT NOT NULL, `version` TEXT NOT NULL, `schemaVersion` TEXT NOT NULL, `manufacturer` TEXT NOT NULL, `titleAr` TEXT NOT NULL, `installedAtMillis` INTEGER NOT NULL, `localJsonPath` TEXT NOT NULL, `sha256` TEXT NOT NULL, `isActive` INTEGER NOT NULL, PRIMARY KEY(`packId`))",
+        "fields": [
+          {
+            "fieldPath": "packId",
+            "columnName": "packId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "version",
+            "columnName": "version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "manufacturer",
+            "columnName": "manufacturer",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titleAr",
+            "columnName": "titleAr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "installedAtMillis",
+            "columnName": "installedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localJsonPath",
+            "columnName": "localJsonPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "isActive",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "packId"
+          ]
+        }
+      },
+      {
+        "tableName": "kb_search_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`entityId` TEXT NOT NULL, `entityType` TEXT NOT NULL, `primaryCode` TEXT NOT NULL, `titleAr` TEXT NOT NULL, `subtitle` TEXT NOT NULL, `searchableTokens` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "entityId",
+            "columnName": "entityId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entityType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryCode",
+            "columnName": "primaryCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titleAr",
+            "columnName": "titleAr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subtitle",
+            "columnName": "subtitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "searchableTokens",
+            "columnName": "searchableTokens",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "simple",
+          "tokenizerArgs": [],
+          "contentTable": "",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": []
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7549ad2f53b8eed47d091d00482c12ae')"
+    ]
+  }
+}

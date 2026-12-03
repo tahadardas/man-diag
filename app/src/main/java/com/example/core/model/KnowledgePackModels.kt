@@ -97,8 +97,16 @@ data class DiagnosticSessionRecord(
     val guidedTreeId: String? = null,
     val guidedCurrentNodeId: String? = null,
     val guidedVisitedNodeIds: List<String> = emptyList(),
-    val isDraft: Boolean = true
+    val isDraft: Boolean = true,
+    val lifecycle: SessionLifecycle = SessionLifecycle.DRAFT,
+    val revision: Long = 0,
+    val notes: String = "",
+    val selectedEcu: String = "",
+    val structuredMeasurements: List<DiagnosticMeasurement> = emptyList()
 )
+
+@Serializable
+enum class SessionLifecycle { DRAFT, COMMITTED, ARCHIVED }
 
 @Serializable
 enum class WorkshopNoteCategory {
