@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.example.core.model.ParseResult
 import com.example.core.backup.RestoreMode
 import com.example.data.repository.PreparedRestore
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -246,28 +247,27 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    /** Records the current codes as the post-repair reading of this session. */
-    fun saveFaultsAfterRepair() {
-        coordinator.edit { it.copy(faultsAfter = it.faultsBefore.filter { r -> r.rawCode.isNotBlank() }) }
-        _statusBanner.value = "تم حفظ قراءة ما بعد الإصلاح ضمن الجلسة الحالية."
-    }
+    private val _parseReview = MutableStateFlow<ParseResult?>(null)
+    /** Pasted tokens and lines that were not turned into codes; nothing is dropped silently. */
+    val parseReview: StateFlow<ParseResult?> = _parseReview.asStateFlow()
 
     fun pasteBulkFaultText(rawText: String, defaultModule: String = "EDC") {
-        val catalog = knowledgeBase.value.faultCodes
         val existing = rows.filter { it.rawCode.isNotBlank() }
-        val parsed = FaultCodeParser.parseTextToBatchRows(
+        val result = FaultCodeParser.parse(
             rawText = rawText,
-            faultCatalog = catalog,
+            faultCatalog = knowledgeBase.value.faultCodes,
             defaultModule = defaultModule,
             startSerial = existing.size + 1,
             context = lookupContext()
         )
-        if (parsed.isEmpty()) {
-            _statusBanner.value = "لم يتم اكتشاف أكواد صالحة في النص الملصوق."
-            return
-        }
-        coordinator.setRows(recomputeDuplicates(existing + parsed))
-        _statusBanner.value = "تم استخراج ${parsed.size} كود بنجاح (مع الحفاظ على الأكواد غير المعروفة وكشف التكرار)."
+        _parseReview.value = result.takeIf { it.needsReview.isNotEmpty() || it.unparsed.isNotEmpty() }
+        if (result.rows.isNotEmpty()) coordinator.setRows(recomputeDuplicates(existing + result.rows))
+        _statusBanner.value =
+            "أُضيف ${result.rows.size} كود. بحاجة لمراجعة: ${result.needsReview.size}، أسطر غير مفسرة: ${result.unparsed.size}."
+    }
+
+    fun dismissParseReview() {
+        _parseReview.value = null
     }
 
     fun runOcrOnImage(uri: Uri, defaultModule: String = "EDC") {

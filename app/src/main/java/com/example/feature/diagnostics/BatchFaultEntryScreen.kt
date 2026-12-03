@@ -173,6 +173,8 @@ fun BatchFaultEntryScreen(
             }
         }
 
+        item { BatchToolsSection(viewModel, rows) }
+
         // Accounting-table rows
         items(rows, key = { it.rowId }) { row ->
             BatchFaultRowCard(
