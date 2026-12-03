@@ -74,13 +74,15 @@ import com.example.ui.theme.StatusSuccess
 import com.example.ui.theme.StatusWarning
 import com.example.ui.theme.TechnicalTeal
 
+/** Generic category illustrations only. An unknown asset has no picture rather than a look-alike. */
 @DrawableRes
-fun sensorDrawableRes(assetId: String?): Int = when (assetId) {
+fun sensorDrawableRes(assetId: String?): Int? = when (assetId) {
+    "img_sensor_pressure" -> R.drawable.img_sensor_pressure
     "img_sensor_temp" -> R.drawable.img_sensor_temp
     "img_sensor_speed" -> R.drawable.img_sensor_speed
     "img_sensor_exhaust_nox" -> R.drawable.img_sensor_exhaust_nox
     "img_sensor_chassis_pedal" -> R.drawable.img_sensor_chassis_pedal
-    else -> R.drawable.img_sensor_pressure
+    else -> null
 }
 
 private enum class OperatingTestMode(val labelAr: String) {
@@ -88,6 +90,23 @@ private enum class OperatingTestMode(val labelAr: String) {
     ENGINE_IDLE("سلانسيه Idle"),
     UNDER_LOAD("تحت الحمل"),
     OPEN_SHORT("قطع / قصر")
+}
+
+/** Shows the category illustration, or an explicit missing-image placeholder. */
+@Composable
+private fun SensorPicture(resId: Int?, description: String, modifier: Modifier) {
+    if (resId != null) {
+        Image(
+            painter = painterResource(id = resId),
+            contentDescription = "رسم توضيحي: $description",
+            contentScale = ContentScale.Crop,
+            modifier = modifier
+        )
+    } else {
+        Box(modifier = modifier, contentAlignment = Alignment.Center) {
+            Text("لا توجد صورة", color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall)
+        }
+    }
 }
 
 /**
@@ -105,12 +124,7 @@ fun SensorThumbnailImage(
             .clip(RoundedCornerShape(12.dp))
             .background(Color(0xFF0E1B2A))
     ) {
-        Image(
-            painter = painterResource(id = resId),
-            contentDescription = sensor.nameAr,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        SensorPicture(resId, sensor.nameAr, Modifier.fillMaxSize())
         val pinBadge = if (sensor.pins.isNotEmpty()) "${sensor.pins.size}P" else "${sensor.connectorPinCount ?: 0}P"
         Surface(
             color = Color(0xCC0B1728),
@@ -130,7 +144,7 @@ fun SensorThumbnailImage(
 
 /**
  * Full Interactive Sensor Workbench:
- * - Photorealistic studio hardware photo with tappable numbered pin hotspots
+ * - Category illustration with tappable numbered pin hotspots
  * - Interactive Bosch/MAN connector cavity diagram with live Multimeter probes & LCD readout
  * - Operating condition switcher (Ignition ON / Idle / Under Load / Open-Short fault simulation)
  * - Synchronized selected-pin electrical readout card
@@ -211,12 +225,7 @@ fun InteractiveSensorWorkbench(
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color(0xFF0E1B2A))
             ) {
-                Image(
-                    painter = painterResource(id = sensorDrawableRes(sensor.assetId)),
-                    contentDescription = sensor.nameAr,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
+                SensorPicture(sensorDrawableRes(sensor.assetId), sensor.nameAr, Modifier.fillMaxSize())
                 // Subtle bottom gradient scrim for interactive pin pills
                 Box(
                     modifier = Modifier
@@ -238,8 +247,7 @@ fun InteractiveSensorWorkbench(
                         .padding(8.dp)
                 ) {
                     Text(
-                        text = sensor.manOemPartNumbers.firstOrNull()?.let { "MAN $it" }
-                            ?: sensor.manufacturerName,
+                        text = "صورة توضيحية — ليست صورة القطعة ولا تحدد ترتيب الأطراف",
                         color = Color(0xFFE2E8F0),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
