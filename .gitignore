@@ -16,3 +16,7 @@
 local.properties
 .env
 debug.keystore
+
+# derived from user-supplied documents
+knowledge-base/intake/
+__pycache__/
