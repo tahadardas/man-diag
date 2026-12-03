@@ -28,10 +28,21 @@ class GlobalSearchEngine(
 
     override val providerName: String = "Local Indexed Multilingual Search Engine"
 
+    private class NormalizedFields(val bundle: KnowledgeBaseBundle) {
+        val values: MutableMap<Any, String> = java.util.Collections.synchronizedMap(java.util.IdentityHashMap())
+    }
+
+    @Volatile
+    private var cache: NormalizedFields? = null
+
+    /** Normalizing is the expensive part of a search, so catalog text is normalized once per bundle. */
+    private fun fields(bundle: KnowledgeBaseBundle): NormalizedFields =
+        cache?.takeIf { it.bundle === bundle } ?: NormalizedFields(bundle).also { cache = it }
+
     override fun search(query: String, limit: Int): List<SearchResultItem> =
         searchDetailed(query, limit).results
 
-    fun searchDetailed(rawQuery: String, limit: Int = 40): GlobalSearchResponse {
+    fun searchDetailed(rawQuery: String, limit: Int = 40, checkCancelled: () -> Unit = {}): GlobalSearchResponse {
         val startNs = System.nanoTime()
         val trimmed = rawQuery.trim()
         if (trimmed.isEmpty()) {
@@ -46,15 +57,20 @@ class GlobalSearchEngine(
         val aliasSuggestion = TextNormalizer.getModuleAliasSuggestion(trimmed)
 
         val results = mutableListOf<SearchResultItem>()
+        val cached = fields(bundle)
+        var visited = 0
+        fun normalized(owner: Any, text: () -> String): String {
+            if (visited++ % 256 == 0) checkCancelled()
+            return cached.values.getOrPut(owner) { TextNormalizer.normalizeForSearch(text()) }
+        }
 
         // 1. Fault Codes (strict exact match first; approximate never confirmed!)
         for (fc in bundle.faultCodes) {
             val codeMatchExact = codeQuery.isNotEmpty() &&
                 (fc.key.code.equals(codeQuery, ignoreCase = true) ||
                     (codeQuery.toIntOrNull() != null && fc.key.code.toIntOrNull() == codeQuery.toIntOrNull()))
-            val textNorm = TextNormalizer.normalizeForSearch(
-                "${fc.issuingModuleCode} ${fc.key.code} ${fc.titleAr} ${fc.titleEn} ${fc.descriptionAr}"
-            )
+            val textNorm = normalized(fc) {
+                "${fc.issuingModuleCode} ${fc.key.code} ${fc.titleAr} ${fc.titleEn} ${fc.descriptionAr}" }
             val textHit = textNorm.contains(normQuery) || expandedTerms.any { it.length >= 3 && textNorm.contains(it) }
             val partialCodeHit = !codeMatchExact && codeQuery.length >= 3 && fc.key.code.contains(codeQuery, ignoreCase = true)
 
@@ -85,10 +101,9 @@ class GlobalSearchEngine(
         for (sensor in bundle.sensors) {
             val partExact = sensor.manOemPartNumbers.any { it.replace(Regex("[^A-Za-z0-9]"), "").equals(codeQuery, true) } ||
                 sensor.manufacturerPartNumbers.any { it.replace(Regex("[^A-Za-z0-9]"), "").equals(codeQuery, true) }
-            val textNorm = TextNormalizer.normalizeForSearch(
+            val textNorm = normalized(sensor) {
                 "${sensor.nameAr} ${sensor.nameEn} ${sensor.nameDe} ${sensor.categoryAr} " +
-                    "${sensor.manOemPartNumbers.joinToString(" ")} ${sensor.manufacturerPartNumbers.joinToString(" ")}"
-            )
+                    "${sensor.manOemPartNumbers.joinToString(" ")} ${sensor.manufacturerPartNumbers.joinToString(" ")}" }
             val textHit = textNorm.contains(normQuery) || expandedTerms.any { it.length >= 3 && textNorm.contains(it) }
             if (partExact || textHit) {
                 results.add(
@@ -111,10 +126,9 @@ class GlobalSearchEngine(
             val codeExact = ecu.code.equals(trimmed, ignoreCase = true) ||
                 ecu.manOemPartNumbers.any { it.replace(Regex("[^A-Za-z0-9]"), "").equals(codeQuery, true) } ||
                 ecu.supplierPartNumbers.any { it.replace(Regex("[^A-Za-z0-9]"), "").equals(codeQuery, true) }
-            val textNorm = TextNormalizer.normalizeForSearch(
+            val textNorm = normalized(ecu) {
                 "${ecu.code} ${ecu.officialNameAr} ${ecu.officialNameEn} ${ecu.officialNameDe} ${ecu.manufacturer} " +
-                    "${ecu.manOemPartNumbers.joinToString(" ")} ${ecu.supplierPartNumbers.joinToString(" ")}"
-            )
+                    "${ecu.manOemPartNumbers.joinToString(" ")} ${ecu.supplierPartNumbers.joinToString(" ")}" }
             if (codeExact || textNorm.contains(normQuery)) {
                 results.add(
                     SearchResultItem(
@@ -136,9 +150,8 @@ class GlobalSearchEngine(
             for (pin in connector.pins) {
                 val pinNum = pin.pinNumber ?: continue
                 val pinExact = pinNum.equals(trimmed, ignoreCase = true)
-                val textNorm = TextNormalizer.normalizeForSearch(
-                    "$pinNum ${pin.functionAr.orEmpty()} ${pin.functionEn.orEmpty()} ${pin.wireNumber.orEmpty()} ${connector.name}"
-                )
+                val textNorm = normalized(pin) {
+                    "$pinNum ${pin.functionAr.orEmpty()} ${pin.functionEn.orEmpty()} ${pin.wireNumber.orEmpty()} ${connector.name}" }
                 if (pinExact || (normQuery.length >= 2 && textNorm.contains(normQuery))) {
                     results.add(
                         SearchResultItem(
@@ -159,7 +172,7 @@ class GlobalSearchEngine(
 
         // 5. Trucks & Engines
         for (truck in bundle.trucks) {
-            val textNorm = TextNormalizer.normalizeForSearch("${truck.family} ${truck.nameAr} ${truck.nameEn} ${truck.generation}")
+            val textNorm = normalized(truck) {"${truck.family} ${truck.nameAr} ${truck.nameEn} ${truck.generation}" }
             if (textNorm.contains(normQuery)) {
                 results.add(
                     SearchResultItem(
@@ -177,7 +190,7 @@ class GlobalSearchEngine(
         }
 
         for (engine in bundle.engines) {
-            val textNorm = TextNormalizer.normalizeForSearch("${engine.familyCode} ${engine.fullCode} ${engine.nameAr} ${engine.nameEn}")
+            val textNorm = normalized(engine) {"${engine.familyCode} ${engine.fullCode} ${engine.nameAr} ${engine.nameEn}" }
             if (textNorm.contains(normQuery)) {
                 results.add(
                     SearchResultItem(
@@ -196,7 +209,7 @@ class GlobalSearchEngine(
 
         // 6. Symptoms
         for (sym in bundle.symptoms) {
-            val textNorm = TextNormalizer.normalizeForSearch("${sym.titleAr} ${sym.titleEn} ${sym.descriptionAr} ${sym.systemCategoryAr}")
+            val textNorm = normalized(sym) {"${sym.titleAr} ${sym.titleEn} ${sym.descriptionAr} ${sym.systemCategoryAr}" }
             if (textNorm.contains(normQuery) || expandedTerms.any { it.length >= 3 && textNorm.contains(it) }) {
                 results.add(
                     SearchResultItem(
@@ -215,7 +228,7 @@ class GlobalSearchEngine(
 
         // 7. Diagrams
         for (diag in bundle.diagrams) {
-            val textNorm = TextNormalizer.normalizeForSearch("${diag.titleAr} ${diag.titleEn} ${diag.categoryAr}")
+            val textNorm = normalized(diag) {"${diag.titleAr} ${diag.titleEn} ${diag.categoryAr}" }
             if (textNorm.contains(normQuery) || expandedTerms.any { it.length >= 3 && textNorm.contains(it) }) {
                 results.add(
                     SearchResultItem(
@@ -254,7 +267,9 @@ class GlobalSearchEngine(
         }
 
         val sorted = results
-            .sortedWith(compareByDescending<SearchResultItem> { it.isExactMatch }.thenByDescending { it.score })
+            .sortedWith(
+                compareByDescending<SearchResultItem> { it.isExactMatch }.thenByDescending { it.score }.thenBy { it.id }
+            )
             .take(limit)
 
         val elapsedMs = (System.nanoTime() - startNs) / 1_000_000L

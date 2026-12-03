@@ -50,6 +50,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -212,7 +213,7 @@ class ManDiagnosticRepository(private val context: Context) : SessionStore {
     }
 
     suspend fun searchGlobal(query: String): GlobalSearchResponse = withContext(Dispatchers.Default) {
-        searchEngine.searchDetailed(query)
+        searchEngine.searchDetailed(query, checkCancelled = { coroutineContext.ensureActive() })
     }
 
     suspend fun analyzeFaults(context: DiagnosticContext): DiagnosticAnalysisResult =
