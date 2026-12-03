@@ -86,6 +86,18 @@ interface ManDiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertDocument(doc: TechnicalDocumentEntity)
 
+    @Query("SELECT * FROM technical_documents")
+    suspend fun getAllDocumentsOnce(): List<TechnicalDocumentEntity>
+
+    @Query("DELETE FROM workshop_trucks")
+    suspend fun clearTrucks()
+
+    @Query("DELETE FROM diagnostic_sessions")
+    suspend fun clearSessions()
+
+    @Query("DELETE FROM workshop_knowledge")
+    suspend fun clearNotes()
+
     @Query("DELETE FROM technical_documents WHERE id = :id")
     suspend fun deleteDocument(id: String)
 
@@ -123,15 +135,23 @@ interface ManDiagnosticDao {
         }
     }
 
-    // Atomic Backup Restore (Preserves/Restores User Data Safely)
+    // One transaction: either the whole restore is applied or none of it. Local documents are never deleted.
     @Transaction
-    suspend fun restoreFullBackupAtomically(
+    suspend fun restoreAtomically(
+        clearExisting: Boolean,
         trucks: List<WorkshopTruckEntity>,
         sessions: List<DiagnosticSessionEntity>,
-        notes: List<WorkshopKnowledgeEntity>
+        notes: List<WorkshopKnowledgeEntity>,
+        documents: List<TechnicalDocumentEntity>
     ) {
+        if (clearExisting) {
+            clearTrucks()
+            clearSessions()
+            clearNotes()
+        }
         if (trucks.isNotEmpty()) upsertTrucks(trucks)
         if (sessions.isNotEmpty()) upsertSessions(sessions)
         if (notes.isNotEmpty()) upsertWorkshopNotes(notes)
+        documents.forEach { upsertDocument(it) }
     }
 }

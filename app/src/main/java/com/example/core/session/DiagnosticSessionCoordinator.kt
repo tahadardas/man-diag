@@ -94,6 +94,17 @@ class DiagnosticSessionCoordinator(
         }
     }
 
+    /** Drops the in-memory session and re-reads it, after storage was replaced underneath (restore). */
+    suspend fun reload() = switching.withLock {
+        autosave?.cancel()
+        persistence.withLock {
+            val current = _session.value
+            val next = store.latestDraft(current.truckRecordId) ?: blank(current.truckRecordId, current.truckLabel)
+            persistedRevision = next.revision
+            _session.value = next
+        }
+    }
+
     /** Finalises the session under its own id and opens a fresh draft with a new id. */
     suspend fun commit(finalise: (DiagnosticSessionRecord) -> DiagnosticSessionRecord): DiagnosticSessionRecord? =
         switching.withLock {

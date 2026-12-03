@@ -86,6 +86,13 @@ class PackStore(
     @Synchronized
     fun installedLayers(): List<PackLayer> = readIndex().layers
 
+    @Synchronized
+    fun layerBundles(): List<KnowledgeBaseBundle> = readIndex().layers.mapNotNull { layer ->
+        runCatching {
+            json.decodeFromString(KnowledgeBaseBundle.serializer(), File(layersDir, "${layer.directory}/bundle.json").readText(Charsets.UTF_8))
+        }.getOrNull()
+    }
+
     /** Restores the layer list that was active before the last change. */
     @Synchronized
     fun rollback(): Boolean {

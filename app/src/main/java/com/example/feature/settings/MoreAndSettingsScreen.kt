@@ -1,5 +1,7 @@
 package com.example.feature.settings
 
+import androidx.compose.foundation.verticalScroll
+import com.example.core.backup.RestoreMode
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
@@ -109,11 +111,13 @@ fun MoreAndSettingsScreen(viewModel: ManAppViewModel) {
         }
     }
 
+    RestorePreviewDialog(viewModel)
+
     val restoreBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
-            viewModel.restoreBackupFromUri(uri)
+            viewModel.previewRestore(uri)
         }
     }
 
@@ -317,7 +321,7 @@ fun MoreAndSettingsScreen(viewModel: ManAppViewModel) {
                             viewModel.createBackupFile { file ->
                                 val intent = viewModel.repository.reportExporter.buildShareFileIntent(
                                     file,
-                                    "application/json",
+                                    "application/zip",
                                     "مشاركة النسخة الاحتياطية لـ MAN Diagnostic Pro"
                                 )
                                 context.startActivity(intent)
@@ -331,7 +335,7 @@ fun MoreAndSettingsScreen(viewModel: ManAppViewModel) {
                         Text("تصدير نسخة")
                     }
                     OutlinedButton(
-                        onClick = { restoreBackupLauncher.launch(arrayOf("application/json", "*/*")) },
+                        onClick = { restoreBackupLauncher.launch(arrayOf("application/zip", "application/json", "*/*")) },
                         modifier = Modifier.weight(1f).testTag("restore_backup_btn")
                     ) {
                         Icon(Icons.Filled.Restore, null)
@@ -484,4 +488,36 @@ private fun OfflinePdfViewerDialog(
             }
         }
     }
+}
+
+@Composable
+private fun RestorePreviewDialog(viewModel: ManAppViewModel) {
+    val pending by viewModel.pendingRestore.collectAsStateWithLifecycle()
+    val prepared = pending ?: return
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { viewModel.cancelRestore() },
+        title = { Text("معاينة الاستعادة") },
+        text = {
+            Column(
+                modifier = androidx.compose.ui.Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())
+            ) {
+                Text(prepared.preview.summaryAr())
+                prepared.preview.conflicts.take(10).forEach { Text("تعارض ${it.entityType}: ${it.label}") }
+                prepared.content.archive.trucks.forEach { truck ->
+                    androidx.compose.material3.TextButton(
+                        onClick = { viewModel.confirmRestore(RestoreMode.SELECTED_TRUCK, truck.id) }
+                    ) { Text("استعادة الشاحنة ${truck.plateNumber} فقط") }
+                }
+                androidx.compose.material3.TextButton(onClick = { viewModel.confirmRestore(RestoreMode.REPLACE) }) {
+                    Text("استبدال كل البيانات الحالية", color = androidx.compose.material3.MaterialTheme.colorScheme.error)
+                }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = { viewModel.confirmRestore(RestoreMode.MERGE) }) { Text("دمج") }
+        },
+        dismissButton = {
+            androidx.compose.material3.TextButton(onClick = { viewModel.cancelRestore() }) { Text("إلغاء") }
+        }
+    )
 }

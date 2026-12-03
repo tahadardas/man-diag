@@ -176,5 +176,7 @@ data class FullBackupArchive(
     val exportedAtMillis: Long,
     val trucks: List<WorkshopTruckRecord>,
     val sessions: List<DiagnosticSessionRecord>,
-    val workshopNotes: List<WorkshopKnowledgeEntry>
+    val workshopNotes: List<WorkshopKnowledgeEntry>,
+    val documents: List<TechnicalDocumentRecord> = emptyList(),
+    val preferences: Map<String, String> = emptyMap()
 )

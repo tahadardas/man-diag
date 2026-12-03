@@ -89,6 +89,13 @@ class KnowledgePackManager(
         }.onSuccess { legacy.renameTo(File(legacy.parentFile, "active_overlay.migrated.json")) }
     }
 
+    suspend fun installedPackBundles(): List<KnowledgeBaseBundle> = withContext(Dispatchers.IO) { store.layerBundles() }
+
+    /** A pack coming from a backup is re-validated and, having lost its signature, is untrusted. */
+    suspend fun restorePack(bundle: KnowledgeBaseBundle, sha256: String) = withContext(Dispatchers.IO) {
+        store.installBundle(loadBundledKnowledgeBase(), bundle, sha256)
+    }
+
     suspend fun importFileViaSaf(
         uri: Uri,
         displayName: String,

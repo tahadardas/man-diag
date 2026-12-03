@@ -16,7 +16,8 @@ import com.example.core.model.DiagnosticSessionRecord
 import com.example.core.model.DiagnosticMeasurement
 import com.example.core.model.SessionLifecycle
 import com.example.core.session.SessionStore
-import com.example.core.model.FullBackupArchive
+import com.example.core.backup.RestorePlan
+import com.example.data.local.TechnicalDocumentEntity
 import com.example.core.model.KnowledgeBaseBundle
 import com.example.core.model.KnowledgePackCoverage
 import com.example.core.model.KnowledgePackManifest
@@ -56,7 +57,7 @@ import java.io.File
 class ManDiagnosticRepository(private val context: Context) : SessionStore {
 
     private val database = ManDiagnosticDatabase.getInstance(context)
-    private val dao = database.dao()
+    internal val dao = database.dao()
     val preferencesStore = AppPreferencesStore(context)
     val packManager = KnowledgePackManager(context, dao)
     val reportExporter = DiagnosticReportExporter(context)
@@ -277,36 +278,31 @@ class ManDiagnosticRepository(private val context: Context) : SessionStore {
         return outcome
     }
 
-    // Atomic Backup Export & Restore
-    suspend fun createBackupFile(): Result<File> = withContext(Dispatchers.IO) {
-        runCatching {
-            val backup = FullBackupArchive(
-                exportedAtMillis = System.currentTimeMillis(),
-                trucks = dao.getAllTrucksOnce().map { it.toDomain() },
-                sessions = dao.getAllSessionsOnce().map { it.toDomain() },
-                workshopNotes = dao.getAllWorkshopNotesOnce().map { it.toDomain() }
-            )
-            val jsonStr = reportExporter.exportBackupToJsonString(backup)
-            val backupDir = File(context.filesDir, "backups").apply { mkdirs() }
-            val outFile = File(backupDir, "MAN_Diagnostic_Backup_${System.currentTimeMillis()}.json")
-            outFile.writeText(jsonStr, Charsets.UTF_8)
-            outFile
-        }
+    // Backup & Restore
+    val backups = BackupService(context, this)
+
+    internal suspend fun allTrucks() = dao.getAllTrucksOnce().map { it.toDomain() }
+    internal suspend fun allSessions() = dao.getAllSessionsOnce().map { it.toDomain() }
+    internal suspend fun allNotes() = dao.getAllWorkshopNotesOnce().map { it.toDomain() }
+
+    internal suspend fun writeRestore(plan: RestorePlan, documents: List<TechnicalDocumentEntity>) =
+        dao.restoreAtomically(
+            plan.clearExisting,
+            plan.trucks.map { it.toEntity() },
+            plan.sessions.map { it.toEntity() },
+            plan.notes.map { it.toEntity() },
+            documents
+        )
+
+    internal suspend fun reloadKnowledgeBase() = apply(packManager.loadEffectiveKnowledgeBase())
+
+    private suspend fun apply(bundle: KnowledgeBaseBundle) = withContext(Dispatchers.IO) {
+        _knowledgeBase.value = bundle
+        _validationReport.value = KnowledgeBaseValidator.validateBundle(bundle)
+        rebuildSqliteFtsIndex(bundle)
     }
 
-    suspend fun restoreBackupFromUri(uri: Uri): Result<String> = withContext(Dispatchers.IO) {
-        runCatching {
-            val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                ?: error("تعذر فتح ملف النسخة الاحتياطية")
-            val archive = reportExporter.parseBackupJson(raw).getOrThrow()
-            dao.restoreFullBackupAtomically(
-                trucks = archive.trucks.map { it.toEntity() },
-                sessions = archive.sessions.map { it.toEntity() },
-                notes = archive.workshopNotes.map { it.toEntity() }
-            )
-            "تمت الاستعادة بنجاح: ${archive.trucks.size} شاحنة، ${archive.sessions.size} جلسة تشخيص، ${archive.workshopNotes.size} ملاحظة ورشة."
-        }
-    }
+    suspend fun createBackupFile(): Result<File> = backups.create()
 
     fun getCurrentCoverage(): DataCoverageSummary =
         KnowledgeBaseValidator.computeCoverage(_knowledgeBase.value)

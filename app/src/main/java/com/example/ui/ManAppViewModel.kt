@@ -29,6 +29,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.example.core.backup.RestoreMode
+import com.example.data.repository.PreparedRestore
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.map
@@ -456,14 +458,36 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun restoreBackupFromUri(uri: Uri) {
+    private val _pendingRestore = MutableStateFlow<PreparedRestore?>(null)
+    val pendingRestore: StateFlow<PreparedRestore?> = _pendingRestore.asStateFlow()
+
+    /** Verifies a backup and shows what it would change before anything is written. */
+    fun previewRestore(uri: Uri) {
         viewModelScope.launch {
             _isBusy.value = true
-            repository.restoreBackupFromUri(uri)
-                .onSuccess { msg -> _statusBanner.value = msg }
-                .onFailure { ex -> _statusBanner.value = "فشل الاستعادة: ${ex.localizedMessage}" }
+            repository.backups.prepare(uri)
+                .onSuccess { _pendingRestore.value = it }
+                .onFailure { _statusBanner.value = "ملف النسخة غير صالح: ${it.localizedMessage}" }
             _isBusy.value = false
         }
+    }
+
+    fun confirmRestore(mode: RestoreMode, truckId: String? = null) {
+        val prepared = _pendingRestore.value ?: return
+        _pendingRestore.value = null
+        viewModelScope.launch {
+            _isBusy.value = true
+            coordinator.flush()
+            repository.backups.apply(prepared, mode, truckId)
+                .onSuccess { coordinator.reload(); _statusBanner.value = it }
+                .onFailure { _statusBanner.value = "فشلت الاستعادة ولم تتغير بياناتك: ${it.localizedMessage}" }
+            _isBusy.value = false
+        }
+    }
+
+    fun cancelRestore() {
+        _pendingRestore.value?.let { repository.backups.discard(it) }
+        _pendingRestore.value = null
     }
 
     fun exportPdfReport(onFileReady: (File) -> Unit) {

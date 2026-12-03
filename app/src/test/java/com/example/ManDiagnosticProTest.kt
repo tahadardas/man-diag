@@ -48,7 +48,9 @@ class ManDiagnosticProTest {
         assertTrue(backupRes.isSuccess)
         val backupFile = backupRes.getOrThrow()
         assertTrue(backupFile.exists())
-        val backupContent = backupFile.readText()
-        assertTrue(backupContent.contains("WMA06XZZ9FM123456"))
+        val restored = backupFile.inputStream().use {
+            com.example.core.backup.BackupArchiveCodec().read(it, java.io.File(context.cacheDir, "t_restore"))
+        }
+        assertTrue(restored.archive.trucks.any { it.vin == "WMA06XZZ9FM123456" })
     }
 }
