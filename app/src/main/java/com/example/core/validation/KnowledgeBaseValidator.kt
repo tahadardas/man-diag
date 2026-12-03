@@ -38,7 +38,7 @@ object KnowledgeBaseValidator {
         fun <T> unique(type: String, items: List<T>, id: (T) -> String) {
             items.groupingBy(id).eachCount().forEach { (key, count) ->
                 if (key.isBlank()) error(type, key, "معرف فارغ.")
-                if (count > 1) error(type, key, "معرف مكرر ($count مرات).")
+                if (count > 1) error(type, key, "$DUPLICATE_ID ($count مرات).")
             }
         }
 
@@ -224,6 +224,11 @@ object KnowledgeBaseValidator {
 
         return ValidationReport(issues.none { it.severity == "ERROR" }, issues, computeCoverage(bundle))
     }
+
+    private const val DUPLICATE_ID = "معرف مكرر"
+
+    fun duplicateIdIssues(bundle: KnowledgeBaseBundle): List<ValidationIssue> =
+        validateBundle(bundle).issues.filter { it.messageAr.startsWith(DUPLICATE_ID) }
 
     fun isSafeArchiveEntryPath(entryName: String): Boolean {
         if (entryName.isBlank() || entryName.length > 240) return false

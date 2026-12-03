@@ -4,14 +4,16 @@ import android.content.Context
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
-import com.example.core.model.FaultCodeEntry
-import com.example.core.model.FaultCodeKey
-import com.example.core.model.FaultCodeSystem
-import com.example.core.model.FaultSeverity
 import com.example.core.model.KnowledgeBaseBundle
 import com.example.core.model.TechnicalDocumentRecord
-import com.example.core.model.VerificationStatus
+import com.example.core.pack.CsvFaultImporter
+import com.example.core.pack.InstallResult
+import com.example.core.pack.PackArchiveReader
+import com.example.core.pack.PackRejectedException
+import com.example.core.pack.PackStore
+import com.example.core.pack.PackTrust
 import com.example.core.validation.KnowledgeBaseValidator
+import com.example.core.validation.TechnicalSafetyGate
 import com.example.data.local.InstalledPackEntity
 import com.example.data.local.ManDiagnosticDao
 import com.example.data.local.TechnicalDocumentEntity
@@ -22,7 +24,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.UUID
-import java.util.zip.ZipInputStream
+import java.io.IOException
 
 data class PackImportOutcome(
     val success: Boolean,
@@ -33,12 +35,8 @@ data class PackImportOutcome(
 )
 
 /**
- * Section 28: Secure Offline Knowledge Pack Manager.
- * - Loads bundled assets/knowledge-base/bundle.json
- * - Supports importing JSON, ZIP (with Zip Slip & size bomb defense), PDF, CSV, and DBC files via SAF
- * - Validates schema & referential integrity before commit; rolls back cleanly on failure
- * - NEVER deletes user trucks, sessions, or workshop notes during encyclopedia updates
- * - NEVER executes dynamic code from imported packs
+ * Android adapter over [PackStore]: SAF streams in, validated immutable layers out.
+ * User trucks, sessions and workshop notes are never touched by catalog updates.
  */
 class KnowledgePackManager(
     private val context: Context,
@@ -46,26 +44,49 @@ class KnowledgePackManager(
 ) {
     private val json = Json {
         ignoreUnknownKeys = true
-        isLenient = true
         encodeDefaults = true
     }
 
+    private val store = PackStore(File(context.filesDir, "knowledge_packs"))
+
+    @Volatile
+    private var builtIn: KnowledgeBaseBundle? = null
+
     companion object {
-        private const val MAX_PACK_BYTES = 25L * 1024L * 1024L // 25 MB safety ceiling
-        private const val MAX_ZIP_ENTRIES = 200
+        private const val MAX_TEXT_BYTES = 25L * 1024L * 1024L
+        private const val MAX_DOCUMENT_BYTES = 200L * 1024L * 1024L
     }
 
     suspend fun loadBundledKnowledgeBase(): KnowledgeBaseBundle = withContext(Dispatchers.IO) {
-        val raw = context.assets.open("knowledge-base/man_kb_bundle.json").bufferedReader().use { it.readText() }
-        json.decodeFromString<KnowledgeBaseBundle>(raw)
+        builtIn ?: context.assets.open("knowledge-base/man_kb_bundle.json").bufferedReader().use { it.readText() }
+            .let { TechnicalSafetyGate.enforceProvenance(json.decodeFromString<KnowledgeBaseBundle>(it)) }
+            .also { builtIn = it }
     }
 
-    suspend fun loadActiveOverlayBundleIfExists(): KnowledgeBaseBundle? = withContext(Dispatchers.IO) {
-        val overlayFile = File(context.filesDir, "packs/active_overlay.json")
-        if (!overlayFile.exists()) return@withContext null
+    /** Built-in catalog plus every installed layer that still loads and validates. */
+    suspend fun loadEffectiveKnowledgeBase(): KnowledgeBaseBundle = withContext(Dispatchers.IO) {
+        val base = loadBundledKnowledgeBase()
+        migrateLegacyOverlay(base)
+        store.load(base).bundle
+    }
+
+    /** Version 1.0 stored a merged overlay; its extra records become an untrusted user layer. */
+    private fun migrateLegacyOverlay(base: KnowledgeBaseBundle) {
+        val legacy = File(context.filesDir, "packs/active_overlay.json")
+        if (!legacy.exists() || legacy.length() > MAX_TEXT_BYTES) return
         runCatching {
-            json.decodeFromString<KnowledgeBaseBundle>(overlayFile.readText(Charsets.UTF_8))
-        }.getOrNull()
+            val bytes = legacy.readBytes()
+            val overlay = json.decodeFromString<KnowledgeBaseBundle>(bytes.toString(Charsets.UTF_8))
+            val known = base.faultCodes.map { it.id }.toSet()
+            val userFaults = overlay.faultCodes.filter { it.id !in known }
+            if (userFaults.isNotEmpty()) {
+                val layer = KnowledgeBaseBundle(
+                    manifest = overlay.manifest.copy(packId = "legacy-user-import", schemaVersion = "2.0.0"),
+                    faultCodes = userFaults.map { it.copy(sourceRefs = emptyList()) }
+                )
+                store.installBundle(base, layer, PackArchiveReader.sha256(bytes))
+            }
+        }.onSuccess { legacy.renameTo(File(legacy.parentFile, "active_overlay.migrated.json")) }
     }
 
     suspend fun importFileViaSaf(
@@ -74,165 +95,83 @@ class KnowledgePackManager(
         currentBaseBundle: KnowledgeBaseBundle
     ): PackImportOutcome = withContext(Dispatchers.IO) {
         val lower = displayName.lowercase()
-        when {
-            lower.endsWith(".json") -> importJsonPack(uri, displayName, currentBaseBundle)
-            lower.endsWith(".zip") -> importZipPack(uri, displayName, currentBaseBundle)
-            lower.endsWith(".pdf") -> importPdfDocument(uri, displayName)
-            lower.endsWith(".csv") -> importCsvFaults(uri, displayName, currentBaseBundle)
-            lower.endsWith(".dbc") -> importDbcReferenceDocument(uri, displayName)
-            else -> PackImportOutcome(
-                success = false,
-                messageAr = "صيغة الملف غير مدعومة ($displayName). الصيغ المدعومة: JSON, ZIP, PDF, CSV, DBC."
-            )
+        try {
+            when {
+                lower.endsWith(".zip") -> importZip(uri, displayName)
+                lower.endsWith(".json") -> importJson(uri, displayName)
+                lower.endsWith(".csv") -> importCsv(uri, displayName, currentBaseBundle)
+                lower.endsWith(".pdf") -> importPdfDocument(uri, displayName)
+                lower.endsWith(".dbc") -> importDbcReferenceDocument(uri, displayName)
+                else -> PackImportOutcome(false, "صيغة الملف غير مدعومة ($displayName). الصيغ المدعومة: ZIP, JSON, CSV, PDF, DBC.")
+            }
+        } catch (e: PackRejectedException) {
+            PackImportOutcome(false, "تم رفض الملف ولم يتغير شيء: ${e.message}")
+        } catch (e: IllegalArgumentException) {
+            PackImportOutcome(false, "ملف غير صالح ولم يتغير شيء: ${e.message?.take(200)}")
+        } catch (e: IOException) {
+            PackImportOutcome(false, "تعذر قراءة أو حفظ الملف: ${e.message?.take(200)}")
         }
     }
 
-    private suspend fun importJsonPack(
-        uri: Uri,
-        displayName: String,
-        baseBundle: KnowledgeBaseBundle
-    ): PackImportOutcome {
-        val bytes = readBoundedBytes(uri)
-            ?: return PackImportOutcome(false, "حجم الحزمة يتجاوز الحد الآمن (25 MB) أو تعذر قراءة الملف.")
-
-        val sha = sha256Hex(bytes)
-        val rawText = bytes.toString(Charsets.UTF_8)
-        val parsed = runCatching { json.decodeFromString<KnowledgeBaseBundle>(rawText) }.getOrElse { ex ->
-            return PackImportOutcome(false, "فشل تحليل بنية JSON للحزمة: ${ex.localizedMessage}")
-        }
-
-        val merged = mergeBundlesPreservingIntegrity(baseBundle, parsed)
-        val validation = KnowledgeBaseValidator.validateBundle(merged)
-        if (!validation.isValid) {
-            val firstErr = validation.issues.firstOrNull { it.severity == "ERROR" }?.messageAr ?: "خطأ في سلامة العلاقات"
-            return PackImportOutcome(false, "تم إلغاء التثبيت (Rollback) لفشل التحقق: $firstErr")
-        }
-
-        // Atomic write with backup rollback
-        val packsDir = File(context.filesDir, "packs").apply { mkdirs() }
-        val activeFile = File(packsDir, "active_overlay.json")
-        val backupFile = File(packsDir, "active_overlay.bak")
-        val tempFile = File(packsDir, "active_overlay.tmp")
-
-        return try {
-            if (activeFile.exists()) activeFile.copyTo(backupFile, overwrite = true)
-            tempFile.writeText(json.encodeToString(KnowledgeBaseBundle.serializer(), merged), Charsets.UTF_8)
-            if (!tempFile.renameTo(activeFile)) {
-                tempFile.copyTo(activeFile, overwrite = true)
-                tempFile.delete()
-            }
-            dao.activatePackAtomically(
-                InstalledPackEntity(
-                    packId = parsed.manifest.packId.ifBlank { "pack_${UUID.randomUUID()}" },
-                    version = parsed.manifest.version,
-                    schemaVersion = parsed.manifest.schemaVersion,
-                    manufacturer = parsed.manifest.manufacturer,
-                    titleAr = parsed.manifest.titleAr.ifBlank { displayName },
-                    installedAtMillis = System.currentTimeMillis(),
-                    localJsonPath = activeFile.absolutePath,
-                    sha256 = sha,
-                    isActive = true
-                )
-            )
-            backupFile.delete()
-            PackImportOutcome(
-                success = true,
-                messageAr = "تم تثبيت حزمة المعرفة بنجاح (${parsed.manifest.version}) مع الحفاظ الكامل على بيانات الورشة.",
-                importedBundle = merged
-            )
-        } catch (e: Exception) {
-            // Rollback
-            if (backupFile.exists()) backupFile.copyTo(activeFile, overwrite = true)
-            tempFile.delete()
-            PackImportOutcome(false, "فشل حفظ الحزمة وتم التراجع التلقائي (Rollback): ${e.localizedMessage}")
-        }
+    private suspend fun importZip(uri: Uri, displayName: String): PackImportOutcome {
+        val base = loadBundledKnowledgeBase()
+        val result = (context.contentResolver.openInputStream(uri) ?: throw IOException("تعذر فتح ملف ZIP."))
+            .use { store.installArchive(base, it) }
+        return record(result, displayName)
     }
 
-    private suspend fun importZipPack(
-        uri: Uri,
-        displayName: String,
-        baseBundle: KnowledgeBaseBundle
-    ): PackImportOutcome {
-        val stream = context.contentResolver.openInputStream(uri)
-            ?: return PackImportOutcome(false, "تعذر فتح ملف ZIP.")
-
-        var entryCount = 0
-        var totalExtractedBytes = 0L
-        var bundleJsonText: String? = null
-
-        val validationResult = runCatching {
-            ZipInputStream(stream).use { zis ->
-                var entry = zis.nextEntry
-                while (entry != null) {
-                    entryCount++
-                    if (entryCount > MAX_ZIP_ENTRIES) {
-                        throw SecurityException("تجاوز عدد الملفات المسموح به داخل الأرشيف.")
-                    }
-                    if (!KnowledgeBaseValidator.isSafeArchiveEntryPath(entry.name)) {
-                        throw SecurityException("تم حظر مسار غير آمن (حماية Zip Slip / حظر الملفات التنفيذية): ${entry.name}")
-                    }
-                    if (!entry.isDirectory) {
-                        val buffer = ByteArray(8192)
-                        val out = java.io.ByteArrayOutputStream()
-                        var read: Int
-                        while (zis.read(buffer).also { read = it } != -1) {
-                            totalExtractedBytes += read
-                            if (totalExtractedBytes > MAX_PACK_BYTES) {
-                                throw SecurityException("حجم المحتوى المستخرج يتجاوز الحد الآمن (25 MB).")
-                            }
-                            out.write(buffer, 0, read)
-                        }
-                        if (entry.name.endsWith(".json", ignoreCase = true) && bundleJsonText == null) {
-                            bundleJsonText = out.toString("UTF-8")
-                        }
-                    }
-                    zis.closeEntry()
-                    entry = zis.nextEntry
-                }
-            }
+    private suspend fun importJson(uri: Uri, displayName: String): PackImportOutcome {
+        val bytes = readBoundedBytes(uri) ?: return PackImportOutcome(false, "حجم الملف يتجاوز الحد الآمن أو تعذرت قراءته.")
+        val parsed = json.decodeFromString<KnowledgeBaseBundle>(bytes.toString(Charsets.UTF_8))
+        if (parsed.manifest.schemaVersion.substringBefore('.') !in KnowledgeBaseValidator.SUPPORTED_SCHEMA_MAJOR) {
+            throw PackRejectedException("إصدار مخطط غير مدعوم: ${parsed.manifest.schemaVersion}")
         }
+        return record(store.installBundle(loadBundledKnowledgeBase(), parsed, PackArchiveReader.sha256(bytes)), displayName)
+    }
 
-        validationResult.onFailure { ex ->
-            return PackImportOutcome(false, ex.message ?: "فشل فحص أمان ملف ZIP.")
+    private suspend fun importCsv(uri: Uri, displayName: String, current: KnowledgeBaseBundle): PackImportOutcome {
+        val bytes = readBoundedBytes(uri) ?: return PackImportOutcome(false, "تعذر قراءة ملف CSV.")
+        val parsed = CsvFaultImporter.import(bytes.toString(Charsets.UTF_8))
+        if (parsed.faults.isEmpty()) {
+            return PackImportOutcome(false, "لا توجد صفوف صالحة. ${parsed.rejectedAr.take(3).joinToString(" ")}")
         }
+        val sha = PackArchiveReader.sha256(bytes)
+        val layer = KnowledgeBaseBundle(
+            manifest = current.manifest.copy(packId = "csv-${sha.take(12)}", schemaVersion = "2.0.0", titleAr = displayName),
+            faultCodes = parsed.faults,
+            sources = parsed.sources
+        )
+        val outcome = record(store.installBundle(loadBundledKnowledgeBase(), layer, sha), displayName)
+        return outcome.copy(
+            messageAr = outcome.messageAr + " صفوف مرفوضة: ${parsed.rejectedAr.size}.",
+            importedCsvFaultsCount = parsed.faults.size
+        )
+    }
 
-        val jsonText = bundleJsonText
-            ?: return PackImportOutcome(false, "لم يتم العثور على ملف حزمة JSON صالح داخل الأرشيف ($displayName).")
-
-        val parsed = runCatching { json.decodeFromString<KnowledgeBaseBundle>(jsonText) }.getOrElse { ex ->
-            return PackImportOutcome(false, "فشل قراءة JSON داخل ZIP: ${ex.localizedMessage}")
-        }
-        val merged = mergeBundlesPreservingIntegrity(baseBundle, parsed)
-        val report = KnowledgeBaseValidator.validateBundle(merged)
-        if (!report.isValid) {
-            return PackImportOutcome(false, "تم رفض حزمة ZIP (Rollback): ${report.issues.firstOrNull()?.messageAr}")
-        }
-
-        val packsDir = File(context.filesDir, "packs").apply { mkdirs() }
-        val activeFile = File(packsDir, "active_overlay.json")
-        activeFile.writeText(json.encodeToString(KnowledgeBaseBundle.serializer(), merged), Charsets.UTF_8)
-        dao.activatePackAtomically(
+    private suspend fun record(result: InstallResult, displayName: String): PackImportOutcome {
+        dao.upsertPack(
             InstalledPackEntity(
-                packId = parsed.manifest.packId,
-                version = parsed.manifest.version,
-                schemaVersion = parsed.manifest.schemaVersion,
-                manufacturer = parsed.manifest.manufacturer,
-                titleAr = parsed.manifest.titleAr.ifBlank { displayName },
-                installedAtMillis = System.currentTimeMillis(),
-                localJsonPath = activeFile.absolutePath,
-                sha256 = sha256Hex(jsonText.toByteArray()),
+                packId = result.layer.packId,
+                version = result.layer.version,
+                schemaVersion = "2.0.0",
+                manufacturer = "MAN",
+                titleAr = displayName,
+                installedAtMillis = result.layer.installedAtMillis,
+                localJsonPath = result.layer.directory,
+                sha256 = result.layer.sha256,
                 isActive = true
             )
         )
+        val trust = if (result.layer.trust == PackTrust.TRUSTED_SIGNED) "موقعة من ناشر موثوق" else "غير موقعة (بيانات مستخدم مرجعية)"
         return PackImportOutcome(
             success = true,
-            messageAr = "تم التحقق من سلامة حزمة ZIP وتثبيتها بأمان (${parsed.manifest.version}).",
-            importedBundle = merged
+            messageAr = "تم تثبيت الحزمة ($trust): ${result.added} سجل جديد، ${result.conflicts.size} تعارض لم يُستبدل.",
+            importedBundle = result.effective
         )
     }
 
     private suspend fun importPdfDocument(uri: Uri, displayName: String): PackImportOutcome {
-        val bytes = readBoundedBytes(uri)
+        val bytes = readBoundedBytes(uri, MAX_DOCUMENT_BYTES)
             ?: return PackImportOutcome(false, "ملف PDF كبير جداً أو تعذر قراءته.")
         val docsDir = File(context.filesDir, "documents").apply { mkdirs() }
         val safeName = "doc_${System.currentTimeMillis()}_${displayName.replace(Regex("[^A-Za-z0-9._-]"), "_")}"
@@ -276,79 +215,6 @@ class KnowledgePackManager(
         )
     }
 
-    private suspend fun importCsvFaults(
-        uri: Uri,
-        displayName: String,
-        baseBundle: KnowledgeBaseBundle
-    ): PackImportOutcome {
-        val bytes = readBoundedBytes(uri)
-            ?: return PackImportOutcome(false, "تعذر قراءة ملف CSV.")
-        val lines = bytes.toString(Charsets.UTF_8).lines().filter { it.isNotBlank() }
-        if (lines.size < 2) return PackImportOutcome(false, "ملف CSV فارغ أو لا يحتوي على صفوف بيانات.")
-
-        // Expected columns: module,code,fmi,titleAr,titleEn,descriptionAr
-        val importedFaults = mutableListOf<FaultCodeEntry>()
-        lines.drop(1).forEachIndexed { idx, line ->
-            val cols = line.split(",").map { it.trim().removeSurrounding("\"") }
-            if (cols.size >= 4) {
-                val mod = cols[0].uppercase().ifBlank { "EDC" }
-                val code = cols[1]
-                val fmi = cols[2].toIntOrNull()
-                val titleAr = cols[3]
-                val titleEn = cols.getOrNull(4).orEmpty().ifBlank { titleAr }
-                val descAr = cols.getOrNull(5).orEmpty().ifBlank { titleAr }
-                importedFaults.add(
-                    FaultCodeEntry(
-                        id = "csv_${mod}_${code}_${fmi ?: "x"}_$idx",
-                        key = FaultCodeKey(
-                            manufacturer = "MAN",
-                            vehicleGeneration = "IMPORTED",
-                            engineVariant = "ALL",
-                            moduleVariant = mod,
-                            codeSystem = FaultCodeSystem.MAN_MANUFACTURER,
-                            code = code,
-                            fmi = fmi
-                        ),
-                        issuingModuleCode = mod,
-                        titleAr = titleAr,
-                        titleEn = titleEn,
-                        descriptionAr = descAr,
-                        severity = FaultSeverity.MEDIUM,
-                        symptomsAr = emptyList(),
-                        possibleCausesAr = emptyList(),
-                        relatedSensorIds = emptyList(),
-                        relatedComponentNamesAr = emptyList(),
-                        relatedDiagramIds = emptyList(),
-                        diagnosticStepsAr = emptyList(),
-                        expectedValuesAr = emptyList(),
-                        possibleRepairsAr = emptyList(),
-                        postRepairVerificationAr = emptyList(),
-                        relatedFaultCodes = emptyList(),
-                        verificationStatus = VerificationStatus.VERIFIED_WORKSHOP
-                    )
-                )
-            }
-        }
-        if (importedFaults.isEmpty()) {
-            return PackImportOutcome(false, "لم يتم العثور على أعمدة صالحة (module,code,fmi,titleAr,titleEn,descriptionAr).")
-        }
-
-        val merged = baseBundle.copy(
-            faultCodes = (baseBundle.faultCodes + importedFaults).distinctBy { it.id }
-        )
-        val packsDir = File(context.filesDir, "packs").apply { mkdirs() }
-        File(packsDir, "active_overlay.json").writeText(
-            json.encodeToString(KnowledgeBaseBundle.serializer(), merged),
-            Charsets.UTF_8
-        )
-        return PackImportOutcome(
-            success = true,
-            messageAr = "تم استيراد ${importedFaults.size} كود عطل من ($displayName) بتصنيف VERIFIED_WORKSHOP.",
-            importedBundle = merged,
-            importedCsvFaultsCount = importedFaults.size
-        )
-    }
-
     private suspend fun importDbcReferenceDocument(uri: Uri, displayName: String): PackImportOutcome {
         val bytes = readBoundedBytes(uri)
             ?: return PackImportOutcome(false, "تعذر قراءة ملف DBC.")
@@ -388,30 +254,7 @@ class KnowledgePackManager(
         )
     }
 
-    private fun mergeBundlesPreservingIntegrity(
-        base: KnowledgeBaseBundle,
-        incoming: KnowledgeBaseBundle
-    ): KnowledgeBaseBundle {
-        return KnowledgeBaseBundle(
-            manifest = incoming.manifest,
-            sources = (base.sources + incoming.sources).associateBy { it.sourceId }.values.toList(),
-            trucks = (base.trucks + incoming.trucks).associateBy { it.id }.values.toList(),
-            engines = (base.engines + incoming.engines).associateBy { it.id }.values.toList(),
-            sensors = (base.sensors + incoming.sensors).associateBy { it.id }.values.toList(),
-            controlUnits = (base.controlUnits + incoming.controlUnits).associateBy { it.id }.values.toList(),
-            connectors = (base.connectors + incoming.connectors).associateBy { it.id }.values.toList(),
-            faultCodes = (base.faultCodes + incoming.faultCodes).associateBy { it.id }.values.toList(),
-            fmiDefinitions = (base.fmiDefinitions + incoming.fmiDefinitions).associateBy { it.fmi }.values.toList(),
-            diagnosticRules = (base.diagnosticRules + incoming.diagnosticRules).associateBy { it.ruleId }.values.toList(),
-            diagnosticTrees = (base.diagnosticTrees + incoming.diagnosticTrees).associateBy { it.treeId }.values.toList(),
-            symptoms = (base.symptoms + incoming.symptoms).associateBy { it.id }.values.toList(),
-            diagrams = (base.diagrams + incoming.diagrams).associateBy { it.id }.values.toList(),
-            measurementSpecs = (base.measurementSpecs + incoming.measurementSpecs).associateBy { it.id }.values.toList(),
-            assets = (base.assets + incoming.assets).associateBy { it.assetId }.values.toList()
-        )
-    }
-
-    private fun readBoundedBytes(uri: Uri): ByteArray? {
+    private fun readBoundedBytes(uri: Uri, limit: Long = MAX_TEXT_BYTES): ByteArray? {
         return context.contentResolver.openInputStream(uri)?.use { input ->
             val out = java.io.ByteArrayOutputStream()
             val buf = ByteArray(8192)
@@ -419,7 +262,7 @@ class KnowledgePackManager(
             var n: Int
             while (input.read(buf).also { n = it } != -1) {
                 total += n
-                if (total > MAX_PACK_BYTES) return null
+                if (total > limit) return null
                 out.write(buf, 0, n)
             }
             out.toByteArray()

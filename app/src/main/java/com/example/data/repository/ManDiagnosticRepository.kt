@@ -9,7 +9,6 @@ import com.example.core.common.TextNormalizer
 import com.example.core.diagnostic.FaultCatalogIndex
 import com.example.core.diagnostic.RuleBasedDiagnosticProvider
 import com.example.core.model.FaultCodeEntry
-import com.example.core.validation.TechnicalSafetyGate
 import com.example.core.model.BatchFaultRow
 import com.example.core.model.DataCoverageSummary
 import com.example.core.model.DiagnosticAnalysisResult
@@ -153,9 +152,7 @@ class ManDiagnosticRepository(private val context: Context) {
 
     suspend fun initializeOfflineKnowledgeBase() = withContext(Dispatchers.IO) {
         if (_isLoaded.value) return@withContext
-        val bundled = packManager.loadBundledKnowledgeBase()
-        val overlay = packManager.loadActiveOverlayBundleIfExists()
-        val activeBundle = TechnicalSafetyGate.enforceProvenance(overlay ?: bundled)
+        val activeBundle = packManager.loadEffectiveKnowledgeBase()
         _knowledgeBase.value = activeBundle
         _validationReport.value = KnowledgeBaseValidator.validateBundle(activeBundle)
         _cachedWorkshopNotes.value = dao.getAllWorkshopNotesOnce().map { it.toDomain() }
