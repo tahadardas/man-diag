@@ -103,7 +103,9 @@ fun PinoutAndEcuScreen(
         val unitConnectors = remember(kb.connectors, selectedUnit.id) {
             kb.connectors.filter { it.moduleVariantId == selectedUnit.id || it.id in selectedUnit.connectorIds }
         }
+        val documents by viewModel.technicalDocuments.collectAsStateWithLifecycle()
         ControlUnitDetailScreen(
+            documents = documents,
             sources = kb.sources,
             hardwarePartNumber = viewModel.getSelectedTruck()?.ecuPartNumber,
             unit = selectedUnit,
@@ -178,6 +180,7 @@ private enum class EcuDetailTab(val labelAr: String) {
 
 @Composable
 private fun ControlUnitDetailScreen(
+    documents: List<com.example.core.model.TechnicalDocumentRecord>,
     sources: List<SourceReference>,
     hardwarePartNumber: String?,
     unit: ControlUnitVariant,
@@ -357,6 +360,10 @@ private fun ControlUnitDetailScreen(
                                 )
                             }
                         )
+                    }
+
+                    selectedPin?.let { pin ->
+                        item { com.example.ui.components.SourcePageButton(pin.sourceRefs, sources, documents) }
                     }
 
                     item {
