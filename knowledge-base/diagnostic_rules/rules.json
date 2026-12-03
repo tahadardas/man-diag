@@ -46,7 +46,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "ruleId": "RULE_HP_LEAK_PRV_INJ",
@@ -88,7 +88,7 @@
     "sourceRefs": [
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "ruleId": "RULE_OIL_MIGRATION_EDC_5V",
@@ -137,50 +137,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
-  },
-  {
-    "ruleId": "RULE_TCAN_BACKBONE",
-    "titleAr": "عطل اتصال متعدد الوحدات على شبكة T-CAN",
-    "titleEn": "Multi-Module T-CAN Bus Communication Failure",
-    "category": "CAN",
-    "condition": {
-      "requiredModuleCodes": [],
-      "requiredFaultCodes": [
-        "03063",
-        "03200",
-        "03088"
-      ],
-      "minMatchingCodes": 2,
-      "requiredFmis": [],
-      "requiresVerifiedSharedCircuit": false,
-      "sharedCircuitId": "T_CAN_BACKBONE"
-    },
-    "rootCauseAr": "انقطاع أو تشويش في شبكة نقل الحركة T-CAN أو فقدان تغذية إحدى الوحدات الرئيسية (EDC / FFR / PTM / EBS).",
-    "explanationAr": "ظهور أكواد فقدان رسائل CAN بين عدة وحدات (مثل 03063 و03200) يوجب فحص البنية التحتية لشبكة T-CAN وتغذية الوحدات قبل تبديل أي عقل.",
-    "primaryCodes": [
-      "03063"
-    ],
-    "secondaryConsequenceCodes": [
-      "03200",
-      "03088"
-    ],
-    "lowCostChecksFirstAr": [
-      "1. افصل البطارية تماماً وقس مقاومة T-CAN بين CAN-H وCAN-L (القيمة السليمة 60 Ω).",
-      "2. افحص تغذية Terminal 30 وTerminal 15 (مثل B36 في EDC وفيوز F371 لـ FFR).",
-      "3. افصل مقبس المقطورة وافحص فيش ربط الكابينة بالشاصي من التآكل."
-    ],
-    "requiredMeasurementsAr": [
-      "مقاومة T-CAN والبطارية مفصولة (Ω)",
-      "جهد CAN-H وCAN-L والكونتاك ON"
-    ],
-    "confidence": "STRONG_EVIDENCE",
-    "severity": "CRITICAL",
-    "sourceRefs": [
-      "SRC_ISO_11898",
-      "SRC_MAN_PORTAL"
-    ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "ruleId": "RULE_SCR_INDUCEMENT_CHAIN",
@@ -222,7 +179,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "ruleId": "RULE_BOOST_AIR_PATH",
@@ -268,7 +225,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "ruleId": "RULE_GEARBOX_AIR_CLUTCH",
@@ -310,6 +267,6 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   }
 ]

@@ -19,7 +19,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ms_gnd_drop",
@@ -41,7 +41,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ms_can_term",
@@ -64,7 +64,7 @@
     "sourceRefs": [
       "SRC_ISO_11898"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ms_sensor_5v",
@@ -88,7 +88,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ms_rail_idle",
@@ -111,6 +111,6 @@
     "sourceRefs": [
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   }
 ]

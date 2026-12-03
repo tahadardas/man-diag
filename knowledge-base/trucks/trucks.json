@@ -63,7 +63,7 @@
       "SRC_MAN_PORTAL",
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "truck_tgs",
@@ -127,7 +127,7 @@
       "SRC_MAN_PORTAL",
       "SRC_MAN_D20_D26_SPEC"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "truck_tga",
@@ -186,7 +186,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "truck_ntg",
@@ -240,7 +240,7 @@
       "SRC_MAN_PORTAL",
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "truck_tgm",
@@ -290,7 +290,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "truck_tgl",
@@ -336,7 +336,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "truck_f2000",

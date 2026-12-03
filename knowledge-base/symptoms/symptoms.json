@@ -36,7 +36,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_stall",
@@ -72,7 +72,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_low_power",
@@ -110,7 +110,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_low_boost",
@@ -145,7 +145,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_boost_mismatch",
@@ -180,7 +180,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_high_fuel",
@@ -216,7 +216,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_overheat",
@@ -251,7 +251,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_low_oil",
@@ -285,7 +285,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_rail_fluct",
@@ -321,7 +321,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_injectors",
@@ -355,7 +355,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_misfire",
@@ -390,7 +390,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_black_smoke",
@@ -424,7 +424,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_white_smoke",
@@ -456,7 +456,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_gear_no_shift",
@@ -489,7 +489,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_gear_pop",
@@ -522,7 +522,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_clutch_teach",
@@ -555,7 +555,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_limited_func",
@@ -588,7 +588,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_no_comm_edc",
@@ -620,7 +620,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_no_comm_ffr",
@@ -651,7 +651,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_no_comm_zbr",
@@ -682,7 +682,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_can_faults",
@@ -716,7 +716,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_charging",
@@ -746,7 +746,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_ebs_abs",
@@ -780,7 +780,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_ecas",
@@ -814,7 +814,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "sym_scr_adblue",
@@ -849,6 +849,6 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   }
 ]

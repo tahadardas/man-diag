@@ -68,7 +68,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d2066_e5",
@@ -137,7 +137,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d2676_e5",
@@ -209,7 +209,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d2676_e6",
@@ -284,7 +284,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d0836",
@@ -341,7 +341,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d0834",
@@ -394,7 +394,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d0824",
@@ -484,7 +484,7 @@
       "SRC_MAN_PORTAL",
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d2866",
@@ -633,7 +633,7 @@
       "SRC_MAN_PORTAL",
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "eng_d3066",

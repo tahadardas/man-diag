@@ -21,7 +21,7 @@ data class TruckModel(
     val assetId: String? = null,
     val priorityRank: Int = 10,
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_OEM
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )
 
 @Serializable
@@ -50,7 +50,7 @@ data class EngineVariant(
     val diagramIds: List<String>,
     val relatedFaultCodes: List<String>,
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_OEM
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )
 
 @Serializable

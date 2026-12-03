@@ -29,7 +29,7 @@
         "yNorm": 0.16,
         "linkedEntityId": null,
         "detailsAr": "نقطة اتصال جهاز الفحص (Launch / MAN-cats)",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_ffr",
@@ -41,7 +41,7 @@
         "yNorm": 0.18,
         "linkedEntityId": "ecu_ffr",
         "detailsAr": "يربط T-CAN بين المحرك والقير والفرامل والكمبيوتر المركزي",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_zbr",
@@ -53,7 +53,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "ecu_zbr2",
         "detailsAr": "بث حالات الكونتاك 15/50 وإدارة الإنارة والسوائل",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_inst",
@@ -65,7 +65,7 @@
         "yNorm": 0.82,
         "linkedEntityId": "ecu_icuc",
         "detailsAr": "عرض التحذيرات والأكواد للسائق عبر I-CAN",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_tcan_star",
@@ -77,7 +77,7 @@
         "yNorm": 0.5,
         "linkedEntityId": null,
         "detailsAr": "شبكة نقل الحركة السريعة ISO 11898 — مقاومة نهائية 60Ω بدون بطارية",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_edc",
@@ -89,7 +89,7 @@
         "yNorm": 0.22,
         "linkedEntityId": "ecu_edc7c32",
         "detailsAr": "إدارة الحقن والتيربو والحساسات؛ يحوي مقاومة نهاية 120Ω",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_tcu",
@@ -101,7 +101,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "ecu_tcu",
         "detailsAr": "تعشيق القير والدبرياج عبر T-CAN",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_ebs",
@@ -113,7 +113,7 @@
         "yNorm": 0.84,
         "linkedEntityId": "ecu_ebs5",
         "detailsAr": "الفرامل الإلكترونية والتنسيق مع ECAS",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "n_scr",
@@ -125,7 +125,7 @@
         "yNorm": 0.8,
         "linkedEntityId": "ecu_scr",
         "detailsAr": "يتصل بـ EDC7 عبر طرف B25 (Exhaust CAN)",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "edges": [
@@ -158,7 +158,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "T-CAN",
         "toPinLabel": "Star",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -175,7 +175,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "ZBR2",
         "toPinLabel": "Star",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -192,7 +192,7 @@
         "circuitGroupId": "I_CAN",
         "fromPinLabel": "ZBR2",
         "toPinLabel": "INST",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_MAN_PORTAL"
         ]
@@ -209,7 +209,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "Star",
         "toPinLabel": "EDC",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -226,7 +226,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "Star",
         "toPinLabel": "TCU",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -243,7 +243,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "Star",
         "toPinLabel": "EBS5",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -260,7 +260,7 @@
         "circuitGroupId": "EXHAUST_CAN",
         "fromPinLabel": "B25 (CAN-H)",
         "toPinLabel": "SCR DCU",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -271,7 +271,7 @@
       "SRC_ISO_11898",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_edc7_power",
@@ -303,7 +303,7 @@
         "yNorm": 0.22,
         "linkedEntityId": null,
         "detailsAr": "24.0 – 28.4 V DC",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "p_relay",
@@ -315,7 +315,7 @@
         "yNorm": 0.22,
         "linkedEntityId": null,
         "detailsAr": "يغذي أطراف Ubat عند فتح الكونتاك ويؤخر الفصل لحفظ الذاكرة",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "p_ign",
@@ -327,7 +327,7 @@
         "yNorm": 0.54,
         "linkedEntityId": null,
         "detailsAr": "إشارة إيقاظ 24V عند التشغيل",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "p_gnd",
@@ -339,7 +339,7 @@
         "yNorm": 0.82,
         "linkedEntityId": null,
         "detailsAr": "هبوط جهد مسموح < 0.2V تحت الحمل",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "p_edc",
@@ -351,7 +351,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "ecu_edc7c32",
         "detailsAr": "Connector A: +30 & GND | Connector B: B36 KL15",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "edges": [
@@ -367,7 +367,7 @@
         "circuitGroupId": "EDC_TERM_30",
         "fromPinLabel": "B+",
         "toPinLabel": "30",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -384,7 +384,7 @@
         "circuitGroupId": "EDC_TERM_30",
         "fromPinLabel": "87",
         "toPinLabel": "A01, A07, A12, A13",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -401,7 +401,7 @@
         "circuitGroupId": "EDC_TERM_15",
         "fromPinLabel": "15",
         "toPinLabel": "B36",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -418,7 +418,7 @@
         "circuitGroupId": "EDC_TERM_31",
         "fromPinLabel": "GND",
         "toPinLabel": "A03, A09, A14, A15",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -427,7 +427,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_cr_5v_sensors",
@@ -456,7 +456,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "ecu_edc7c32",
         "detailsAr": "تغذية مرجعية مستقرة 5.0V ± 0.1V",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "s_rail",
@@ -468,7 +468,7 @@
         "yNorm": 0.2,
         "linkedEntityId": "sens_rail_pressure",
         "detailsAr": "Bosch 0 281 002 842 (3 أسلاك: 5V / GND / Signal)",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "s_boost",
@@ -480,7 +480,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "sens_boost_tmap",
         "detailsAr": "51.27421-0180 / 0216 (4 أسلاك)",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "s_oil",
@@ -492,7 +492,7 @@
         "yNorm": 0.8,
         "linkedEntityId": "sens_oil_pressure",
         "detailsAr": "51.27421-0246 / 0262",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "edges": [
@@ -508,7 +508,7 @@
         "circuitGroupId": "SENSOR_5V_BUS",
         "fromPinLabel": "EDC 5V",
         "toPinLabel": "Rail Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -525,7 +525,7 @@
         "circuitGroupId": "SENSOR_5V_BUS",
         "fromPinLabel": "EDC 5V",
         "toPinLabel": "Boost Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -542,7 +542,7 @@
         "circuitGroupId": "SENSOR_5V_BUS",
         "fromPinLabel": "EDC 5V",
         "toPinLabel": "Oil Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -551,7 +551,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_ffr_zbr_gateway",
@@ -580,7 +580,7 @@
         "yNorm": 0.25,
         "linkedEntityId": null,
         "detailsAr": "تغذية Terminal 30 لوحدة FFR في جيل TGA",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "fz_ffr",
@@ -592,7 +592,7 @@
         "yNorm": 0.25,
         "linkedEntityId": "ecu_ffr",
         "detailsAr": "بوابة القيادة ودعسة الوقود",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "fz_pedal",
@@ -616,7 +616,7 @@
         "yNorm": 0.72,
         "linkedEntityId": "ecu_zbr2",
         "detailsAr": "مراقبة السوائل والإنارة وحالة الكونتاك",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "edges": [
@@ -632,7 +632,7 @@
         "circuitGroupId": "FFR_POWER",
         "fromPinLabel": "F371",
         "toPinLabel": "T30",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -666,7 +666,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "FFR",
         "toPinLabel": "ZBR2",
-        "verificationStatus": "VERIFIED_OEM",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]
@@ -702,7 +702,7 @@
         "yNorm": 0.3,
         "linkedEntityId": "ecu_ebs5",
         "detailsAr": "التحكم بضغط الفرامل والـ ABS",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ee_abs",
@@ -714,7 +714,7 @@
         "yNorm": 0.25,
         "linkedEntityId": "sens_abs_wheel",
         "detailsAr": "حساسات حثية عند كل محور",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ee_ecas",
@@ -726,7 +726,7 @@
         "yNorm": 0.72,
         "linkedEntityId": "ecu_ecas",
         "detailsAr": "تنظيم ارتفاع الوسائد الهوائية",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ee_height",
@@ -738,7 +738,7 @@
         "yNorm": 0.72,
         "linkedEntityId": "sens_ecas_height",
         "detailsAr": "ترتبط بوحدة ECAS (SPN 03100)",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "edges": [
@@ -754,7 +754,7 @@
         "circuitGroupId": "ABS_SENSORS",
         "fromPinLabel": "EBS",
         "toPinLabel": "Wheel Sensors",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -771,7 +771,7 @@
         "circuitGroupId": "T_CAN_BACKBONE",
         "fromPinLabel": "EBS",
         "toPinLabel": "ECAS",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -788,7 +788,7 @@
         "circuitGroupId": "ECAS_LEVEL",
         "fromPinLabel": "ECAS",
         "toPinLabel": "Height Sensor",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -797,7 +797,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_scr_denox",
@@ -830,7 +830,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "ecu_edc17cv42",
         "detailsAr": "تتحكم وتراقب كفاءة SCR وتقييد العزم التنظيمي",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "sc_dcu",
@@ -842,7 +842,7 @@
         "yNorm": 0.3,
         "linkedEntityId": "ecu_scr",
         "detailsAr": "ضخ وتذرية AdBlue وتفريغ الخطوط بعد الإطفاء",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "sc_nox",
@@ -854,7 +854,7 @@
         "yNorm": 0.25,
         "linkedEntityId": "sens_nox",
         "detailsAr": "تتصل عبر شبكة Exhaust CAN بتغذية 24V مستقلة",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "sc_dpf",
@@ -866,7 +866,7 @@
         "yNorm": 0.72,
         "linkedEntityId": "sens_dpf_diff",
         "detailsAr": "يقيس فرق الضغط لطلب التجديد",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "edges": [
@@ -882,7 +882,7 @@
         "circuitGroupId": "EXHAUST_CAN",
         "fromPinLabel": "B25",
         "toPinLabel": "DCU",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -899,7 +899,7 @@
         "circuitGroupId": "EXHAUST_CAN",
         "fromPinLabel": "CAN",
         "toPinLabel": "NOx",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC17CV42"
         ]
@@ -926,7 +926,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_BOSCH_EDC17CV42"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_edc7_pinout_sensors",
@@ -958,7 +958,7 @@
         "yNorm": 0.5,
         "linkedEntityId": "ecu_edc7c32",
         "detailsAr": "Conn A: +30(A01/07/12/13) GND(A03/09/14/15) | Conn B: B36 KL15, B25 EXH-CAN",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ed_k171",
@@ -970,7 +970,7 @@
         "yNorm": 0.18,
         "linkedEntityId": null,
         "detailsAr": "يغذي A01, A07, A12, A13 بجهد +24V عبر سلك 30009",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ed_kl15",
@@ -982,7 +982,7 @@
         "yNorm": 0.5,
         "linkedEntityId": null,
         "detailsAr": "إيقاظ وحدة EDC7C32 على الطرف الموثق B36",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ed_gnd",
@@ -994,7 +994,7 @@
         "yNorm": 0.82,
         "linkedEntityId": null,
         "detailsAr": "متصل بـ A03, A09, A14, A15 (هبوط جهد < 0.2V)",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ed_rail",
@@ -1006,7 +1006,7 @@
         "yNorm": 0.16,
         "linkedEntityId": "sens_rail_pressure",
         "detailsAr": "Pin3: 5V (A25) | Pin1: GND (A26) | Pin2: Sig (B28 مرجعي)",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ed_mprop",
@@ -1018,7 +1018,7 @@
         "yNorm": 0.39,
         "linkedEntityId": "sens_mprop_feedback",
         "detailsAr": "تحكم PWM ~200Hz عبر A16 (مرجعي) — مقاومة الملف 2.6–3.5Ω",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "ed_crk",
@@ -1058,7 +1058,7 @@
         "circuitGroupId": "EDC_POWER",
         "fromPinLabel": "K171/87",
         "toPinLabel": "A01,A07,A12,A13",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -1075,7 +1075,7 @@
         "circuitGroupId": "EDC_KL15",
         "fromPinLabel": "KL15",
         "toPinLabel": "B36",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -1092,7 +1092,7 @@
         "circuitGroupId": "EDC_GND",
         "fromPinLabel": "31000",
         "toPinLabel": "A03,A09,A14,A15",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_BOSCH_EDC7C32"
         ]
@@ -1169,7 +1169,7 @@
     "sourceRefs": [
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "diag_ffr_edc_interconnect",
@@ -1198,7 +1198,7 @@
         "yNorm": 0.2,
         "linkedEntityId": null,
         "detailsAr": "تغذية +24V الدائمة لوحدة FFR",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "fi_ffr",
@@ -1210,7 +1210,7 @@
         "yNorm": 0.24,
         "linkedEntityId": "ecu_ffr",
         "detailsAr": "X1/1:+30 | X1/2:+15 | X1/4-5:T-CAN | X2/1-5:Pedal | X1/9:Start 50",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "fi_pedal",
@@ -1234,7 +1234,7 @@
         "yNorm": 0.72,
         "linkedEntityId": "ecu_zbr2",
         "detailsAr": "A302/4-5: T-CAN | A302/6: I-CAN للعدادات",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "fi_edc",
@@ -1246,7 +1246,7 @@
         "yNorm": 0.72,
         "linkedEntityId": "ecu_edc7c32",
         "detailsAr": "A37/A38: T-CAN | B36: KL15 | A01/07/12/13: +30",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "fi_start",
@@ -1274,7 +1274,7 @@
         "circuitGroupId": "FFR_PWR",
         "fromPinLabel": "F371",
         "toPinLabel": "X1/1",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_WABCO_EBS_ECAS"
         ]
@@ -1397,7 +1397,7 @@
         "yNorm": 0.48,
         "linkedEntityId": "ecu_tcu",
         "detailsAr": "T1/1:+30 | T1/2:+15 | T1/3:GND | T1/4-5:T-CAN",
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "tc_ffr",
@@ -1409,7 +1409,7 @@
         "yNorm": 0.76,
         "linkedEntityId": "ecu_ffr",
         "detailsAr": "تبادل طلبات الغيارات وعزم المحرك عبر T-CAN",
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "id": "tc_cl",
@@ -1466,7 +1466,7 @@
         "circuitGroupId": "T_CAN",
         "fromPinLabel": "X1/4,5",
         "toPinLabel": "T1/4,T1/5",
-        "verificationStatus": "VERIFIED_SUPPLIER",
+        "verificationStatus": "REFERENCE_ONLY",
         "sourceRefs": [
           "SRC_ISO_11898"
         ]

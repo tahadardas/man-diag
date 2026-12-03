@@ -72,7 +72,7 @@
       "SRC_MAN_D20_D26_SPEC",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_03779",
@@ -83,7 +83,7 @@
       "moduleVariant": "EDC",
       "codeSystem": "MAN_MANUFACTURER",
       "code": "03779",
-      "fmi": 10,
+      "fmi": null,
       "softwareApplicability": "ALL"
     },
     "issuingModuleCode": "EDC",
@@ -135,9 +135,18 @@
     "diagnosticTreeId": "tree_rail_pressure",
     "sourceRefs": [
       "SRC_MAN_D20_D26_SPEC",
+      "SRC_MAN_T18_EDC7",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY",
+    "monitoringStrategyAr": "مراقبة تسريب دائرة الضغط العالي عبر تعويض كمية الوقود.",
+    "fieldProvenance": {
+      "monitoringStrategy": {
+        "sourceId": "SRC_MAN_T18_EDC7",
+        "sourcePage": "305",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
   },
   {
     "id": "fc_edc_00094",
@@ -205,7 +214,7 @@
       "SRC_SAE_J1939_73",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_00100",
@@ -272,7 +281,7 @@
       "SRC_SAE_J1939_73",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_03082",
@@ -333,7 +342,7 @@
       "SRC_MAN_WORKSHOP_REF",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_00102",
@@ -402,7 +411,7 @@
       "SRC_SAE_J1939_73",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_00105",
@@ -461,7 +470,7 @@
     "sourceRefs": [
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_00110",
@@ -527,7 +536,7 @@
       "SRC_SAE_J1939_73",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_00190",
@@ -594,77 +603,7 @@
       "SRC_SAE_J1939_73",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_OEM"
-  },
-  {
-    "id": "fc_ffr_03063",
-    "key": {
-      "manufacturer": "MAN",
-      "vehicleGeneration": "TGA/TGX/TGS",
-      "engineVariant": "D2066/D2676",
-      "moduleVariant": "FFR",
-      "codeSystem": "MAN_MANUFACTURER",
-      "code": "03063",
-      "fmi": 9,
-      "softwareApplicability": "ALL"
-    },
-    "issuingModuleCode": "FFR",
-    "titleAr": "انقطاع رسالة CAN للمحرك EEC1 (فقدان اتصال T-CAN)",
-    "titleEn": "CAN Message EEC1 Missing / Timeout (EDC–FFR/ZBR)",
-    "descriptionAr": "توقفت وحدة FFR أو ZBR عن استقبال رسائل سرعة وعزم المحرك EEC1 من وحدة EDC عبر شبكة T-CAN.",
-    "fmiNotesAr": "FMI 9 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
-    "severity": "CRITICAL",
-    "symptomsAr": [
-      "عدم تشغيل المحرك (No Crank / No Start)",
-      "ظهور رسالة Limited Functions",
-      "فقدان الاتصال مع EDC على جهاز الفحص"
-    ],
-    "possibleCausesAr": [
-      "انقطاع تغذية EDC (+30 أو KL15 على B36 أو ريليه K171)",
-      "قطع أو قصر في أسلاك T-CAN بين الكابينة والمحرك",
-      "تآكل فيش الشاصي قرب القير",
-      "تلف مقاومة النهاية 120Ω"
-    ],
-    "relatedSensorIds": [],
-    "relatedComponentNamesAr": [
-      "شبكة T-CAN",
-      "وحدة EDC7/17",
-      "وحدة FFR/PTM",
-      "ريليه K171"
-    ],
-    "relatedDiagramIds": [
-      "diag_can_topology",
-      "diag_edc7_power",
-      "diag_ffr_zbr_gateway"
-    ],
-    "diagnosticStepsAr": [
-      "تحقق أولاً من قدرة جهاز الفحص على مخاطبة EDC مباشرة.",
-      "افحص فيوزات وريليه EDC وطرف الكونتاك B36 و+30 (A01/A07/A12/A13).",
-      "افصل البطارية بالكامل وقس مقاومة T-CAN بين CAN-H وCAN-L (يجب أن تكون 60 Ω)."
-    ],
-    "expectedValuesAr": [
-      "مقاومة T-CAN بدون بطارية: 60 Ω ± 5%",
-      "جهد CAN-H ~2.7V / CAN-L ~2.3V مع الكونتاك ON"
-    ],
-    "possibleRepairsAr": [
-      "إصلاح قطع أسلاك T-CAN المجدولة",
-      "تبديل ريليه K171 أو فيوز التغذية",
-      "تنظيف فيش ربط الكابينة بالشاصي"
-    ],
-    "postRepairVerificationAr": [
-      "عودة اتصال جميع الوحدات على T-CAN وزوال 03063."
-    ],
-    "relatedFaultCodes": [
-      "03088",
-      "03004"
-    ],
-    "sharedCircuitTag": "T_CAN_BACKBONE",
-    "diagnosticTreeId": "tree_can_bus",
-    "sourceRefs": [
-      "SRC_MAN_PORTAL",
-      "SRC_ISO_11898"
-    ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_03004",
@@ -726,7 +665,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_03088",
@@ -789,7 +728,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_zbr_00171",
@@ -847,7 +786,7 @@
     "sourceRefs": [
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_ecas_03100",
@@ -909,71 +848,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
-  },
-  {
-    "id": "fc_ebs_03200",
-    "key": {
-      "manufacturer": "MAN",
-      "vehicleGeneration": "TGA/TGX/TGS",
-      "engineVariant": "D2066/D2676",
-      "moduleVariant": "EBS",
-      "codeSystem": "MAN_MANUFACTURER",
-      "code": "03200",
-      "fmi": 9,
-      "softwareApplicability": "ALL"
-    },
-    "issuingModuleCode": "EBS",
-    "titleAr": "خطأ تبادل بيانات بين نظام الفرامل EBS وECAS/ZBR",
-    "titleEn": "EBS / ECAS Inter-Module Communication Error",
-    "descriptionAr": "تعطل تبادل الإشارات الوظيفية عبر T-CAN بين وحدة الفرامل EBS5 ووحدة التعليق ECAS أو الكمبيوتر المركزي.",
-    "fmiNotesAr": "FMI 9 — راجع جدول FMI للتفريق بين القطع/القصر/الانخفاض الفعلي",
-    "severity": "HIGH",
-    "symptomsAr": [
-      "إضاءة تحذير EBS وECAS معاً",
-      "توقف وظائف مساعدة التوازن"
-    ],
-    "possibleCausesAr": [
-      "خلل في شبكة T-CAN",
-      "انقطاع تغذية وحدة ECAS أو EBS",
-      "تآكل فيشة المقطورة ISO 11992 المسببة لتشويش الشبكة"
-    ],
-    "relatedSensorIds": [
-      "sens_abs_wheel",
-      "sens_brake_wear"
-    ],
-    "relatedComponentNamesAr": [
-      "EBS5",
-      "ECAS",
-      "شبكة T-CAN"
-    ],
-    "relatedDiagramIds": [
-      "diag_ebs_ecas",
-      "diag_can_topology"
-    ],
-    "diagnosticStepsAr": [
-      "افصل كابل المقطورة وجرب هل يزول التشويش.",
-      "افحص فيوزات EBS وECAS ومقاومة T-CAN (60Ω بدون بطارية)."
-    ],
-    "expectedValuesAr": [
-      "مقاومة T-CAN: 60 Ω"
-    ],
-    "possibleRepairsAr": [
-      "إصلاح ضفيرة T-CAN أو فيوزات التغذية"
-    ],
-    "postRepairVerificationAr": [
-      "خلو EBS وECAS من الأعطال بعد اختبار قيادة آمن."
-    ],
-    "relatedFaultCodes": [
-      "03100",
-      "03063"
-    ],
-    "sharedCircuitTag": "T_CAN_BACKBONE",
-    "diagnosticTreeId": "tree_can_bus",
-    "sourceRefs": [
-      "SRC_WABCO_EBS_ECAS"
-    ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_ebs_00789",
@@ -1034,7 +909,7 @@
       "SRC_WABCO_EBS_ECAS",
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_ffr_00091",
@@ -1091,7 +966,7 @@
     "sourceRefs": [
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_scr_04094",
@@ -1160,7 +1035,7 @@
       "SRC_BOSCH_EDC17CV42",
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_scr_05246",
@@ -1218,7 +1093,7 @@
     "sourceRefs": [
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_tcu_03190",
@@ -1281,7 +1156,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_tcu_03192",
@@ -1343,7 +1218,7 @@
     "sourceRefs": [
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_WORKSHOP"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_edc_00651",
@@ -1402,7 +1277,7 @@
       "SRC_SAE_J1939_73",
       "SRC_BOSCH_EDC7C32"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "fc_obd_p0087",
@@ -1461,6 +1336,578 @@
     "sourceRefs": [
       "SRC_SAE_J1939_73"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
+  },
+  {
+    "id": "fc_edc_03063",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03063",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "عدم اكتمال مرحلة التشغيل اللاحق (After-run)",
+    "titleEn": "After-run phase not completed",
+    "descriptionAr": "عدم اكتمال مرحلة التشغيل اللاحق (After-run). منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "41",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ffr_03063",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "FFR",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03063",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "FFR",
+    "titleAr": "تجاوز زمن استقبال رسالة EDC2",
+    "titleEn": "EDC2 message receive timeout",
+    "descriptionAr": "تجاوز زمن استقبال رسالة EDC2. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "41",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ecas_03063",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "ECAS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03063",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "ECAS",
+    "titleAr": "خلل يتعلق برسالة EEC1",
+    "titleEn": "EEC1 message fault",
+    "descriptionAr": "خلل يتعلق برسالة EEC1. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "41",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ecas_03200",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "ECAS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03200",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "ECAS",
+    "titleAr": "تغذية أو تغذية راجعة لصمامات النظام",
+    "titleEn": "System valve supply / feedback",
+    "descriptionAr": "تغذية أو تغذية راجعة لصمامات النظام. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ffr_03200",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "FFR",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03200",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "FFR",
+    "titleAr": "رسالة ETC1 — البايت الرابع",
+    "titleEn": "ETC1 message, byte 4",
+    "descriptionAr": "رسالة ETC1 — البايت الرابع. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ebs_03200",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "EBS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03200",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EBS",
+    "titleAr": "سجل يتعلق بوحدة تنظيم ضغط المحور الخلفي الأيسر",
+    "titleEn": "Rear axle left pressure control module",
+    "descriptionAr": "سجل يتعلق بوحدة تنظيم ضغط المحور الخلفي الأيسر. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "HIGH",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_zbr2_03201",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "ZBR2",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03201",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "ZBR2",
+    "titleAr": "مراقبة انخفاض ضغط الهواء عند الفلتر",
+    "titleEn": "Low air pressure at filter monitoring",
+    "descriptionAr": "مراقبة انخفاض ضغط الهواء عند الفلتر. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ebs_03201",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "EBS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03201",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EBS",
+    "titleAr": "خلل دائرة حساس عجلة مرتبط بوحدة ضغط المحور الخلفي الأيسر",
+    "titleEn": "Wheel sensor circuit, rear left pressure module",
+    "descriptionAr": "خلل دائرة حساس عجلة مرتبط بوحدة ضغط المحور الخلفي الأيسر. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "HIGH",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ecas_03201",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "ECAS",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03201",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "ECAS",
+    "titleAr": "صمام التعليق الخلفي الأيسر",
+    "titleEn": "Rear left suspension valve",
+    "descriptionAr": "صمام التعليق الخلفي الأيسر. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ffr_03201",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "FFR",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03201",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "FFR",
+    "titleAr": "رسالة ETC1 — البايتان الخامس والسادس",
+    "titleEn": "ETC1 message, bytes 5 and 6",
+    "descriptionAr": "رسالة ETC1 — البايتان الخامس والسادس. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_ehla_03201",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "EHLA",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03201",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EHLA",
+    "titleAr": "مخرج صمام",
+    "titleEn": "Valve output",
+    "descriptionAr": "مخرج صمام. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_obdu_03201",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "ALL",
+      "moduleVariant": "OBDU",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03201",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "OBDU",
+    "titleAr": "ضغط الشحن",
+    "titleEn": "Boost pressure",
+    "descriptionAr": "ضغط الشحن. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_SD812A_2006"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": null,
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_SD812A_2006",
+        "sourcePage": "63",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
+  },
+  {
+    "id": "fc_edc_03929",
+    "key": {
+      "manufacturer": "MAN",
+      "vehicleGeneration": "ALL",
+      "engineVariant": "D2066/D2676",
+      "moduleVariant": "EDC",
+      "codeSystem": "MAN_MANUFACTURER",
+      "code": "03929",
+      "fmi": null,
+      "softwareApplicability": "ALL"
+    },
+    "issuingModuleCode": "EDC",
+    "titleAr": "مراقبة EGR بواسطة حساس Lambda",
+    "titleEn": "EGR monitoring by lambda",
+    "descriptionAr": "مراقبة EGR بواسطة حساس Lambda. منقول عن إفادة مالك المشروع استناداً إلى المرجع المذكور؛ لم تتم مطابقته مع الوثيقة الأصلية بعد.",
+    "fmiNotesAr": null,
+    "severity": "MEDIUM",
+    "symptomsAr": [],
+    "possibleCausesAr": [],
+    "relatedSensorIds": [],
+    "relatedComponentNamesAr": [],
+    "relatedDiagramIds": [],
+    "diagnosticStepsAr": [],
+    "expectedValuesAr": [],
+    "possibleRepairsAr": [],
+    "postRepairVerificationAr": [],
+    "relatedFaultCodes": [],
+    "sharedCircuitTag": null,
+    "diagnosticTreeId": null,
+    "sourceRefs": [
+      "SRC_MAN_T18_EDC7"
+    ],
+    "verificationStatus": "UNVERIFIED",
+    "coverageStatus": "CODE_DEFINITION_ONLY",
+    "monitoringStrategyAr": "مراقبة EGR بواسطة Lambda. ظهور الكود لا يعني بالضرورة تقييد العزم.",
+    "fieldProvenance": {
+      "title": {
+        "sourceId": "SRC_MAN_T18_EDC7",
+        "sourcePage": "358",
+        "verificationStatus": "UNVERIFIED"
+      }
+    }
   }
 ]

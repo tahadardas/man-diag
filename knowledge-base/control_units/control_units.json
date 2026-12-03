@@ -113,7 +113,7 @@
           "افصل مفتاح البطارية الرئيسي وانتظر 2 دقيقة قبل فصل فيش EDC لحفظ الذاكرة وحماية المعالج."
         ],
         "isPoweredResistanceProhibited": false,
-        "verificationStatus": "VERIFIED_WORKSHOP"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 2,
@@ -136,7 +136,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 3,
@@ -160,7 +160,7 @@
           "لا تستخدم لمبة فحص تقليدية على أطراف الإشارة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 4,
@@ -183,7 +183,7 @@
           "تجنب توسيع فتحات المسمار بمجس سميك لتفادي ضعف التلامس لاحقاً."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 5,
@@ -206,7 +206,7 @@
           "يُمنع قياس المقاومة (Ω) في دائرة مزودة بالطاقة! استخدم اختبار هبوط الجهد."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -230,7 +230,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تنبيه: ضغط نظام Common Rail خطير جداً (حتى 1800 بار)؛ افصل البطارية قبل فك أي فيشة ECU.",
@@ -244,7 +244,7 @@
       "SRC_BOSCH_EDC7C32",
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_edc17cv42",
@@ -348,7 +348,7 @@
           "افصل مفتاح البطارية الرئيسي وانتظر 2 دقيقة قبل فصل فيش EDC لحفظ الذاكرة وحماية المعالج."
         ],
         "isPoweredResistanceProhibited": false,
-        "verificationStatus": "VERIFIED_WORKSHOP"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 2,
@@ -371,7 +371,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -395,7 +395,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تخضع وحدات Euro 6 لأنظمة OBD التنظيمية؛ لا تقم بأي تعديل أو تعطيل لأنظمة الانبعاثات.",
@@ -408,7 +408,7 @@
       "SRC_BOSCH_EDC17CV42",
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_ffr",
@@ -508,7 +508,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -532,7 +532,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": null,
@@ -545,7 +545,7 @@
       "SRC_WABCO_EBS_ECAS",
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_ptm",
@@ -639,7 +639,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -663,7 +663,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": null,
@@ -675,7 +675,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_zbr2",
@@ -762,7 +762,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -786,7 +786,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": null,
@@ -798,7 +798,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_ebs5",
@@ -891,7 +891,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -915,7 +915,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تحذير سلامة حرج (نظام الفرامل): يُمنع تجربة القيادة قبل التحقق من سلامة ضغط الهواء وخلو نظام EBS من الأعطال الحمراء؛ يُمنع حقن أي جهد خارجي.",
@@ -927,7 +927,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_ecas",
@@ -1011,7 +1011,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تحذير سلامة: لا تعمل أسفل الشاحنة أثناء اختبار تفريغ أو رفع التعليق الهوائي دون دعامات ميكانيكية آمنة.",
@@ -1022,7 +1022,7 @@
     "sourceRefs": [
       "SRC_WABCO_EBS_ECAS"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_tcu",
@@ -1117,7 +1117,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -1141,7 +1141,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تأكد من تثبيت العجلات وفرامل التوقف قبل إجراء أي فحص أو معايرة للقير.",
@@ -1153,7 +1153,7 @@
       "SRC_MAN_PORTAL",
       "SRC_MAN_WORKSHOP_REF"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_scr",
@@ -1251,7 +1251,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       },
       {
         "stepNumber": 6,
@@ -1275,7 +1275,7 @@
           "وجود التغذية والأرضي وCAN سليمة لا يثبت وحده سلامة جميع الوظائف الداخلية لـ ECU؛ استعن بالأوسيلوسكوب أو جهاز تشخيص متخصص قبل الحكم بتلف الوحدة."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_OEM"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تنبيه: انتظر 3 دقائق بعد إطفاء المحرك قبل فصل البطارية لإتمام دورة تفريغ AdBlue؛ يُحظر تعطيل أنظمة الانبعاثات.",
@@ -1287,7 +1287,7 @@
       "SRC_BOSCH_EDC17CV42",
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_SUPPLIER"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_icuc",
@@ -1365,7 +1365,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": null,
@@ -1376,7 +1376,7 @@
     "sourceRefs": [
       "SRC_MAN_PORTAL"
     ],
-    "verificationStatus": "VERIFIED_OEM"
+    "verificationStatus": "REFERENCE_ONLY"
   },
   {
     "id": "ecu_retarder",
@@ -1451,7 +1451,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": null,
@@ -1542,7 +1542,7 @@
           "لا تركب فيوزاً بأمبير أعلى من المحدد في دليل MAN."
         ],
         "isPoweredResistanceProhibited": true,
-        "verificationStatus": "VERIFIED_SUPPLIER"
+        "verificationStatus": "REFERENCE_ONLY"
       }
     ],
     "safetySystemWarningAr": "تتطلب أنظمة ADAS (رادار الفرامل الطارئة EBA وكاميرا المسار) معايرة دقيقة بعد أي صدمة أو فك.",
