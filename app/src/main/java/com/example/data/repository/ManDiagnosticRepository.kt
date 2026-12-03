@@ -6,7 +6,10 @@ import com.example.core.ai.DiagnosticContext
 import com.example.core.ai.OfflineStubVehicleTransport
 import com.example.core.ai.VehicleDiagnosticTransport
 import com.example.core.common.TextNormalizer
+import com.example.core.diagnostic.FaultCatalogIndex
 import com.example.core.diagnostic.RuleBasedDiagnosticProvider
+import com.example.core.model.FaultCodeEntry
+import com.example.core.validation.TechnicalSafetyGate
 import com.example.core.model.BatchFaultRow
 import com.example.core.model.DataCoverageSummary
 import com.example.core.model.DiagnosticAnalysisResult
@@ -88,8 +91,21 @@ class ManDiagnosticRepository(private val context: Context) {
         rulesCatalog = { _knowledgeBase.value.diagnosticRules },
         sensorsCatalog = { _knowledgeBase.value.sensors },
         diagramsCatalog = { _knowledgeBase.value.diagrams },
-        workshopCasesCatalog = { _cachedWorkshopNotes.value }
+        workshopCasesCatalog = { _cachedWorkshopNotes.value },
+        sourcesCatalog = { _knowledgeBase.value.sources },
+        specsCatalog = { _knowledgeBase.value.measurementSpecs },
+        indexProvider = { faultIndex() }
     )
+
+    @Volatile
+    private var cachedIndex: Pair<List<FaultCodeEntry>, FaultCatalogIndex>? = null
+
+    /** Built once per catalog so that lookups stay constant-time with large knowledge bases. */
+    fun faultIndex(): FaultCatalogIndex {
+        val catalog = _knowledgeBase.value.faultCodes
+        cachedIndex?.let { if (it.first === catalog) return it.second }
+        return FaultCatalogIndex(catalog).also { cachedIndex = catalog to it }
+    }
 
     val searchEngine = GlobalSearchEngine(
         bundleProvider = { _knowledgeBase.value },
@@ -139,7 +155,7 @@ class ManDiagnosticRepository(private val context: Context) {
         if (_isLoaded.value) return@withContext
         val bundled = packManager.loadBundledKnowledgeBase()
         val overlay = packManager.loadActiveOverlayBundleIfExists()
-        val activeBundle = overlay ?: bundled
+        val activeBundle = TechnicalSafetyGate.enforceProvenance(overlay ?: bundled)
         _knowledgeBase.value = activeBundle
         _validationReport.value = KnowledgeBaseValidator.validateBundle(activeBundle)
         _cachedWorkshopNotes.value = dao.getAllWorkshopNotesOnce().map { it.toDomain() }

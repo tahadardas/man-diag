@@ -86,6 +86,9 @@ data class PinSpec(
     val expectedVoltageAr: String? = null,
     val measurementConditionAr: String? = null,
     val referencePointAr: String? = null,
+    val ignitionStateAr: String? = null,
+    val engineStateAr: String? = null,
+    val connectorStateAr: String? = null,
     val connectedComponentId: String? = null,
     val connectedPinId: String? = null,
     val fuseOrRelay: String? = null,
@@ -167,5 +170,5 @@ data class ControlUnitVariant(
     val diagramIds: List<String> = emptyList(),
     val similarAliasesNoteAr: String? = null,
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_OEM
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )

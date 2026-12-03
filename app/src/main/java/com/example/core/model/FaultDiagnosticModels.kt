@@ -65,7 +65,30 @@ data class FaultCodeEntry(
     val sharedCircuitTag: String? = null, // Only populated when backed by a verified wiring diagram
     val diagnosticTreeId: String? = null,
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_OEM
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED,
+    val hardwareApplicability: List<String> = emptyList(),
+    val coverageStatus: CoverageStatus = CoverageStatus.UNSPECIFIED,
+    val monitoringStrategyAr: String? = null,
+    val faultEffectsAr: List<String> = emptyList(),
+    val warningLampAr: String? = null,
+    val relatedPinIds: List<String> = emptyList(),
+    /** Provenance per technical field ("title", "expectedValues", ...); one source never covers all fields. */
+    val fieldProvenance: Map<String, FieldProvenance> = emptyMap()
+)
+
+@Serializable
+enum class CoverageStatus {
+    UNSPECIFIED,
+    CODE_DEFINITION_ONLY,
+    HAS_DIAGNOSTIC_PLAN,
+    FULLY_DOCUMENTED
+}
+
+@Serializable
+data class FieldProvenance(
+    val sourceId: String,
+    val sourcePage: String? = null,
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )
 
 @Serializable
@@ -91,13 +114,18 @@ data class BatchFaultRow(
     val rawCode: String = "",
     val fmi: Int? = null,
     val occurrenceCount: Int = 1,
-    val status: FaultStatus = FaultStatus.ACTIVE,
+    val status: FaultStatus = FaultStatus.UNKNOWN,
     val autoDescriptionAr: String = "",
     val severity: FaultSeverity? = null,
     val matchedFaultId: String? = null,
     val isUnknown: Boolean = false,
     val isDuplicate: Boolean = false,
-    val notes: String = ""
+    val notes: String = "",
+    val canonicalCode: String = "",
+    val codeSystem: FaultCodeSystem? = null,
+    val originalText: String = "",
+    val matchQuality: FaultMatchQuality? = null,
+    val matchWarningsAr: List<String> = emptyList()
 )
 
 @Serializable
@@ -107,7 +135,10 @@ data class DiagnosticRuleCondition(
     val minMatchingCodes: Int = 1,
     val requiredFmis: List<Int> = emptyList(),
     val requiresVerifiedSharedCircuit: Boolean = false,
-    val sharedCircuitId: String? = null
+    val sharedCircuitId: String? = null,
+    /** Linked conditions (module + code + FMI + status). When present they replace the legacy lists. */
+    val requiredFaults: List<RequiredFaultCondition> = emptyList(),
+    val matchMode: RuleMatchMode = RuleMatchMode.MATCH_ANY
 )
 
 /**
@@ -128,8 +159,10 @@ data class DiagnosticRule(
     val requiredMeasurementsAr: List<String>,
     val confidence: EvidenceConfidence,
     val severity: FaultSeverity,
+    /** Documented measurement specs whose failure is direct evidence for this rule. */
+    val supportingSpecIds: List<String> = emptyList(),
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_WORKSHOP
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )
 
 @Serializable
@@ -195,5 +228,5 @@ data class SymptomGuide(
     val postRepairVerificationAr: List<String>,
     val safetyNotesAr: List<String> = emptyList(),
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_WORKSHOP
+    val verificationStatus: VerificationStatus = VerificationStatus.UNVERIFIED
 )

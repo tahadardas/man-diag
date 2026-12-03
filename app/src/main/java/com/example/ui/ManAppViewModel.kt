@@ -5,7 +5,11 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.core.ai.DiagnosticContext
+import com.example.core.diagnostic.FaultCatalogIndex
 import com.example.core.diagnostic.FaultCodeParser
+import com.example.core.diagnostic.FaultCodeParser.forRow
+import com.example.core.diagnostic.FaultCodeParser.withMatch
+import com.example.core.model.FaultLookupContext
 import com.example.core.model.BatchFaultRow
 import com.example.core.model.DiagnosticAnalysisResult
 import com.example.core.model.DiagnosticSessionRecord
@@ -151,6 +155,18 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         return workshopTrucks.value.firstOrNull { it.id == id } ?: workshopTrucks.value.firstOrNull()
     }
 
+    fun lookupContext(): FaultLookupContext {
+        val truck = getSelectedTruck()
+        return FaultLookupContext(
+            truckFamilyId = truck?.truckModelId,
+            vehicleGenerationId = truck?.truckModelName,
+            engineVariantId = truck?.engineCode,
+            moduleVariantId = truck?.ecuPartNumber?.takeIf { it.uppercase().startsWith("EDC") },
+            hardwarePartNumber = truck?.ecuPartNumber?.takeUnless { it.uppercase().startsWith("EDC") },
+            vehicleVin = truck?.vin
+        )
+    }
+
     // Batch Fault Table Operations
     fun addEmptyBatchRow(moduleCode: String = "EDC") {
         val current = _batchRows.value
@@ -172,30 +188,24 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
         status: FaultStatus? = null,
         notes: String? = null
     ) {
-        val catalog = knowledgeBase.value.faultCodes
+        val index = repository.faultIndex()
         val updated = _batchRows.value.map { row ->
             if (row.rowId != rowId) row
             else {
                 val newMod = moduleCode ?: row.moduleCode
                 val newCode = rawCode ?: row.rawCode
                 val newFmi = if (clearFmi) null else (fmi ?: row.fmi)
-                val matched = if (newCode.isBlank()) null else FaultCodeParser.findBestCatalogMatch(catalog, newMod, newCode, newFmi)
-                row.copy(
+                val edited = row.copy(
                     moduleCode = newMod,
                     rawCode = newCode,
                     fmi = newFmi,
                     occurrenceCount = occurrenceCount ?: row.occurrenceCount,
                     status = status ?: row.status,
                     notes = notes ?: row.notes,
-                    matchedFaultId = matched?.id,
-                    severity = matched?.severity,
-                    isUnknown = newCode.isNotBlank() && matched == null,
-                    autoDescriptionAr = when {
-                        newCode.isBlank() -> ""
-                        matched != null -> matched.titleAr
-                        else -> "غير موجود في قاعدة المعرفة الحالية"
-                    }
+                    canonicalCode = FaultCatalogIndex.canonicalCode(newCode)
                 )
+                if (newCode.isBlank()) edited.copy(matchedFaultId = null, severity = null, isUnknown = false, autoDescriptionAr = "", matchQuality = null)
+                else edited.withMatch(index.lookup(newCode, newFmi, lookupContext().forRow(newMod, edited.codeSystem)))
             }
         }
         _batchRows.value = recomputeDuplicates(updated)
@@ -225,7 +235,8 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
             rawText = rawText,
             faultCatalog = catalog,
             defaultModule = defaultModule,
-            startSerial = existing.size + 1
+            startSerial = existing.size + 1,
+            context = lookupContext()
         )
         if (parsed.isEmpty()) {
             _statusBanner.value = "لم يتم اكتشاف أكواد صالحة في النص الملصوق."
@@ -276,7 +287,8 @@ class ManAppViewModel(application: Application) : AndroidViewModel(application) 
             val ctx = DiagnosticContext(
                 truckFamily = truck?.truckModelName ?: "MAN TGX / TGS / TGA",
                 engineCode = truck?.engineCode,
-                ecuVariantCode = truck?.ecuPartNumber,
+                ecuVariantCode = truck?.ecuPartNumber?.takeIf { it.uppercase().startsWith("EDC") },
+                lookup = lookupContext(),
                 faults = validRows,
                 symptoms = symptoms,
                 recordedMeasurements = _recordedMeasurements.value

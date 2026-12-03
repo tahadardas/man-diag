@@ -53,7 +53,9 @@ data class SourceReference(
     val applicableVehicleIds: List<String> = emptyList(),
     val applicableEngineIds: List<String> = emptyList(),
     val applicableModuleIds: List<String> = emptyList(),
-    val verificationDate: String? = null
+    val verificationDate: String? = null,
+    /** SHA-256 of the locally held document this reference points into. */
+    val documentSha256: String? = null
 )
 
 @Serializable

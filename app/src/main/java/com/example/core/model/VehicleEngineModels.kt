@@ -68,5 +68,6 @@ data class MeasurementSpec(
     val applicableEngineIds: List<String> = emptyList(),
     val applicableModuleIds: List<String> = emptyList(),
     val sourceRefs: List<String> = emptyList(),
-    val verificationStatus: VerificationStatus = VerificationStatus.REFERENCE_ONLY
+    val verificationStatus: VerificationStatus = VerificationStatus.REFERENCE_ONLY,
+    val conditionId: String? = null
 )

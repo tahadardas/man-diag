@@ -17,7 +17,10 @@ data class DiagnosticHypothesis(
     val lowCostChecksFirstAr: List<String>,
     val requiredMeasurementsAr: List<String>,
     val reasoningTraceAr: List<String>,
-    val sourceRefs: List<String> = emptyList()
+    val sourceRefs: List<String> = emptyList(),
+    /** Lower is more urgent; independent of how certain the cause is. 0 = safety critical. */
+    val safetyPriority: Int = 9,
+    val repairPriority: Int = 9
 )
 
 @Serializable
@@ -29,7 +32,16 @@ data class CbrSimilarCase(
     val rootCauseFound: String,
     val repairApplied: String,
     val truckFamily: String,
-    val engineCode: String
+    val engineCode: String,
+    val isSameEngine: Boolean = false,
+    val cautionsAr: List<String> = emptyList()
+)
+
+@Serializable
+data class UnresolvedFault(
+    val row: BatchFaultRow,
+    val quality: FaultMatchQuality,
+    val warningsAr: List<String>
 )
 
 @Serializable
@@ -44,6 +56,13 @@ data class DiagnosticAnalysisResult(
     val missingMeasurementsToRequestAr: List<String>,
     val safetyAdvisoriesAr: List<String>,
     val similarWorkshopCases: List<CbrSimilarCase> = emptyList(),
+    val unresolvedFaults: List<UnresolvedFault> = emptyList(),
+    val activeCount: Int = 0,
+    val storedCount: Int = 0,
+    val intermittentCount: Int = 0,
+    val unknownStatusCount: Int = 0,
+    /** Ordered by danger only, independently of diagnostic confidence. */
+    val safetyPlanAr: List<String> = emptyList(),
     val executionTimeMs: Long = 0L
 )
 

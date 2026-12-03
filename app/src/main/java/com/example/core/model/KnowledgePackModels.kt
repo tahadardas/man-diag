@@ -143,7 +143,10 @@ data class WorkshopKnowledgeEntry(
     val photoUri: String? = null,
     val technicianName: String = "",
     val createdAtMillis: Long = 0L,
-    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_WORKSHOP
+    val verificationStatus: VerificationStatus = VerificationStatus.VERIFIED_WORKSHOP,
+    val fmis: List<Int> = emptyList(),
+    /** null = outcome of the repair was never confirmed. */
+    val repairSuccessful: Boolean? = null
 )
 
 @Serializable

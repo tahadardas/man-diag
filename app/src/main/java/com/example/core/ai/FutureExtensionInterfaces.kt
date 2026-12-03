@@ -2,6 +2,8 @@ package com.example.core.ai
 
 import com.example.core.model.BatchFaultRow
 import com.example.core.model.DiagnosticAnalysisResult
+import com.example.core.model.DiagnosticMeasurement
+import com.example.core.model.FaultLookupContext
 import com.example.core.model.FaultCodeEntry
 import com.example.core.model.SearchResultItem
 import kotlinx.serialization.Serializable
@@ -18,7 +20,10 @@ data class DiagnosticContext(
     val ecuVariantCode: String? = null,
     val faults: List<BatchFaultRow> = emptyList(),
     val symptoms: List<String> = emptyList(),
-    val recordedMeasurements: Map<String, String> = emptyMap()
+    /** Free-form technician notes, shown in the trace only; never used to infer a result. */
+    val recordedMeasurements: Map<String, String> = emptyMap(),
+    val measurements: List<DiagnosticMeasurement> = emptyList(),
+    val lookup: FaultLookupContext = FaultLookupContext()
 )
 
 interface DiagnosticContextProvider {
